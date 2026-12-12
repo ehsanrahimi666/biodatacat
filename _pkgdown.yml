@@ -1,0 +1,58 @@
+url: https://ehsanrahimi666.github.io/biodatacat/
+
+template:
+  bootstrap: 5
+  light-switch: false
+  bslib:
+    primary: "#3D405B"
+    secondary: "#81B29A"
+    link-color: "#3D5A80"
+    navbar-dark-color: "rgba(255, 255, 255, 0.85)"
+    navbar-dark-hover-color: "#F2CC8F"
+    code-color: "#8C3B24"
+    border-radius: 0.35rem
+    headings-font-weight: 600
+
+navbar:
+  bg: primary
+  type: dark
+  structure:
+    left: [intro, reference, news]
+    right: [search, github]
+
+home:
+  title: "biodatacat: search a global catalogue of biodiversity datasets"
+  description: >
+    Search, filter, count and cite datasets about living organisms held in
+    data repositories, data journals, and the websites of databases and
+    monitoring programmes.
+  sidebar:
+    structure: [links, license, citation, authors, dev]
+
+authors:
+  Ehsan Rahimi:
+    href: https://scholar.google.com/citations?user=vUdulZUAAAAJ
+  footer:
+    roles: [aut, cre]
+    text: "Developed by"
+
+reference:
+  - title: The catalogue
+    desc: Download a release, read it, or register a local copy.
+    contents:
+      - bd_download
+      - bd_releases
+      - bd_catalogue
+      - bd_set_catalogue
+  - title: Search and summarise
+    desc: Find entries by taxon group, species or text, narrow them and count them.
+    contents:
+      - bd_search
+      - bd_groups
+      - bd_filter
+      - bd_count
+  - title: Export and updates
+    desc: Citation records for reference managers and a live query of DataCite.
+    contents:
+      - bd_cite
+      - bd_live

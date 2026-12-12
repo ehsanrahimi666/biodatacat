@@ -1,0 +1,153 @@
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Edit README.Rmd and knit it. -->
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE)
+library(biodatacat)
+rel <- bd_releases()
+rel <- rel[nrow(rel), ]
+big <- function(x) format(as.integer(x), big.mark = ",")
+ex <- suppressMessages(bd_catalogue())
+grp <- bd_groups()
+```
+
+# biodatacat <img src="man/figures/logo.png" align="right" height="139" alt="biodatacat logo" />
+
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/ehsanrahimi666/biodatacat/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ehsanrahimi666/biodatacat/actions/workflows/R-CMD-check.yaml)
+[![pkgdown](https://github.com/ehsanrahimi666/biodatacat/actions/workflows/pkgdown.yaml/badge.svg)](https://ehsanrahimi666.github.io/biodatacat/)
+[![version](https://img.shields.io/badge/version-`r as.character(packageVersion("biodatacat"))`-3D405B)](https://github.com/ehsanrahimi666/biodatacat/releases)
+[![DOI](https://zenodo.org/badge/DOI/`r rel$doi`.svg)](https://doi.org/`r rel$doi`)
+[![license](https://img.shields.io/badge/license-MIT-E07A5F)](https://opensource.org/license/mit)
+<!-- badges: end -->
+
+**Search a global catalogue of biodiversity datasets**
+
+biodatacat finds datasets about living organisms in a catalogue of
+`r big(rel$entries)` entries: datasets held in data repositories, datasets
+described in data journals and articles, and the databases, atlases and
+monitoring programmes that publish data on their own websites. Each entry gives
+a link (a DOI for most entries) and basic metadata: taxon groups, data types, realms,
+continents or oceans, extent, licence and access route. A search by group
+("bees", "fishes", "fungi"), by species or by free text returns a ranked table
+that can be narrowed, counted and exported as citations.
+
+Occurrence datasets published through GBIF and OBIS are listed once, as
+resources, rather than one by one. Remote-sensing products and environmental
+layers are outside the scope of the catalogue.
+
+<img src="man/figures/workflow.png" alt="The biodatacat workflow" width="100%" />
+
+| | |
+|---|---|
+| **Catalogue** | `r big(rel$entries)` entries from repositories registered with DataCite, data journals, articles with data statements and further dataset sources searched by the scidata_miner pipeline, a library of global ecology datasets, and websites of databases and monitoring programmes; `r big(rel$core_entries)` entries form the core set |
+| **Search** | `r sum(!is.na(grp$group) & nzchar(grp$group))` group names (common and scientific) for `r length(setdiff(unique(unlist(strsplit(grp$group[!is.na(grp$group)], "|", fixed = TRUE))), ""))` taxon and functional groups, `r sum(is.na(grp$group) | !nzchar(grp$group))` names of the monarch butterfly, other species names and free text; broader and related groups on request |
+| **Filters** | Data type, realm, continent or ocean, extent, access route, publication years, source tier, core set and journal supplements |
+| **Outputs** | Ranked data frames, counts by any column, RIS and BibTeX records for EndNote, Zotero and Mendeley |
+| **New datasets** | `bd_live()` queries DataCite for dataset records published after a catalogue release |
+| **Data** | The full catalogue is a Zenodo release (CC BY 4.0) that `bd_download()` fetches once and caches; an example subset of `r big(nrow(ex))` entries ships with the package |
+
+## Installation
+
+biodatacat needs R (>= 4.1) and the jsonlite package. It contains no compiled
+code.
+
+```{r install, eval = FALSE}
+install.packages("remotes")
+remotes::install_github("ehsanrahimi666/biodatacat")
+```
+
+## Quick start
+
+Download the full catalogue once (about `r round(as.numeric(rel$bytes) / 1e6)` MB);
+later sessions read the cached copy.
+
+```{r download, eval = FALSE}
+library(biodatacat)
+bd_download()
+catalogue <- bd_catalogue()
+```
+
+Without the download, `bd_catalogue()` reads the example subset shipped with
+the package. The examples below use that subset, so their counts are small.
+
+```{r bees}
+bees <- bd_search("bees")
+nrow(bees)
+table(bees$match)
+```
+
+Entries tagged with the group come first, followed by entries of broader or
+related groups (for bees: pollinators, other insects and multi-taxon datasets).
+Queries that are not group names, such as species names, are matched as text.
+
+```{r traits}
+traits <- bd_filter(bees, type = "traits", supplements = FALSE, years = c(2015, 2026))
+knitr::kable(data.frame(title = substr(traits$title, 1, 70), year = traits$year,
+                        repository = substr(traits$repository, 1, 25))[1:5, ])
+bd_count(traits, by = "regions")
+```
+
+```{r cite, eval = FALSE}
+bd_cite(traits, format = "ris", file = "bee_traits.ris")   # import into EndNote or Zotero
+```
+
+A species name or any other text is matched against titles and descriptions:
+
+```{r monarch}
+monarch <- head(bd_search("Danaus plexippus"), 6)
+knitr::kable(data.frame(title = substr(monarch$title, 1, 70), tier = monarch$tier))
+```
+
+Datasets registered after the catalogue release are found with a live query of
+DataCite; these records have not been screened.
+
+```{r live, eval = FALSE}
+new <- bd_live("Danaus plexippus", n = 100)
+```
+
+## What an entry contains
+
+| Column | Content |
+|---|---|
+| `tier` | Source: `A_repository` (DataCite repositories), `A_miner` (datasets found by the scidata_miner pipeline in data journals, articles with data statements, Dryad, Zenodo, DataCite and the Hugging Face Hub), `L_library` (library of global ecology datasets) or `B_web` (databases, atlases and monitoring programmes) |
+| `title`, `link`, `doi`, `year`, `creators` | Identification and link (DOI address or web address) |
+| `groups`, `group_basis` | Taxon groups and how they were assigned: title, scientific name, curation or subject keywords |
+| `data_types`, `realms`, `extent`, `regions` | Data types, marine, freshwater or terrestrial realm, extent class and continents or oceans named |
+| `licence_class`, `access_route`, `known_issue` | Licence group, access route (for example open download, embargoed, restricted, closed, on request, under conditions, registration, or see link when the source gives none) and documented data problems |
+| `record_class`, `core`, `supplement` | Dataset, literature extract, or item of a series with one DOI per sample, station, fossil site, specimen or file; core set; journal supplementary file |
+
+The core set holds datasets whose taxon group is named in the title, by a
+scientific name or through curation, without journal supplements, literature
+extracts and items of series with one DOI per sample, station, site, specimen
+or file.
+`bd_filter(x, core = TRUE)` keeps it.
+In an assessment of a random sample of 340 entries from titles and descriptions,
+74% of core-set entries (95% interval 68% to 80%) but 35% of the entries matched
+to a group only through subject keywords were datasets about organisms, so
+check entries outside the core set before use.
+
+## Main functions
+
+| Task | Functions |
+|---|---|
+| Catalogue | `bd_download()` `bd_releases()` `bd_catalogue()` `bd_set_catalogue()` |
+| Search | `bd_search()` `bd_groups()` |
+| Narrow and summarise | `bd_filter()` `bd_count()` |
+| Export and updates | `bd_cite()` `bd_live()` |
+
+Full documentation: <https://ehsanrahimi666.github.io/biodatacat/>.
+
+## Citation
+
+```{r citation, echo = FALSE, comment = ""}
+print(citation("biodatacat"), style = "text")
+```
+
+## Licence
+
+The package is released under the MIT licence. The catalogue is released under
+CC BY 4.0 on Zenodo (<https://doi.org/`r rel$doi`>).

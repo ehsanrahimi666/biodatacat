@@ -1,0 +1,121 @@
+---
+title: "Getting started with biodatacat"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with biodatacat}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE)
+short <- function(x, n = 60) ifelse(nchar(x) > n, paste0(substr(x, 1, n - 3), "..."), x)
+```
+
+biodatacat searches a catalogue of datasets about living organisms. Each row of
+the catalogue is one dataset (versions, copies and parts of a dataset are
+merged into one entry) with a persistent link and basic metadata. This vignette
+shows a search from start to finish.
+
+## The catalogue
+
+The full catalogue is a release on Zenodo. `bd_releases()` lists the releases
+with their DOI, size and checksum, and `bd_download()` downloads one into the
+user cache:
+
+```{r download, eval = FALSE}
+library(biodatacat)
+bd_releases()
+bd_download()        # once per release
+catalogue <- bd_catalogue()
+```
+
+The examples below run on the subset shipped with the package, which
+`bd_catalogue()` reads when no release has been downloaded.
+
+```{r example}
+library(biodatacat)
+catalogue <- bd_catalogue()
+dim(catalogue)
+bd_count(catalogue, by = "tier")
+```
+
+Entries come from four sources (`tier`):
+
+- `A_repository`: dataset records of repositories registered with DataCite,
+  such as Zenodo, Dryad, PANGAEA and figshare;
+- `A_miner`: datasets found by the scidata_miner pipeline in data journals,
+  articles with data statements, Dryad, Zenodo, DataCite and the Hugging Face Hub;
+- `L_library`: a library of global ecology datasets;
+- `B_web`: databases, atlases and monitoring programmes that publish data on
+  their own websites.
+
+Three columns qualify an entry. `group_basis` says how its taxon groups were
+assigned (title, scientific name, curation or subject keywords). `record_class`
+separates datasets from literature extracts (tables, figures and treatments
+extracted from articles) and from series with one DOI per item (a wood sample,
+station, fossil site, specimen or file). `core` is `TRUE` for datasets whose group is named in the title,
+by a scientific name or through curation, other than journal supplements and the
+extracts and series above. `known_issue` names documented data
+problems of a dataset, such as misplaced coordinates.
+
+## Searching by group, species or text
+
+`bd_search()` recognises the group names listed by `bd_groups()`, in common or
+scientific form:
+
+```{r groups}
+head(bd_groups(), 4)
+fish <- bd_search("fishes")
+table(fish$match)
+```
+
+With `related = TRUE` (the default), a search also returns datasets of broader
+and related groups, ranked after the datasets of the group itself. Any query
+that is not a group name is matched as text against titles and descriptions,
+so species names work directly:
+
+```{r species}
+bd_search("Apis mellifera")[, c("title", "tier", "year")] |>
+  transform(title = short(title)) |>
+  head(5)
+```
+
+## Narrowing the results
+
+`bd_filter()` keeps the entries that meet every condition given:
+
+```{r filter}
+marine <- bd_filter(fish, realm = "marine", core = TRUE)
+nrow(marine)
+recent <- bd_filter(marine, years = c(2015, 2026))
+bd_count(recent, by = "data_types")
+```
+
+The filters are `type` (data types), `realm`, `region` (continents and
+oceans), `extent`, `access` (access routes, such as "open_download" or
+"data_request"), `years`, `tier`,
+`supplements`, `core` and `text` (a regular expression on titles and
+descriptions).
+
+## Exporting citations
+
+`bd_cite()` writes one RIS or BibTeX record per entry:
+
+```{r cite}
+ris <- bd_cite(head(recent, 2), format = "ris")
+cat(head(ris, 12), sep = "\n")
+```
+
+With `file = "fish.ris"` the records are written to a file that EndNote,
+Zotero and Mendeley import.
+
+## Datasets published after a release
+
+`bd_live()` queries the DataCite REST API for dataset records that match a
+query, drops those already in the catalogue and those of excluded clients, and
+returns the rest. These records have not been screened for scope.
+
+```{r live, eval = FALSE}
+new <- bd_live("Danaus plexippus", n = 100)
+```

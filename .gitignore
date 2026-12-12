@@ -1,0 +1,18 @@
+# R
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+# build artefacts
+*.tar.gz
+*.tgz
+*.Rcheck/
+inst/doc/
+docs/
+# Python
+__pycache__/
+*.pyc
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,33 @@
+prefix,action,target,reason
+GDHY — global historical yields,exclude,,crop-yield grids; environmental and agricultural layer outside the scope
+Projected climate-change impacts on four major crops,exclude,,projected crop yields; outside the scope
+Annual global cropping intensity,exclude,,remote-sensing product; outside the scope
+"Global inventory of suitable, cultivable",exclude,,land-use layer; outside the scope
+EuroCrops — harmonised EU crop parcel,exclude,,land-use parcels; outside the scope
+USDA Crop Sequence Boundaries,exclude,,land-use parcels; outside the scope
+FAOSTAT — annual producer prices,exclude,,economic statistics; outside the scope
+FAOSTAT — crop and livestock production,exclude,,agricultural production statistics; outside the scope
+Ground-truthed drone images of leafy spurge,exclude,,drone imagery; remote sensing is outside the scope
+Database of Biodiversity Data Sources for Conservation Monitoring,exclude,,list of data sources rather than data about organisms
+Miscellaneous supplementary network tables,exclude,,sources not identified
+(copy) Noori et al. 2026,same_as,Curated global bee–plant interaction dataset (Noori,duplicate entry of the same dataset
+(copy) African plant–pollinator,same_as,African web-based plant–pollinator interaction data review,duplicate entry of the same dataset
+(copy) Honey bee forage plants of Africa,same_as,Geospatial atlas of honey bee forage plants in Africa,duplicate entry of the same dataset
+(copy) Agroforestry Species Switchboard,same_as,Agroforestry Species Switchboard (107,duplicate entry of the same dataset
+Native bee–plant interactions (Otto et al. 2017),same_as,Native bee–plant interactions for seed-mix design,duplicate entry of the same dataset
+bipartite R package example networks,same_as,Classic pollination networks,networks exported from an R package that redistributes the classic networks
+Apis mellifera occurrence records (BeeBDC-format extract),same_as,Globally synthesised and flagged bee occurrence dataset (BeeBDC),extract of the BeeBDC dataset
+GloBI — Global Biotic Interactions,reject_match,,name match is a study that audits GloBI
+GloBI — Global Biotic Interactions,web_resource,Global Biotic Interactions (GloBI),listed among the web resources
+Web of Life — pollination networks,reject_match,,name match is an unrelated phylogenetic dataset
+Web of Life — pollination networks,web_resource,Web of Life ecological networks,listed among the web resources
+BioTIME — biodiversity time series,reject_match,,DOI match is a dataset that BioTIME draws on
+BioTIME — biodiversity time series,web_resource,BioTIME database,listed among the web resources
+CropPol — global crop pollination database,reject_match,,name match holds data derived from CropPol for another study
+USDA NASS — honey prices,reject_match,,name match is a forecasting benchmark
+PREDICTS — land-use responses,reject_match,,"name match on the verb ""predicts"""
+GAVIA — Global Avian Invasions Atlas,reject_match,,name match is a set of loon (Gavia) tracking datasets
+GAVIA — Global Avian Invasions Atlas,match_doi,10.6084/m9.figshare.4234850,Dryad/Figshare data of the Global Avian Invasions Atlas
+PREDICTS — land-use responses,match_doi,10.5519/j4sh7e0w,2016 release of the PREDICTS database
+Occurrence records and distributions of tropical Asian butterflies,match_doi,10.6084/m9.figshare.25037645,Figshare data of the occurrence records
+Geospatial atlas of honey bee forage plants in Africa,match_doi,10.5281/zenodo.15181533,Zenodo data of the honey bee forage plant atlas

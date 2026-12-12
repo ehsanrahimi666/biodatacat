@@ -1,0 +1,5 @@
+dataset,wrong_doi,wrong_doi_points_to,corrected_doi,evidence
+"National records of 3,000 European bee and hoverfly species (Reverté et al.)",10.5281/zenodo.6448567,"IPBES thematic assessment report (DataCite resource type Report)",,"No dataset DOI found in DataCite (12 Dec 2026); the article DOI 10.1111/icad.12680 in the same row is kept"
+"Synthesised database of wild bee and hoverfly occurrence records in Europe",10.5281/zenodo.16412138,"Software: SafeguardEuropeanWildBee spatial data scripts (DataCite resource type Software)",,"No dataset DOI found in DataCite (12 Dec 2026)"
+"Global butterfly species richness (Pinkert et al. 2022)",10.5281/zenodo.3934939,"Software: Taxotools R package (DataCite resource type Software)",10.48600/mol-1sr2-nh14,"DataCite dataset record by Pinkert et al. (2022), Map of Life"
+"Climatic Risk Atlas of European Butterflies (Settele et al. 2008, BioRisk 1) with its 2009 Corrigenda",10.3897/biorisk.2.38,"Corrigenda of the Atlas (BioRisk 2, 2009)",10.3897/biorisk.1,"Crossref record 10.3897/biorisk.1: Climatic Risk Atlas of European Butterflies, BioRisk, 2008"

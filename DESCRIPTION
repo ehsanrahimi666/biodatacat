@@ -1,0 +1,26 @@
+Package: biodatacat
+Type: Package
+Title: Search a Global Catalogue of Biodiversity Datasets
+Version: 0.1.0
+Authors@R: c(
+    person("Ehsan", "Rahimi", email = "ehsanrahimi666@gmail.com",
+           role = c("aut", "cre"), comment = c(ORCID = "0000-0002-8401-472X")),
+    person("Chuleui", "Jung", email = "cjung@gknu.ac.kr", role = "aut"))
+Description: Search, filter, count and cite the entries of a global catalogue
+    of biodiversity datasets about living organisms, held in data repositories
+    and on the websites of databases and monitoring programmes, by taxon group,
+    species, data type, realm, region, extent and access route. The full
+    catalogue is downloaded once from its Zenodo release and cached. Datasets
+    published after a catalogue release can be found with a live query of the
+    DataCite REST API.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: jsonlite, tools, utils
+Suggests: testthat (>= 3.0.0), knitr, rmarkdown
+VignetteBuilder: knitr
+URL: https://github.com/ehsanrahimi666/biodatacat, https://ehsanrahimi666.github.io/biodatacat/
+BugReports: https://github.com/ehsanrahimi666/biodatacat/issues
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1

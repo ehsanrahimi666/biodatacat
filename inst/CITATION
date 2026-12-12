@@ -1,0 +1,28 @@
+bibentry(
+  bibtype = "Manual",
+  header = "To cite the biodatacat package in publications, use:",
+  title = "{biodatacat}: Search a Global Catalogue of Biodiversity Datasets",
+  author = c(person("Ehsan", "Rahimi"), person("Chuleui", "Jung")),
+  year = "2026",
+  note = paste("R package version", meta$Version),
+  url = "https://github.com/ehsanrahimi666/biodatacat",
+  textVersion = paste0(
+    "Rahimi, E., & Jung, C. (2026). biodatacat: Search a Global Catalogue of ",
+    "Biodiversity Datasets. R package version ", meta$Version, ". ",
+    "https://github.com/ehsanrahimi666/biodatacat")
+)
+
+bibentry(
+  bibtype = "Misc",
+  header = "To cite the catalogue, use:",
+  title = "A global catalogue of biodiversity datasets",
+  author = c(person("Ehsan", "Rahimi"), person("Chuleui", "Jung")),
+  year = "2026",
+  publisher = "Zenodo",
+  note = "Version 1.0.0",
+  doi = "10.5281/zenodo.25124249",
+  url = "https://doi.org/10.5281/zenodo.25124249",
+  textVersion = paste0(
+    "Rahimi, E., & Jung, C. (2026). A global catalogue of biodiversity datasets ",
+    "(Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25124249")
+)

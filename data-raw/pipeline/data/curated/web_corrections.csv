@@ -1,0 +1,8 @@
+entry_name,field,old,new,reason
+GBIF occurrence data (single resource),groups,bees;butterflies_moths,multi_taxon,GBIF covers all taxa; the earlier tag reflected the bee and butterfly search that found it
+IUCN Red List spatial data,groups,bees;butterflies_moths,multi_taxon,range maps are distributed for many taxonomic groups; the earlier tag reflected the bee and butterfly search that found it
+ITIS World Bee Checklist,data_types,distribution_ranges,checklists_taxonomy,the resource is a species checklist
+Discover Life bee species guide and world checklist,data_types,distribution_ranges,checklists_taxonomy,the resource is a species guide and checklist
+NCBI Taxonomy,groups,microorganisms,multi_taxon,"taxonomy of all organisms, not of microorganisms only"
+Open Tree of Life,link,https://tree.opentreeoflife.org/opentree/argus/opentree15.1@ott93302,https://tree.opentreeoflife.org/,the registry link opens one version of the synthetic tree; the home page of the tree browser is the stable address
+BeeBDC global bee occurrence dataset (Scientific Data 2023),doi,10.1038/s41597-023-02626-w,10.25451/flinders.21709757,the dataset DOI (Flinders University repository); the article DOI identifies the data paper

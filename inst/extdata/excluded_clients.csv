@@ -1,0 +1,37 @@
+client_id,reason
+gbif.gbif,GBIF datasets and occurrence downloads (GBIF listed once)
+purdue.re3data,registry records of data repositories (repositories with biodiversity data are web resources)
+ylqb.ybhfwy,DiSSCo digital specimens (one DOI per specimen)
+usc.dl,archival photographs of events
+ethz.wsllfi,Swiss National Forest Inventory result tables (listed once)
+psnc.ibspan,unrelated documents
+kudos.kudos,"summaries of publications on a research-communication platform, and spam; no datasets"
+inist.esrf,"synchrotron experiment sessions (scans of single specimens, protein crystallography)"
+wisc.bmrb,biomolecular NMR structures (molecular)
+statscan.diss,statistical tables of industries
+aip.figshare,supplementary material of physics journals
+vivli.search,clinical trial data
+sagebio.synapse,biomedical research data
+dartlib.dandi,neurophysiology recordings
+zbmed.dsmz,microbial strain records (listed once)
+wisc.neotoma,Neotoma fossil-site datasets (listed once)
+gbif.col,ChecklistBank checklists and Plazi treatments (ChecklistBank listed once)
+kmot.obis,OBIS-SEAMAP datasets (OBIS listed once)
+zypi.vnulkh,DSMZ StrainInfo strain records (one DOI per strain)
+cdl.ucsd,"UC San Diego Library digital collections (herbarium specimens, mass spectra)"
+ucdco.jjl,National Folklore Collection (folklore texts)
+pdsc.repo,PARADISEC (language and culture recordings)
+dans.archive,DANS archaeology finds
+bl.ads,Archaeology Data Service
+cul.r2r,Rolling Deck to Repository (ship instrument data)
+ardcx.curtin,Curtin University geochronology samples
+ryng.eocfuh,Worldwide Protein Data Bank structures
+caltech.data,CaltechDATA laboratory data
+bxbq.udhdyc,bonndata maize mutant-line records
+rg.rg,ResearchGate unpublished items
+ylyl.fair,"FAIRsharing records of standards, ontologies and databases"
+qpcj.ebas,EBAS atmospheric composition data
+asu.tdar,"tDAR archaeological records (burials, coding sheets)"
+cngb.gigadb,GigaDB genomic data and per-specimen files of GigaScience articles
+nrct.db1,theses and research reports of the National Research Council of Thailand registered as datasets
+gbif.*,GBIF node clients: GBIF-registered datasets (GBIF listed once)

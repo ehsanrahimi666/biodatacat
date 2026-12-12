@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+title: "biodatacat: Search a Global Catalogue of Biodiversity Datasets"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - family-names: Rahimi
+    given-names: Ehsan
+    orcid: "https://orcid.org/0000-0002-8401-472X"
+  - family-names: Jung
+    given-names: Chuleui
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/ehsanrahimi666/biodatacat"
+url: "https://ehsanrahimi666.github.io/biodatacat/"
+abstract: >-
+  An R package to search, filter, count and cite the entries of a global
+  catalogue of biodiversity datasets about living organisms, held in data
+  repositories, data journals and the websites of databases and monitoring
+  programmes.
+keywords:
+  - biodiversity
+  - datasets
+  - data discovery
+  - catalogue
+  - R
+references:
+  - type: dataset
+    title: "A global catalogue of biodiversity datasets"
+    authors:
+      - family-names: Rahimi
+        given-names: Ehsan
+      - family-names: Jung
+        given-names: Chuleui
+    version: 1.0.0
+    doi: 10.5281/zenodo.25124249
+    publisher:
+      name: Zenodo

@@ -1,0 +1,11 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.github$
+^data-raw$
+^README\.Rmd$
+^\.gitignore$
+^CITATION\.cff$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^LICENSE\.md$
