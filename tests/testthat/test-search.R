@@ -129,6 +129,8 @@ test_that("a release can be registered from a local file", {
 
 test_that("live search drops records already in the catalogue", {
   skip_on_cran()
+  skip_on_ci()
+  skip_if_not_installed("curl")
   skip_if_offline("api.datacite.org")
   x <- bd_live("Danaus plexippus", n = 50, data = cat_data)
   expect_true(all(x$status == "unchecked"))
