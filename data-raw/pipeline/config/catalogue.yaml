@@ -1,31 +1,30 @@
 # Specification of the global catalogue of biodiversity datasets (all living organisms).
 # Read by src/harvest_full.py, src/taxonomy.py and src/build_full.py.
 
-spec_version: 4
-frozen_on: "2026-12-13"
+spec_version: 12
 release_year: 2026          # publication years after this are flagged as implausible
 buddhist_era_clients: [nrct.db1]   # years after release_year are Thai Buddhist-era years (minus 543)
 
 scope:
   unit: one row per dataset (versions, copies and parts of a dataset merged)
-  include: >
-    Datasets whose records describe living organisms: taxa, traits, interactions, distributions and
-    range maps, abundance and monitoring, movement, behaviour and physiology, population genetics,
-    DNA barcodes and eDNA surveys, images or sound of organisms, and taxonomic checklists. Research data
-    products built from occurrence records are included, and so are field, farm and aquaculture data on cultivated
-    and domesticated organisms.
-  exclude:
-    occurrence_aggregators: GBIF- and OBIS-registered datasets (GBIF and OBIS are listed once as resources).
-    remote_sensing_environment: >
-      Satellite, airborne and drone imagery products and environmental layers (land cover, climate, soil,
-      vegetation indices, canopy height), even when used in biodiversity work.
-    molecular: genomes, transcriptomes, gene expression, proteomes, metabolomes, microbiomes, metagenomes.
-    biomedical_chemistry: clinical, laboratory-animal, feed, food and chemistry records.
-    other: software-only records, figures and texts of publications, specimen-level DOIs, occurrence downloads.
   bulk_clients_rule: >
     DataCite clients that mint one DOI per specimen, strain, plot result table or fossil site, or that hold
     unrelated documents, are not harvested record by record; where they hold biodiversity data they are
     listed once as a resource. Identified from the 20 largest clients of the all-organism query.
+  definition: >   # wording of the scope used in the Methods and in the instructions of the validation assessments
+    A dataset is in scope when its records describe living organisms: taxa and checklists, traits, interactions,
+    distributions and range maps, abundance and monitoring, movement, behaviour and physiology, population genetics,
+    DNA barcodes and eDNA surveys, and images or sound of organisms. Research data products built from occurrence
+    records, such as range maps, checklists and distribution models, are in scope, and so are field, farm and
+    aquaculture data on cultivated and domesticated organisms. Out of scope are occurrence records published through
+    GBIF or OBIS, whether as registered datasets or as downloads, exports and other copies of their records;
+    satellite, airborne and drone imagery and the products derived from it, hyperspectral and multispectral
+    measurements, LiDAR data, environmental layers (land cover, land use, climate, soil, vegetation indices, gridded
+    crop yields) and climate proxies; national production and price statistics; genomes, transcriptomes and
+    gene-expression, proteome, metabolome, microbiome and metagenome data; clinical, laboratory-animal, feed, food and
+    chemistry records; software-only records, articles, theses and other text documents; DOIs of single specimens,
+    strains or result tables; and data about anything other than organisms, such as people, economies, physics,
+    astronomy, engineering, materials or art.
 
 datacite:
   api: https://api.datacite.org/dois
@@ -54,31 +53,82 @@ datacite:
     gbif.col: ChecklistBank checklists and Plazi treatments (ChecklistBank listed once)
     kmot.obis: OBIS-SEAMAP datasets (OBIS listed once)
     zypi.vnulkh: DSMZ StrainInfo strain records (one DOI per strain)
-    cdl.ucsd: UC San Diego Library digital collections (herbarium specimens, mass spectra)
     ucdco.jjl: National Folklore Collection (folklore texts)
     pdsc.repo: PARADISEC (language and culture recordings)
-    dans.archive: DANS archaeology finds
     bl.ads: Archaeology Data Service
     cul.r2r: Rolling Deck to Repository (ship instrument data)
-    ardcx.curtin: Curtin University geochronology samples
     ryng.eocfuh: Worldwide Protein Data Bank structures
     caltech.data: CaltechDATA laboratory data
-    bxbq.udhdyc: bonndata maize mutant-line records
     rg.rg: ResearchGate unpublished items
     ylyl.fair: FAIRsharing records of standards, ontologies and databases
     qpcj.ebas: EBAS atmospheric composition data
     asu.tdar: tDAR archaeological records (burials, coding sheets)
     cngb.gigadb: GigaDB genomic data and per-specimen files of GigaScience articles
     nrct.db1: theses and research reports of the National Research Council of Thailand registered as datasets
+    inist.cds: CDS VizieR catalogues of astronomical data
+    stsci.mast: MAST archive of astronomical observations (Space Telescope Science Institute)
+    inist.cdsp: Sciences Po socio-political data service (survey data and software images)
+    jams.rurlqc: NASA Jet Propulsion Laboratory publication records (papers and presentations)
+    inist.ill: neutron-scattering experiments of the Institut Laue-Langevin
+    heliophy.spdf: space-physics data of the NASA Space Physics Data Facility
+    figshare.bm: British Museum records of collection objects, crafts and oral history
+    tib.ubp: pages of historical newspapers (OCR text)
+  # Clients that also hold research datasets: only these series of their records are excluded (publisher, or title
+  # with case ignored); their other records are screened like any other record
+  exclude_client_records:
+    bl.oxdb: {publishers: ["Bodleian Libraries, University of Oxford"], note: "items of the First World War Poetry Digital Archive (poems, letters and photographs); the research data of the University of Oxford are kept"}
+    dans.archive: {publishers: [DANS Data Station Archaeology, DANS Data Station Social Sciences and Humanities], titles: '^pan-\d{5,}', note: "archaeological finds and reports, finds of the Portable Antiquities of the Netherlands, and social-science and humanities records; the Life Sciences and Physical and Technical Sciences data stations are kept"}
+    bxbq.udhdyc: {titles: '^seedlings of the bonnmu mutant line\b', note: "photographs of the BonnMu maize mutant lines (one DOI per line); other bonndata records are kept"}
+    cdl.ucsd: {publishers: [MassIVE, BindingDB, CIL, OpenTopography, Magnetics Information Consortium (MagIC), "NEMAR (Neuroelectromagnetic Data Archive and Tools Resource)", Open Data Commons for Spinal Cord Injury (ODC-SCI), Open Data Commons for Traumatic Brain Injury (ODC-TBI), OpenHeritage3D, The Network Data Exchange - NDEx, Network Data Exchange (NDEx), ALERTCalifornia Archive], titles: '\bin (ellen browning scripps herbarium collection|cell image library|cell centered database|art of science|center for aerosol impacts on chemistry of the environment \(caice\))\s*$', note: "herbarium specimens, cell images, mass spectra, binding data, LiDAR topography, paleomagnetic, neurophysiology, laboratory-animal, molecular-network and heritage records, and art and chemistry collections; the research collections of the UC San Diego Library and its vegetation field data are kept"}
+  exclude_creators:             # uploaders of 3D models, scans and photographs of single museum objects (Zenodo)
+    Scan-the-World: 3D scans of sculptures and other artworks
+    The Precolumbian Museum: photographs of museum artefacts
+    GlobalDigitalHeritage: 3D models of museum objects and monuments
+    WirtualneMuzeaMalopolski: 3D models of museum objects
+    LapworthMuseum: 3D models of museum objects and fossils
+    The Hunt Museum: 3D models of museum objects
+    TheHuntMuseum: 3D models of museum objects
+    artsmia: 3D models of museum objects
+    bcdh: 3D models of museum objects
+    arkeologiskmuseum: 3D models of archaeological objects
+    uod_museums: 3D models of museum objects and specimens
+    britishmuseum: 3D models of museum objects
+    maritimeheritage: 3D models of maritime heritage objects
+    Museovirasto: 3D models of museum objects
+    gotlandsmuseum: 3D models of museum objects
+    cumingmuseum: 3D models of museum objects
+    portlandmuseum: 3D models of museum objects
+    sciencemuseum: 3D models of museum objects
+    spelthornemuseum: 3D models of museum objects
+    handsonculturalheritage: 3D models of heritage objects
+    ScarboroughMuseumsTrust: 3D models of museum objects
+    ScottishMaritimeMuseum: 3D models of museum objects
+    National Historical Museums: 3D models of museum objects
+    NHMWien: 3D models of museum objects and specimens
+    nebulousflynn: 3D models of sculptures and museum objects
+  exclude_object_descriptions: '\bobjaverse\b'   # 3D models of the Objaverse 1.0 collection (Sketchfab uploads) re-deposited on Zenodo: counted with the uploaders above
+  exclude_object_titles: '\baldrovandi digital twin\b'   # 3D models of single objects of the Aldrovandi collection (four DOIs per object): counted with the uploaders above
+  # Uploaders of journal articles and archive documents typed as datasets (matched on each creator name, case
+  # ignored): counted with text records
+  text_creators: '^(iosr journals|innspub journals)$|\banti-slavery\b.*\bdigital archive\b|\bdigital archive of (massachusetts anti-slavery|native american petitions)\b'
+  taxon_page_only_clients: [ethz.zora]   # publication repository (ZORA): records whose title is not a scientific name are publications, counted with text records; the taxon pages of the Swiss moss flora are kept
+  ml_platform_clients: [kaggle.kaggle, ieee.dataport, kqag.vgbkgw]   # Kaggle, IEEE DataPort and the Hugging Face Hub: machine-learning platform records, kept outside the core set
+  supplement_clients: [sage.journals, cifra.journals]   # every record is supplementary material of a journal article
+  ignored_subjects: '^(ddc:?\s*)?\d{3}(\.\d+)?\s'   # library classification numbers (Dewey classes such as "580 Plants (Botany)") are not organism groups
   harvest_exclude_clients: [gbif.gbif, ylqb.ybhfwy, usc.dl, ethz.wsllfi, psnc.ibspan, zbmed.dsmz, wisc.neotoma, gbif.col]
   # clients excluded in the query of the saved harvest; the other clients above are removed when the catalogue is built
   exclude_client_prefixes: ["gbif."]   # GBIF node clients: GBIF-registered datasets (GBIF listed once)
   exclude_resource_types: ["Digital Specimen"]
   ipt_metadata_clients: 'gbif|obis'   # resource type metadata counts as IPT only for these clients
   ipt_resource_types: [occurrence, occurrences, samplingevent, sampling event, checklist, metadata]   # datasets published through GBIF Integrated Publishing Toolkits (GBIF listed once)
-  text_resource_types: [text, dissertation, thesis, theses, report, article, journal article, book, book chapter, conference paper, presentation, preprint, poster]
-  text_title_patterns: ["documents from the us fish and wildlife service"]   # archives of agency documents, counted with text records
-  exclude_title_patterns: ["occurrence download", "global biodiversity information facility (gbif) species occurrences"]   # GBIF listed once
+  text_resource_types: [text, dissertation, thesis, theses, doctoral thesis, master thesis, bachelor thesis, report, article, journal article, paper, working paper, book, book chapter, book part, book copy (part of), conference paper, conference object, conference object part, conference, academic conference series, presentation, preprint, poster, guidebook]   # compared in lower case without spaces and punctuation (doctoralThesis = doctoral thesis)
+  text_type_data_clients: [ethz.da-rd]   # ETH Zurich Data Archive: research data filed by thesis type (PhD thesis, master thesis), kept as data
+  text_title_patterns: [".ppt", "documents from the us fish and wildlife service", "- cruise report. in data from scripps research expeditions"]   # archives of agency documents and cruise reports, counted with text records
+  occurrence_copy_titles:      # titles of copies of GBIF or OBIS occurrence records (cleaned, filtered or regional extracts); products built from such records are kept
+    source: '\b(gbif|obis|global biodiversity information facility|ocean biogeographic information system)\b'
+    records: '\b(occurrences?|occurences?|records?|downloads?|data ?sets?|data|extracts?|presences?)\b'
+    keep: '\b(maps?|mapping|models?|modell?ing|ranges?|niches?|checklists?|atlas\w*|traits?|sdms?|projections?|suitability|richness|diversity|phylogen\w*|analys[ie]s|code|scripts?|workflows?|pipelines?|packages?|metrics?|counts?|summar\w*|reviews?|bias\w*|coverage|cubes?|outputs?|rasters?|grids?|gridded|interactions?|knowledge graph|similarit\w*|frameworks?|predict\w*|investigat\w*|sensitive|tested|gaps?|completeness|indicators?|trends?|assessments?|leveraging|sharing|initiatives?|standards?|methods?|opportunit\w*|apps?|photos?|shifts?|corrected|per \d|by country|densit\w*|combined|compiled|literature|museums?|herbari\w*|field|surveys?|specimens?)\b'
+  exclude_title_patterns: ["reformatted to a darwin core archive", "occurrence download", "global biodiversity information facility (gbif) species occurrences", "custom obis export", "obis occurrence export", "obis occurence export", "(obis) occurrence data", "obis datasets behind"]   # GBIF and OBIS listed once
   year_partitions: [["*", 2010], [2011, 2014], [2015, 2015], [2016, 2016], [2017, 2017], [2018, 2019], [2020, 2020], [2021, 2021],
                     [2022, 2022], [2023, 2023], [2024, 2024], [2025, 2025], [2026, "*"]]
   description_chars: 1500
@@ -123,7 +173,7 @@ classification:
     - '\bgut flora\b'
     - '\b(fish[- ]?eye|fishbone)\b'
     - '\b(animal models?|laboratory animals?|animal experiments?)\b'
-    - '\b(phylogenetic|gene|species|consensus|ml|bayesian|maximum[- ]likelihood|time[- ]calibrated|dated|ultrametric|newick|nexus) trees?\b'
+    - '\b(phylogenetic|gene|species|consensus|ml|bayesian|maximum[- ]likelihood|time[- ]calibrated|dated|ultrametric|newick|nexus|superfamily|lineage|airway|bronchial) trees?\b'
     - '\btree files?\b'
     - '\btree[- ]search\w*\b'
     - '\bspecies[- ]specific\w*\b'
@@ -132,12 +182,35 @@ classification:
     - '\b(of animal origin|animal shelters?|companion animals?|pet animals?)\b'
     - '\bem[- ]?birds?\b'
     - '\(proceedings of [^)]*\)'   # conference names in titles of proceedings papers
-    - '\b(crab (pulsar|nebula)|rdf turtle|turtle (syntax|format|files?)|plant[- ]level|(steel|cement|coal|solar|wind|gas|desalination|sewage|recycling|incineration|bottling|heat|steam|thermal|hydropower|geothermal|biogas|chp|electricity|energy|refinery|packing|dairy|meat|industrial|production) plants?|family trees?|census trees?|genealog\w*|stuffed animals?|coral tts|fiji water|plant-based (fats?|burgers?|meats?|milks?|diets?|foods?|proteins?|products?|alternatives?)|flower ?pots?|minecraft|displayed trees|n-wasp|swift\W?bat\w*|bat\W?guano|atom\W?diatom\w*|diatomic|(bosonic|fermionic) (mixtures?|gas\w*)|(multi|two|three)-?(ple)?-?species (bosonic|fermionic|mixtures?|plasma|gas\w*)|new world|old world|global positioning( systems?)?)\b'
+    - '\b(crab (pulsar|nebula)|rdf turtle|turtle (syntax|format|files?)|plant[- ]level|(steel|cement|coal|solar|wind|gas|desalination|sewage|recycling|incineration|bottling|heat|steam|thermal|hydropower|geothermal|biogas|chp|electricity|energy|refinery|packing|dairy|meat|industrial|production) plants?|(?<!gene )family trees?|census trees?|genealog\w*( trees?)?|stuffed animals?|coral tts|fiji water|plant-based (fats?|burgers?|meats?|milks?|diets?|foods?|proteins?|products?|alternatives?|meals?)|(fish|meat)[- ]eaters|flower ?pots?|minecraft|displayed trees|n-wasp|swift\W?bat\w*|bat\W?guano|atom\W?diatom\w*|diatomic|(bosonic|fermionic) (mixtures?|gas\w*)|(multi|two|three)-?(ple)?-?species (bosonic|fermionic|mixtures?|plasma|gas\w*)|new world|old world|global positioning( systems?)?)\b'
     - '(?-i:\bFISH\b)'   # fluorescence in situ hybridisation
+    - '(?-i:\bSHRIMP(-RG)?\b)'   # Sensitive High-Resolution Ion MicroProbe (geochronology)
+    - '(?-i:\bCLAM\b)'   # CLAM age-depth models of sediment cores
+    - '(?-i:\bSNAIL\b)'   # acronym of a supernova classifier
+    - '\b(peacock|wood|poppy|crown|japanese|meadow|snowdrop|canada|alpine|tuberous|pasque|chinese|grape-?leaf|garden) anemones?\b'   # common names of plants of the genus Anemone (sea anemones are not in this genus)
+    - '\bsea[- ]?bird\b(?=\W{1,3}(electronics|scientific|sbe\w*|ctd\w*|cdt|tsg|thermosalinograph\w*|ascii|dissolved|optodes?|satlantic|microcat\w*|seacat\w*|seafet\w*|sensors?|instruments?|profilers?|gmbh|inc|rosette)\b)|\b(ctd\w*|sbe\w*|sensors?|profilers?|instruments?|rosette|hyperpro\w*)\W{1,3}sea[- ]?bird\b'   # Sea-Bird oceanographic instruments
+    - '\b(swift|herschel)[-/ ]bat\b'
+    - '\bbinary trees?\b'
+    - '\beia[- ]?(\d+[- ]?)?plants?\b'
+    - '\b(fish|krill|cod[- ]liver)[- ](oils?|meals?)\b'   # oils and meals as products (supplements, feeds)   # the BAT X-ray telescope of the Swift satellite and the Herschel-BAT sample of active galaxies
+    - '(?-i:\b(WASP|HAT-P|HATS|KELT|TrES|NGTS|TOI|Kepler|K2|TRAPPIST|CoRoT)-\d+\w*( [a-z]\b)?)|\b(jellyfish galax(y|ies)|spider pulsars?|sponge layers?|merger trees?|alkali species)\b'   # exoplanet and star names, and astronomy and modelling terms named after organisms
     - '\b(artificial bee colony|bees? (colony )?algorithms?|bee colony optimi[sz]\w*|honey ?bee mating optimi[sz]\w*|ant colony (optimi[sz]\w*|algorithms?|systems?)|ant ?lion optimi[sz]\w*|whale optimi[sz]\w*|gr[ae]y wolf optimi[sz]\w*|harris hawks? optimi[sz]\w*|moth[- ]flame optimi[sz]\w*|salp swarm\w*|dragonfly algorithms?|grasshopper optimi[sz]\w*|firefly algorithms?|cuckoo search\w*|bat algorithms?|bat[- –]dragonfly algorithms?|shuffled frog[- ]leap\w*( algorithms?)?|frog[- ]leaping|krill herd\w*|monarch butterfly optimi[sz]\w*|butterfly optimi[sz]\w*|dung beetle optimi[sz]\w*|sparrow search\w*|chimp optimi[sz]\w*|slime mou?ld algorithms?|marine predators? algorithms?|elephant herding\w*|cat swarm\w*|fruit fly optimi[sz]\w*|honey badger algorithms?|african vultures? optimi[sz]\w*|artificial gorilla troops?|pelican optimi[sz]\w*|zebra optimi[sz]\w*|walrus optimi[sz]\w*|crayfish optimi[sz]\w*|jellyfish search\w*|mayfly (algorithms?|optimi[sz]\w*)|bald eagle search\w*|golden eagle optimi[sz]\w*|black widow optimi[sz]\w*|coyote optimi[sz]\w*|spotted hyena optimi[sz]\w*|seagull optimi[sz]\w*|tunicate swarm\w*|aquila optimi[sz]\w*|reptile search algorithms?|bacterial foraging\w*|artificial fish swarm\w*|chicken swarm\w*|cockroach swarm\w*|emperor penguin optimi[sz]\w*|squirrel search\w*|lion optimi[sz]\w*|snake optimi[sz]\w*|red fox optimi[sz]\w*|moth[- ]eye|frog trace)\b'   # metaheuristic algorithms and optics terms named after animals
+    - '\b(polar bird|ti[- ]tree|lizard island|shark[- ]river|fish (river|creek)|flower garden banks?|one tree (island|reef)|mosquito (lagoon|creek|inlet)|moss landing|coral (gables|springs)|snake[- ](river|creek|valley)|humpback whale national marine sanctuary|lizard (point|head (pass|peak|wilderness)|ophiolite|complex)|stanley fish)\b'   # names of places, ships, sanctuaries and people
+    - '(?-i:\bANTs\b)|\badvanced normali[sz]ation tools\b|\bgrasshopper (plugin|plug-in|script|definition|parametric|component|code)s?\b|\brhino(ceros)?[- ]?(3d|grasshopper)\b|(?-i:\bWASP\b)|(?-i:\bFROG\b)|\bfrequency[- ]resolved optical gating\b|(?-i:\bMITEs?\b)|\bminiature inverted[- ]repeat\w*|(?-i:\bTURTLE\b)|(?-i:(?<!EFForTS-)(?<!EFFortS-)\bBEEs?\b)|\bbee-spoke\w*|\bbird[- ]?sql\w*|\bbird (benchmark|bench|dev set|text-to-sql)\b|\blivesqlbench\b|(?-i:\bBAT\b)|\bevaluation run of\b|\bopen[- ]llm\w*|\bdragonfly (44|telephoto|mission|titan|rotorcraft|landing)\b|\bflappy bird\b|\bfrog pond effects?\b|\bepic grasshopper\b|\bturtle (module|graphics)\b'   # acronyms (written in capitals), software, instruments and expressions named after organisms
+    - '\b(suffix|steiner|merkle|game|k-?d|quad|oct|avl|red[- ]black|huffman|dependency|prefix|trie|cover|segment|fenwick|interval|expression|abstract syntax|query) trees?\b|\btree[- ](kernels?|ensembles?|width|decompositions?|automat\w*|traversals?|boosting|splitting)\b|\bchristmas[- ]tree pattern\w*|\btree-based (models?|methods?|algorithms?)\b|\b(boosted|gradient[- ]boost\w*|extra|extremely randomi[sz]ed) trees?\b'   # trees in computing and statistics
+    - '\b(chemical|redox|cationic|anionic|metal|gas[- ]phase|electrolyte|freestream|oxidi[sz]ed|(acyl)?iminium|carbenium|oxonium|(one|two|three)-electron reduced|ionic|ion|molecular|reactive|radical|gas(eous)?|volatile|aerosol|plasma|trace|minor|charged|neutral(?![- ]species\b.*\b(populations?|communit\w*|coexist\w*|ecolog\w*|niches?)\b)|excited|surface|adsorbed|aqueous|hydroxyl|metal[- ]oxo|oxo|organic|inorganic|halogenated|sulfur|sulphur|nitrogen|oxygen|hydrogen|carbon|iron|arsenic|mercury|selenium|uranium|chlorine|iodine|bromine|antimony|chromium|vanadium|manganese|cobalt|nickel|copper|zinc|lead(?![- ]species (for|of|in) (the )?(forests?|stands?|woodlands?))|cadmium|tin|silver|gold|platinum|hydroxo|carbonate|sulfate|phosphate|nitrate|interstellar|ionospheric|atmospheric|cometary|s-bearing|n-bearing|c-bearing|electron|positron|neutron|mineral|lipid|organosulfur|organic sulfur|oligomeric|polymeric|monomeric|dimeric|ligand|adsorbate|oxide|hydride|carbonyl|nitrosyl)[- ]species\b|(?-i:\b(Fe|Cu|Zn|Mn|Mo|Co|Ni|Cr|Hg|Pb|Cd|Se|Sb|Sn|Al|Si|Ti|Pu|Ce|La|Pt|Pd|Au|Ag|Rh|Ru|Ir|Bi|Tl|Ga|Ge|Li|Mg|Ca|Sr|Ba|Cl|Br)(\((I|II|III|IV|V|VI)\))?([A-Z][a-z]?\d*)*\s+[Ss]pecies\b)|\bspecies (in|on|of) (aqueous|ice|zeolites?|solution|the (ionosphere|atmosphere|plasma))\b|\bmulti-?species,? (plasma|gas|mhd|ions?|fluid|dust|mixtures?|bose|fermi\w*|vicsek|kinetic|collisions?|multi-?reactions?|reactions?|reactive|electrochemi\w*|diffusion|adsorption)\b'   # chemical and physical species
+    - '\blichen (planus|sclerosus|simplex|nitidus|striatus|amyloidosis|ruber)\b|\b(intestinal|oral|vaginal|skin|nasal|cutaneous|fecal|faecal|conjunctival|urinary|subgingival|periodontal|normal) flora\b'   # medical terms
+    - '\bsponge[- ]cit(y|ies)\b|\b(graphene|carbon|silica|polymer|cellulose|aerogel|chitosan|melamine|polyurethane|metal|metallic|copper|nickel|iron|titanium|oil[- ]absorb\w*|superhydrophobic|conductive|loofah|kitchen) sponges?\b|\bsponge[- ](iron|electrodes?|materials?|structures?|beds?|filters?|carriers?)\b|\bmedullary sponge kidney\b|\bflower[- ](like|shaped)\b|\bnano-?flowers?\b'   # materials named after sponges and flowers
+    - '\b(machining|water distribution|bioenergy|cogeneration|electrolysis|hydrogen|ammonia|methanol|fertili[sz]er|textile|pulp( and paper)?|paper|brick|glass|asphalt|batch|mixing|crushing|rendering|slaughter|meat processing|reprocessing|pv|photovoltaic|agrivoltaic|agri-?pv|ethanol|biorefinery|biodiesel) plants?\b|\bplant[- ](by[- ]plant|wide)\b'   # industrial plants
+    - '\(al ?ga\)|\balga(as|n|p|sb)\b'   # semiconductor compounds of aluminium and gallium
+    - '\b(nah und fern|fern-?präkonditionierung)\b'   # German fern (far)
+    - '\bhydropower assets?\b.*?\bplants?\b|\b(units and plants|historical and laboratory plants)\b|(?-i:\bBat\.)(?=\s*[&,]|\s+[A-Z])|(?-i:\b[A-Z][a-z]+ [a-z]{3,}(?: (?:var|subsp)\. [a-z]+)? Bat\.)|(?-i:\bORCHID\b)'   # hydropower and power-plant databases, the mycologist Batista (Bat., also after a species name), the ORCHID materials database
+    - '\banemone (cylindrica|nemorosa|canadensis|coronaria|hupehensis|multifida|patens|pulsatilla|virginiana|ranunculoides|narcissiflora|sylvestris|tomentosa|rivularis|altaica|raddeana|hepatica|occidentalis|blanda|vitifolia|japonica|flaccida)\b|\banemone(?= flowers?\b)'   # the plant genus Anemone
+  # Matched also in species binomials of the GBIF Backbone (medical names such as Lichen ruber)
+  binomial_false_positives: '\blichen (planus|sclerosus|simplex|nitidus|striatus|amyloidosis|ruber)\b'
   literature_extract:            # Biodiversity Literature Repository items (Plazi): kept as a separate record class
     clients: [cern.zenodo]
-    item: '^(supplementary )?(table|figure|fig\.?|appendix)\s*[a-z]?\d+[a-z]?\b.*\s(in|from)\s'
+    item: '^(supplementary )?(table|figure|fig\.?|appendix)\s*[a-z]?\d+[a-z]?\b.*\s(in|from)\s|^(supplementary )?(tables?|figures?|figs?|plates?|appendix)\b\.?(?!\s+(and|of|for|with|source|data|to)\b)(?!\s+\d+\s*(and|&|to)\b)(?:[\s.\-\u2013:]*\S{0,8})?\s.*\s(in|from)\s'   # Table 2, Table II, Table A 1, Table S 1, Table ¹, TABLE. ... in <article>
     treatment: '\.\s*in:\s'
   station_series:                # one DOI per station, taxon and variable (LTER): kept, outside the core set
     clients: [edi.edi]
@@ -150,30 +223,53 @@ classification:
     min_digit_template: 20       # entries of one client whose titles differ only in tokens that contain digits
     min_prefix: 100              # entries of one client whose titles share the text before the first colon or bar
     prefix_exclude_clients: [edi.edi]   # LTER programme names precede distinct datasets
-    title_patterns: ['^tree-ring chronology of\b.*\bcompiled from tree samples\b']   # one DOI per site
+    title_patterns: ['^tree-ring chronology of\b.*\bcompiled from tree samples\b',   # one DOI per site
+                     '\bpart \d+ ?(/|of) ?\d+\b',                                   # parts of one dataset
+                     '\(table \d+(\.\d+)?, [^)]*\b(phd|doctoral) thesis\)',       # tables of a thesis
+                     '\btsd_\d+',                                                  # numbered recordings of one study
+                     '^pollen analys[ie]s ?[-\u2013] ?',                             # one DOI per pollen site
+                     '^cpr data request\b',                                         # extracts of the Continuous Plankton Recorder survey
+                     '\.(jpe?g|png|tiff?|gif|bmp)$',                                 # single image files
+                     '\.(xlsx?|csv|tsv|tab|txt|pdf|docx?|zip|rds|rdata|nc|shp|json|xml|mat|sav|dta|kmz?|gpkg|dbf|odt|ods|7z|rar|gz)$',   # single files titled by their file name
+                     '\bct volume\b|\bhistological serial sections\b|\bzmh [a-z]?\d{3,}\b|\bnhmw-(geo|zoo\d?|bot|min|pal|kar)\b|^(preserved specimen|holotype|paratype|ct data) of\b|^(micro-?ct|\u00b5ct|x-ray ct|ct) scan of\b|^(3d|three-dimensional) (digital )?(models?|scans?|reconstructions?|meshes|surface models?) of (an?|the)\b']   # single specimens and objects
+    month_names_as_digits: true  # in the digit template, month names count as tokens that vary (monthly items of one dataset)
+    taxon_page_min: 100          # entries of one client whose titles are a scientific name only (one DOI per taxon page of a flora)
+    taxon_page_exclude_clients: [cern.zenodo, figshare.ars, bl.mendeley, dryad.dryad]   # multidisciplinary repositories: such titles come from unrelated depositors
     generic_prefixes: [data, dataset, datasets, data underlying the publication, supplementary material, supplementary data, supporting information, raw data, metadata]
   exclusion_title_patterns:
     paleoclimate_proxies: '(\bnoaa/wds paleoclimatology\b|\b(isotop\w*|mg/ca|cd/ca|ba/ca|sr/ca|b/ca|li/ca|u/ca|mn/ca|[a-z]{1,2}/ca|trace[- ]elements?|cadmium|radiocarbon|14c|[δd]1[38][oc]\w*|delta ?1[38][oc]\w*|magnesium/calcium|strontium/calcium|boron/calcium|lithium/calcium|uranium/calcium|barium/calcium|cadmium/calcium|manganese/calcium|[δd]11b|delta ?11b)\b.*\b(foraminifer\w*|foramaminifer\w*|cibicid\w*|globigerin\w*|neogloboquadrin\w*|uvigerin\w*|globorotali\w*|orbulina|g\. ?(bulloides|ruber|inflata|sacculifer|truncatulinoides))|\b(foraminifer\w*|foramaminifer\w*|cibicid\w*|globigerin\w*|neogloboquadrin\w*|uvigerin\w*|globorotali\w*|orbulina|g\. ?(bulloides|ruber|inflata|sacculifer|truncatulinoides)).*\b(isotop\w*|mg/ca|cd/ca|ba/ca|sr/ca|b/ca|li/ca|u/ca|mn/ca|[a-z]{1,2}/ca|trace[- ]elements?|cadmium|radiocarbon|14c|[δd]1[38][oc]\w*|delta ?1[38][oc]\w*|magnesium/calcium|strontium/calcium|boron/calcium|lithium/calcium|uranium/calcium|barium/calcium|cadmium/calcium|manganese/calcium|[δd]11b|delta ?11b)\b)'
     coral_proxies: '(\b(corals?(?! reefs?\b)|coralline|porites)\b.*\b(sr/ca|mg/ca|u/ca|b/ca|ba/ca|li/ca|[a-z]{1,2}/ca|radiocarbon|14c|δ14c|delta ?14c|u-th|u-series|uranium[- ]series|230th|[δd]1[38][oc]\w*|delta ?1[38][oc]\w*|[δd]11b|delta ?11b|strontium/calcium|magnesium/calcium|boron/calcium|barium/calcium|uranium/calcium|isotop\w*|geochem\w*|proxy|proxies)\b|\b(sr/ca|mg/ca|u/ca|b/ca|ba/ca|li/ca|[a-z]{1,2}/ca|radiocarbon|14c|δ14c|delta ?14c|u-th|u-series|uranium[- ]series|230th|[δd]1[38][oc]\w*|delta ?1[38][oc]\w*|[δd]11b|delta ?11b|strontium/calcium|magnesium/calcium|boron/calcium|barium/calcium|uranium/calcium|isotop\w*|geochem\w*|proxy|proxies)\b.*\b(corals?(?! reefs?\b)|coralline|porites)\b)'   # not applied when the title names coral biology (coral_biology)
     coral_biology: '\b(tissues?|symbionts?|zooxanthellae|symbiodini\w*|trophic|diets?|feeding|heterotroph\w*|food webs?|physiolog\w*|bleaching)\b'
     collector_attribution: '^linked collectors and determiners for\b'   # people linked to GBIF specimen records
-    remote_sensing_platform: '\b(sentinel-?[12]|landsat|modis|viirs|lidar|uav|uas|airborne (lidar|laser\w*|imag\w*|hyperspectral|multispectral|remote\w*|sensors?|photograph\w*|geophysic\w*|electromagnetic\w*|gravity|magnetic\w*|radar|scanner\w*|platforms?|campaigns?)|aerial (images?|imagery|photographs?)|unmanned aerial\w*|unoccupied aerial\w*|uncrewed aerial\w*|orthophotos?|hyplant|airborne imaging|airborne observatory|aviris\w*|prism coral|coral reef airborne laboratory|imaging spectroscop\w*|multispectral|hyperspectral|orthomosaic\w*|remote(ly)?[- ]sens\w*|earth observation|copernicus land monitoring\w*|tandem-?x|solar[- ]induced (chlorophyll )?fluorescence|land[- ]water (classification|mask)\w*|seawifs|digital earth (africa|australia)|vegetation phenology and productivity|plant phenology index|urban atlas|small woody features \d{4}|ameriflux|fluxnet|eddy[- ]covariance|flux towers?|meteorological towers?|gnss)\b|\bflux\b.*\btowers?\b|\(raster \d+ ?k?m\)'
+    remote_sensing_platform: '\b(sentinel-?[12]|landsat|modis|viirs|lidar|uav|uas|airborne (lidar|laser\w*|imag\w*|hyperspectral|multispectral|remote\w*|sensors?|photograph\w*|geophysic\w*|electromagnetic\w*|gravity|magnetic\w*|radar|scanner\w*|platforms?|campaigns?)|aerial (images?|imagery|photographs?)|unmanned aerial\w*|unoccupied aerial\w*|uncrewed aerial\w*|orthophotos?|hyplant|airborne imaging|airborne observatory|aviris\w*|prism coral|coral reef airborne laboratory|imaging spectroscop\w*|multispectral|hyperspectral|orthomosaic\w*|remote(ly)?[- ]sens\w*|earth observation|copernicus land monitoring\w*|tandem-?x|solar[- ]induced (chlorophyll )?fluorescence|land[- ]water (classification|mask)\w*|seawifs|digital earth (africa|australia)|vegetation phenology and productivity|plant phenology index|urban atlas|small woody features \d{4}|icesat\w*|(?-i:GEDI)|avhrr|islscp\w*|(?-i:SMAP)(?!VEX)[\d-]*|(?-i:SMAPVEX)[\d -]*(?!.*\b(in situ|field[- ]measured|inventor(y|ies)|tree moisture)\b)|(?-i:SMOS)|sage (ii|iii)(/(iss|erbs))?|sam ii(/nimbus-?7)?|(?-i:TOMCAT|SLIMCAT)|ameriflux|fluxnet\w*|ozflux\w*|flux data releases?|eddy[- ]covariance|flux towers?|meteorological towers?|gnss)\b|\bflux\b.*\btowers?\b|\(raster \d+ ?k?m\)|\b(vegetation|canopy) height models?\b'
     satellite_imagery: '\bsatellite\b'      # excluded unless the title names tracking (telemetry_terms)
     satellite_products: '\bsatellite[- ](imagery|images?|derived|products?|photos?|scenes?|data)\b'   # always remote sensing
     telemetry_terms: '\b(track\w*|telemetry|telemetered|bio-?logging|tags?|tagged|tagging|argos|movebank|collar\w*|transmitter\w*|locations?|positions?|home ranges?|migrat\w*|movements?)\b'
     drone_terms: '\bdrones?\b'          # excluded unless the title names honeybees (honeybee_context)
     honeybee_context: '\b(bees?|apis|honey ?bees?|hives?|apiar\w*|brood|semen|sperm|hymenoptera)\b'
-    environment_layers: '\b(paleoclimatolog\w*|cropland\w*|cropping intensity|land[- ]?cover|land[- ]?use|climate (data|layers?|variables?|projections?)|climatolog\w*|bioclimatic|soil (maps?|data|properties|grids?)|ndvi|evi|vegetation (index|indices)|canopy height|tree cover|forest cover|digital elevation|elevation model|temperature (data|grids?|maps?))\b'
-    engineering: '\b(nano(particles?|crystal\w*|cellulose|composites?|materials?|fib(er|re)s?|tubes?)|biogas|biomethane|biodiesel|bioethanol|biofuels?|biochar|anaerobic (co-?)?digestion|adsorpti\w*|wastewater treatment|combustion plants?)\b|\b(production|consumption|technology|market|supply|grid) mix\b|\bat plant\b.*\(location:|\(location: [a-z]{2,5}\)\s*$'   # industrial life-cycle inventories
+    environment_layers: '\b(paleoclimatolog\w*|cropland\w*|cropping intensity|land[- ]?cover|land[- ]?use|climate (data|layers?|variables?|projections?)|climatolog\w*|bioclimatic|soil (maps?|data|properties|grids?)|ndvi|evi|vegetation (index|indices)|canopy height|tree cover|forest cover|digital elevation|elevation model|temperature (data|grids?|maps?))\b|\b(vegetation dryness ind(ex|ices)|tvdi)\b'
+    engineering: '\b(nano(particles?|crystal\w*|cellulose|composites?|materials?|fib(er|re)s?|tubes?)|biogas|biomethane|biodiesel|bioethanol|biofuels?|biochar|anaerobic (co-?)?digestion|adsorpti\w*|wastewater treatment|combustion plants?|hypersonic|transpiration[- ]cool\w*|stagnation points?)\b|\b(production|consumption|technology|market|supply|grid) mix\b|\bat plant\b.*\(location:|\(location: [a-z]{2,5}\)\s*$|\b(pudl|public utility data liberation)\b'   # industrial life-cycle inventories
     software: '(^(r |python |matlab |stata )?(source code|code|scripts?|software|r package|python package|r functions?|analysis code)\b(?!.*\bdata)|\b(llms?|large language models?|language models?|chatbots?|q?lora|qwen\w*|llama-?\d\w*|code ?llama|mistral-\d\w*|gpt-?\d\w*|instruction[- ]tun\w*|rlhf|text-to-sql\w*)\b)'
-    spam: '(shark tank.{0,80}(reviews?|gummies|weight loss|price|benefits|scam)|(cbd|keto|acv|thc)\W+(\w+\W+){0,4}gummies|gummies.{0,60}(reviews?|price|benefits|scam|official)|toenail fungus.{0,60}(reviews?|price|buy|official|remover)|male enhancement|official website|buy now)'
-    molecular: '\b(genome assembl\w*|chromosome-?(level|scale)|de novo assembl\w*|reference genomes?|whole[- ]genomes?|genome sequenc\w*|genomes?|genomic|transcriptom\w*|metagenom\w*|mitogenomes?|mitochondrial genomes?|rna-?seq|proteom\w*|methylom\w*|metabolom\w*|single-?cell|genomics?|whole[_ -]?genomes?|methylation|circ[_ -]?rnas?|mir-?\d+\w*|micro-?rna\w*|mirna\w*|sirnas?|gwas|genome-wide association\w*|chromatin|nucleosomes?|kegg|gene ontology|swi/snf|rnai|transcription factors?|gene famil(y|ies)|gene editing|ubiquitin\w*|autophag\w*|qiime\w*|silva (release|database|classifier)\w*|16s rrna|18s rrna|microbiom\w*|microbiota|phylogenom\w*|population genomic\w*|gene expression|crispr|chip-?seq|atac-?seq|long-?read sequenc\w*|nanopore|pacbio|illumina|official gene sets?|gene annotations?|mrna|multi-?omics)\b'
-    biomedical: '\b(patients?|clinical|hospital\w*|mri|eeg|ecg|fmri|cancer|tumou?rs?|carcinoma|cohort study|electronic health records?|covid-?19|sars-cov-2|human (brain|heart|blood|subjects?|participants?)|radiograph\w*|ct scans?|ultrasound|histopatholog\w*|psychiatr\w*|(?<!wild )(?<!house )(?<!deer )(?<!field )(?<!wood )(?<!harvest )(?<!spiny )(?<!white-footed )(?<!grasshopper )(?<!giant )(?<!striped )(?<!pocket )(?<!birch )(?<!jumping )(?<!kangaroo )(?<!cactus )(?<!oldfield )(?<!cotton )(?<!brush )(?<!meadow )(?<!marsupial )(?<!rock )mice|mouse model\w*|rodent models?|rat models?|sedative\w*|anxiolytic\w*|anti-?anxiety|diazepam|elisa|immunoglobulins?|antimicrobial resistance|neurons?|neuronal|neuroscien\w*|cell lines?|in vitro|tree[- ]shrew models?|depression-like|anxiety-like|systemic lupus|lupus erythematosus|an(a)?esthe\w*|amyloid\w*|stereotaxic|cerebrum)\b'
-    chemistry: '\b(small molecules?|molecular (dynamics|docking|structures?|simulations?|descriptors?)|smiles|drugs?|pharmac\w*|protein structures?|crystal structures?|compound librar\w*|ligands?|cheminformatic\w*|quantum chemi\w*|dft|binding affinit\w*|mycotoxin\w*)\b'
-  index_products: '\b(ndvi\w*|evi\d?|vegetation (index|indices)|gimms\w*|measures vip)\b'   # products not protected by plant_data_terms
+    spam: '(shark tank.{0,80}(reviews?|gummies|weight loss|price|benefits|scam)|(cbd|keto|acv|thc)\W+(\w+\W+){0,4}gummies|gummies.{0,60}(reviews?|price|benefits|scam|official)|toenail fungus.{0,60}(reviews?|price|buy|official|remover)|male enhancement|official website|buy now|obat aborsi|jual obat|apotik|cytotec)'
+    molecular: '\b(genome assembl\w*|chromosome-?(level|scale)|de novo assembl\w*|reference genomes?|whole[- ]genomes?|genome sequenc\w*|genomes?|genomic|transcriptom\w*|metagenom\w*|mitogenomes?|mitochondrial genomes?|rna-?seq|proteom\w*|methylom\w*|metabolom\w*|single-?cell|genomics?|whole[_ -]?genomes?|methylation|circ[_ -]?rnas?|mir-?\d+\w*|micro-?rna\w*|mirna\w*|sirnas?|gwas|genome-wide association\w*|chromatin|nucleosomes?|kegg|gene ontology|swi/snf|rnai|transcription factors?|gene famil(y|ies)|gene editing|ubiquitin\w*|autophag\w*|qiime\w*|silva (release|database|classifier)\w*|16s rrna|18s rrna|microbiom\w*|microbiota|phylogenom\w*|population genomic\w*|gene expression|crispr|chip-?seq|atac-?seq|long-?read sequenc\w*|nanopore|pacbio|illumina|official gene sets?|gene annotations?|mrna|multi-?omics)\b|\b(germline sets?|immunoglobulin\w*|ig receptors?|t[- ]cell receptors?)\b'
+    biomedical: '\b(patients?|clinical|hospital\w*|mri|eeg|ecg|fmri|cancer|tumou?rs?|carcinoma|cohort study|electronic health records?|covid-?19|sars-cov-2|human (brain|heart|blood|subjects?|participants?)|radiograph\w*|ct scans?|ultrasound|histopatholog\w*|psychiatr\w*|(?<!wild )(?<!house )(?<!deer )(?<!field )(?<!wood )(?<!harvest )(?<!spiny )(?<!white-footed )(?<!grasshopper )(?<!giant )(?<!striped )(?<!pocket )(?<!birch )(?<!jumping )(?<!kangaroo )(?<!cactus )(?<!oldfield )(?<!cotton )(?<!brush )(?<!meadow )(?<!marsupial )(?<!rock )mice|cell cultures?|cultured cells|cell viability|cytotoxicity|macrophages?|raw ?264\.?7|hela|hek ?293|mouse model\w*|rodent models?|rat models?|sedative\w*|anxiolytic\w*|anti-?anxiety|diazepam|elisa|immunoglobulins?|antimicrobial resistance|neurons?|neuronal|neuroscien\w*|cell lines?|in vitro|tree[- ]shrew models?|depression-like|anxiety-like|systemic lupus|lupus erythematosus|an(a)?esthe\w*|amyloid\w*|stereotaxic|cerebrum)\b|\b(wistar|wister|sprague[-\u2013 ]dawley|long[-\u2013 ]evans)\b|\b(in|of) (the )?((male|female|adult|young|aged|ageing|aging|juvenile|growing|immature|adolescent|neonatal|newborn|pregnant|lactating|diabetic|hyperglycemic|obese|hypertensive|normotensive|spontaneously|albino|laboratory|lab|treated|trained|enriched|ovariectomi[sz]ed|castrated|gonadectomi[sz]ed|ana?esthetized|mutant|transgenic|knockout|outbred|inbred|experimental|insulin-resistant|uninephrectomi[sz]ed|stz|streptozotocin-induced|alloxan-induced|induced|behaving|freely moving|conscious|wistar|wister|sprague[-\u2013 ]dawley|long[-\u2013 ]evans|fischer|lewis|and) ){0,3}(?-i:[Rr]ats?)\b(?![- ]?(snakes?|fish(es)?|kangaroos?|tails?|lungworms?))|\b(?-i:[Rr]ats?) (models?|brains?|livers?|kidneys?|hearts?|hippocamp\w*|serum|plasma|tissues?|cells?|neurons?|muscles?|colon|intestin\w*|aorta|retina\w*|spinal cords?|cortex|cortical|striatum|cardiomyocytes?|tongues?)\b|\b(?-i:[Rr]ats) (treated|fed|exposed|given|administered|subjected|injected)\b'
+    astronomy: '(?-i:\b(WASP|HAT-P|HATS|KELT|TrES|NGTS|TOI|Kepler|K2|TRAPPIST|CoRoT)-\d+)|\b(exoplanet\w*|exomoons?|(hot|warm|ultra-hot|inflated) (jupiters?|saturns?|neptunes?)|sub-neptunes?|super-earths?|brown dwarfs?|quasars?|pulsars?|supernova\w*|jwst|nircam|nirspec|niriss|spitzer|hubble space telescope|protoplanetary|interstellar|circumstellar|radial velocit\w*|globular clusters?|galaxies|galaxy (clusters?|mergers?|groups?|surveys?|evolution|formation)|(dwarf|spiral|elliptical|starburst|quiescent|failed|jellyfish|radio|active|satellite|host) galax(y|ies)|planetary atmospheres?|stellar (spectra|activity|flares?|rotation|populations?|winds?|convective\w*)|comets?(?! assays?)|martian|ionospher\w*|magnetospher\w*|heliospher\w*|redshifts?|cosmolog\w*|white dwarfs?|solar wind|radiation belts?|van allen probes?|planetary science)\b'   # astronomical and space-physics objects and observations; excluded when the title names no organism group
+    chemistry: '\b(small molecules?|molecular (dynamics|docking|structures?|simulations?|descriptors?)|smiles|drugs?|pharmac\w*|protein structures?|crystal structures?|compound librar\w*|ligands?|cheminformatic\w*|quantum chemi\w*|dft|binding affinit\w*|mycotoxin\w*|materials project|materials data on)\b'
+  index_products: '\b(ndvi\w*|evi\d?|vegetation (index|indices)|gimms\w*|measures vip)\b|\b(vegetation dryness ind(ex|ices)|tvdi)\b'   # products not protected by plant_data_terms
   plant_data_terms: '\b(communit(y|ies)|composition\w*|traits?|growth|diversity|richness|abundance|biomass|production|productivity|phenolog\w*|physiolog\w*|populations?|assemblages?|survival|mortality|recruitment|regeneration|germination|seedlings?|saplings?|inventor(y|ies)|plots?|census\w*|demograph\w*|flowering)\b'
+  biological_data_terms: '\b(net primary production|primary productivity|a?npp|bnpp|biomass|quadrats?|phenolog\w*|demograph\w*|population (densit\w*|dynamics|sizes?|structure|trends?|surveys?)|scats?|fauna\w*|flora|floral|species (richness|composition|diversity|abundances?|lists?|occurrences?)|community (composition|structure|dynamics|assembly)|abundances?|nests?|nesting|breeding|recruitment|survival|predation|foraging|diets?|throw traps?|dendrometers?|crown area|overstory|understory|standing crop|vegetation|seedlings?|litterfall|leaf phenology|wood density)\b'   # a title whose only organism word sits in one of the homonyms of homonym_rescue still names organisms with these terms (src/common.py: taxon_groups)
+  homonym_rescue: '\b(wildlife refuges?|shark[- ]river|species[- ]specific\w*|molecular species)\b'
+  homonym_rescue_exclude: '\b(human|people|households?|socio\w*|residents|patients|clinical|cardiovascular|diseases?|infect\w*|sepsis|aneurysms?|injur\w*|animal models?|laboratory|assays?|pcr|primers?|antibod\w*|probes?|isotopes?|mercury|methylmercury|reactive (oxygen|nitrogen) species|power plants?|(treatment|biogas|industrial|processing|desalination|pilot) plants?|plant-based|co-firing|coal|meat|bacteri\w*|phylogenetic trees?|cells?|domestic horses|companion animals?|titan)\b'
   # Wild rodents: "mice" does not mark a laboratory study when the title also names one of these contexts
-  wild_rodent_context: '\b(islands?|seabirds?|(?<!master )seeds?|dispersal|predation|predators?|foraging|phylogeograph\w*|habitats?|populations?|wild(?!-?type)|(?<!open )(?<!mixed )field|forests?|canop(y|ies)|burrow\w*|deserts?|grasslands?|trapping|trapped|surveys?|communit(y|ies)|ecolog\w*|(?<!non-)(?<!non )invasive|eradication|reintroduc\w*)\b'
+  cancer_crab: '\bcancer (pagurus|magister|borealis|irroratus|productus|antennarius|bellianus|gracilis|amphioetus|novaezelandiae|plebejus|setosus|anthonyi|branneri|oregonensis|jordani|johngarthi)\b|\bcancer\b(?=.*\bcrabs?\b)|\bcrabs?\b.*\bcancer\b'   # the crab genus Cancer: not a medical term
+  ultrasound_ecology: '\b(anti-?bat|bats?|moths?|katydids?|crickets?|orthoptera\w*|beetles?|insects?|echolocat\w*|sonar|hearing|auditory|pinnae|calls?|vocali[sz]ation\w*|communication|recordings?|acoustic\w*|predators?|prey|mimic\w*|voles?|rodents?|birds?)\b'   # ultrasound of animal communication and hearing: not a medical term
+  covid_ecology: '\b(lockdowns?|anthropause|restrictions|park closures?|reopenings?|human (activity|mobility)|wildlife|wild|free-?ranging|free-?living|deer|cervids?|spillover|spillback)\b'   # field studies of COVID-19 lockdowns and of SARS-CoV-2 in wild animals
+  covid_laboratory_or_people: '\b(inocul\w*|challenge|experimental infection|animal models?|hamster models?|in vivo|transgenic|vaccin\w*|spike|ace2|receptors?|in silico|molecular dynamics|organoids?|histolog\w*|histopatholog\w*|lesions?|tropism|viral loads?|interactome|proteins?|antivir\w*|owners?|ownership|perceptions?|mental health|well-?being|grief|fostering|shelters?|students?|reviews?|scoping|trials?|patients?|households?|companion animals?|pets?|veterinary|virulence|shedding|phylogen\w*|herbs?|medicinal|inhibitors?|bioactive|therapeutic|supply chains?|value chains?|agribusiness|claims|observational study|case-control|surfaces?)\b'   # COVID-19 and SARS-CoV-2 records are kept when the title names an organism group and a term of covid_ecology and none of these terms
+  molecular_population_terms: '\b(dna[- ]?barcod\w*|barcod\w*|metabarcod\w*|e-?dna|environmental dna|population genetic\w*|population genomic\w*|landscape genomic\w*|landscape genetic\w*|phylogeograph\w*|conservation genomic\w*|conservation genetic\w*|genetic (diversity|structure|differentiation|variation|connectivity|admixture)|population (structure|differentiation|connectivity|history|decline)|gene flow|microsatellite\w*|snps?|ddrad\w*|2b-?rad\w*|rad-?seq\w*|genotyping[- ]by[- ]sequencing|hybrid zones?|hybridi[sz]ation|introgression|admixture|demograph\w*|local adaptation|adaptive (divergence|variation)|speciation|species (boundaries|delimitation))\b'   # population genetics, DNA barcodes and eDNA surveys: in scope unless the title also names a term of molecular_strong
+  molecular_strong: '\b(genome assembl\w*|chromosome-?(level|scale)|de novo assembl\w*|reference genomes?|transcriptom\w*|metagenom\w*|mitogenomes?|mitochondrial genomes?|(chloroplast|plastid) genomes?|plastomes?|rna-?seq|proteom\w*|methylom\w*|metabolom\w*|single-?cell|methylation|circ[_ -]?rnas?|mir-?\d+\w*|micro-?rna\w*|mirna\w*|sirnas?|gwas|genome-wide association\w*|chromatin|nucleosomes?|kegg|gene ontology|swi/snf|rnai|transcription factors?|gene famil(y|ies)|gene editing|ubiquitin\w*|autophag\w*|qiime\w*|silva (release|database|classifier)\w*|16s rrna|microbiom\w*|microbiota|gene expression|crispr|chip-?seq|atac-?seq|official gene sets?|gene annotations?|mrna|multi-?omics|genome sequenc\w*|linkage maps?|qtls?|candidate genes?|gene cloning|genomic (selection|prediction|resources?)|marker development|genome-wide characteri[sz]ation|genome surveys?|breeding values?|expression (data|profil\w*)|draft genomes?|genome (provides|reveals|of)|(in situ|allele[- ]specific) hybridi[sz]ation|cytogenetic\w*|karyotyp\w*|comparative genomics?|introgression lines?|genomic librar(y|ies)|microsatellite distribution)\b'   # genomes, transcriptomes, gene expression, microbiomes and other molecular data: always molecular
+  wildlife_imagery_context: '\b(surveys?|surveying|counts?|counting|census\w*|detections?|detecting|detected|colon(y|ies)|abundance|nests?|nesting|individuals?|herds?|flocks?|photo-?identification|identification of individuals|haul-?outs?|rooker(y|ies)|tracking of animals)\b'   # remote-sensing words do not exclude a title that also names one of these and an animal group (images of organisms)
+  engineering_soil_terms: '\b(bio-?char\w*|compost\w*|vermicompost\w*|digestates?|manures?|fertili[sz]\w*|soil amendments?)\b'   # engineering words that do not exclude a title naming an organism group when no other engineering word is present
+  wild_rodent_context: '\b(islands?|seabirds?|(?<!master )seeds?|dispersal|predation|predators?|foraging|phylogeograph\w*|habitats?|populations?|wild(?!-?type)|(?<!open )(?<!mixed )field|forests?|canop(y|ies)|burrow\w*|deserts?|grasslands?|trapping|trapped|surveys?|communit(y|ies)|ecolog\w*|(?<!non-)(?<!non )invasive|eradication|reintroduc\w*|urban|native|nests?|nesting|seedlings?|reservoirs?|zoono\w*|ectoparasit\w*|parasit\w*|leptospir\w*|bartonella|hantavirus\w*|distributions?|evolution\w*|phylogen\w*|caught|captured|endemi\w*|rainforests?|fruits?|commensal|pests?|rodenticides?|biomes?)\b'
   remote_sensing_rule: >
     Exclude when the title matches remote_sensing_platform, or names a satellite without tracking terms; exclude
     when the title matches environment_layers, names no organism group other than tree, trees, vegetation, forest,
@@ -181,27 +277,27 @@ classification:
     with plant_data_terms.
   # Common names per group (case-insensitive). Scientific names are matched through the GBIF Backbone.
   group_patterns:
-    mammals: '\b(mammals?|mammalian|shrews?|rodents?|primates?|(?-i:(?!BATS\b))bats?|deer(?! park)|ungulates?|carnivores?|whales?|dolphins?|cetaceans?|marine mammals?)\b'
+    mammals: '\b(mammals?|mammalian|shrews?|rodents?|primates?|(?-i:(?!BATS\b))bats?|deer(?! park)|ungulates?|carnivores?|whales?|dolphins?|cetaceans?|marine mammals?|crab-eating (macaques?|monkeys?|fox(es)?|raccoons?|mongooses?|seals?))\b'
     birds: '\b(birds?|avian|songbirds?|seabirds?|shorebirds?|waterbirds?|waterfowl|raptors?|passerines?)\b'
     reptiles: '\b(reptiles?|lizards?|snakes?(?! river)|turtles?|tortoises?|crocodiles?|squamates?)\b'
     amphibians: '\b(amphibians?|frogs?|toads?|salamanders?|newts?|anurans?)\b'
     fishes: '\b(fish(?![- ]lake\b)|fishes|ichthyoplankton|sharks?(?! river)|reef fish(es)?|teleosts?|elasmobranchs?)\b'
-    bees: '\b(bees?|bumble ?bees?|honey ?bees?|stingless bees?)\b'
+    bees: '\b((?<!efforts-)bees?|bumble ?bees?|honey ?bees?|stingless bees?)\b'
     butterflies_moths: '\b(butterfl(y|ies)|moths?|lepidoptera)\b'
     beetles: '\b(beetles?|coleoptera)\b'
     other_insects: '\b(insects?|ants|wasps?|hymenoptera|diptera|hoverfl(y|ies)|mosquito(es)?|dragonfl(y|ies)|damselfl(y|ies)|odonata|grasshoppers?|orthoptera|aphids?|termites?|hemiptera)\b'
-    arachnids: '\b(spiders?(?! lake)|mites?|arachnids?|scorpions?|ticks)\b'
-    crustaceans: '\b(crustaceans?|crabs?|shrimps?|krill|copepods?|amphipods?|isopods?)\b'
+    arachnids: '\b(spiders?(?! lake)|mites?|arachnids?|scorpions?|ticks|tick (populations?|abundance|densit(y|ies)|surveys?|surveillance|collections?|counts?|infestations?|burdens?|phenology|activity))\b'
+    crustaceans: '\b(crustaceans?|crabs?(?!-eating)|shrimps?|krill|copepods?|amphipods?|isopods?)\b'
     molluscs: '\b(molluscs?|mollusks?|snails?|bivalves?|mussels?|oysters?|clams?|cephalopods?|squids?|octopus\w*|gastropods?)\b'
-    cnidarians: '\b(corals?(?! (sea|rapids)\b)|jellyfish|cnidarians?|anemones?)\b'
+    cnidarians: '\b(corals?(?! (sea|rapids)\b)|jellyfish|cnidarians?|anemones?|acropora|porites|pocillopora|montipora)\b'
     other_invertebrates: '\b(invertebrates?|macroinvertebrates?|nematodes?|earthworms?|annelids?|sponges?|echinoderms?|sea urchins?|starfish|(?!microzooplankton)\w*zooplankton|(?!(micro)?phytobenthos)\w*benthos|benthic invertebrates?|springtails?|collembola|myriapods?|millipedes?|centipedes?)\b'
     vascular_plants: '\b(plants?|vegetation|trees?(?![- ]?shrews?)|shrubs?|herbs?|grass(es)?|flowers?|flowering plants?|pollen|seedlings?|orchids?|angiosperms?|gymnosperms?|conifers?|ferns?|macrophytes?|seagrass(es)?|mangroves?|weeds?|flora)\b'
     bryophytes: '\b(bryophytes?|moss(es)?|liverworts?|hornworts?)\b'
     algae_protists: '\b(algae|alga|algal|seaweeds?|kelp|\w*phytoplankton|periphyton|(micro)?phytobenthos|microzooplankton|diatoms?|dinoflagellates?|foraminifer\w*|radiolaria\w*|protists?)\b'
     fungi_lichens: '\b(fungi|fungal|fungus|mushrooms?|mycorrhiza\w*|lichens?|macrofungi)\b'
-    microorganisms: '\b(bacteria|bacterial|bacterioplankton|archaea|microorganisms?|microbial strains?|yeasts?)\b'
+    microorganisms: '\b(bacteria|bacterial|bacterioplankton|archaea|microorganisms?|microbial strains?|yeasts?|cyanobacteri\w*|diazotroph\w*)\b'
     pollinators: '\b(pollinators?|flower visitors?|plant-pollinator)\b'
-    multi_taxon: '\b(biodiversity|species|taxa|taxonomic|fauna|wildlife|biota|organisms|animals?|vertebrates?|arthropods?|\w*plankton\w*)\b'
+    multi_taxon: '\b(biodiversity|species|taxa|taxonomic|fauna|wildlife|biota|organisms|animals?|vertebrates?|arthropods?|\w*plankton\w*|efforts-bee|biotic (effects?|communit(y|ies)|interactions?)|benthic (cover|communit(y|ies)|assemblages?|fauna))\b'
   # Backbone higher taxa that define each group (kingdom, phylum, class or order names).
   backbone_groups:
     mammals: {class: [Mammalia]}
@@ -254,13 +350,20 @@ deduplication:
   version_relations: [IsVersionOf, HasVersion, IsNewVersionOf, IsPreviousVersionOf]
   copy_relations: [IsIdenticalTo, IsVariantFormOf]
   part_relation: IsPartOf
-  part_merge_clients: [figshare.ars, pangaea.repository]
-  dataverse_clients: {gdcc.harvard-dv: 2, gdcc.icraf: 2, cdl.ucla: 2, rdg.prod: 1, subgoe.gro: 1}   # slashes in a dataset DOI; a file DOI has one more
-  version_suffixes: {figshare.ars: '\.v\d+$', bl.mendeley: '\.\d+$'}   # version DOI = concept DOI + suffix
+  part_merge_clients: [figshare.ars, pangaea.repository, cdl.ucsd]
+  dataverse_clients: {gdcc.harvard-dv: 2, gdcc.icraf: 2, cdl.ucla: 2, rdg.prod: 1, subgoe.gro: 1, tib.ukon: 2}   # slashes in a dataset DOI; a file DOI has one more
+  version_suffixes: {figshare.ars: '\.v\d+$', bl.mendeley: '\.\d+$', cdl.ucsb: '(?<=\d)\.\d+$', '*': '\.v\d+$'}   # version DOI = DOI of the dataset + suffix ('*': any other client; cdl.ucsb: revisions of KNB packages)
   republisher_clients: [gesis.icpsr]   # archives that republish datasets of other repositories: identical titles merged, the original kept
+  self_deposit_social_terms: '\b(replication (data|files?|package)|data and code for|econom\w*|poverty|polic(y|ies)|regulation|voting|votes?|consumers?|industry|industries|firms?|workers?|labou?r|wages?|prices?|housing|households?|students?|schools?|teachers?|academic|self-concept|neighbou?rhoods?|universit(y|ies)|faculty|incentives?|perceptions?|attitudes?|public opinion|willingness to pay|choice experiments?|dce|layoffs?|warn act|electric|reactors?|nuclear|cities|welfare|immigration|crime|health risks|mental health|anxiety|humans?|fevers?|vegetarian\w*|meats?|performance index|streamflows?)\b'   # openICPSR deposits whose titles name these are removed as social-science records
+  self_deposit_prefixes: [10.3886/e]   # openICPSR deposits of researchers (DOIs 10.3886/E...): screened as ordinary repository records, not as republished social-science studies
+  # Records of a republisher that are not merged with an original: copies of agency datasets when a creator is one of
+  # these agencies (kept, outside the core set; their year is the year of the copy); other records of the archive are
+  # social-science data and are removed.
+  republisher_copy_creators: '\b(forest service|national park service|fish (and|&) wildlife services?|environmental protection agency|national agricultural library|agricultural research service|geological survey|usgs|national oceanic and atmospheric administration|noaa|bureau of land management|natural resources conservation service|department of natural resources|department of fish and (game|wildlife)|department of agriculture|usda|department of the interior|centers for disease control( and prevention)?|department of health and human services|department of energy|army corps of engineers|department of homeland security|economic research service|national agricultural statistics service)\b'
   title_match: exact match of normalised title (at least 15 characters; markup, prefixes such as 'Data from', a leading acronym, file extensions and version labels removed) and the same first-creator surname, in any repository and year
   keep_rule: original repository record over a preservation copy, collection over its parts, concept DOI over versions, then earliest registration
   paper_relations: [IsSupplementTo, IsReferencedBy, IsCitedBy, IsDescribedBy, IsDocumentedBy]
+  doi_issn_year_prefixes: ["10.26786/"]   # DOIs that end with an ISSN, the year in brackets and a number (Journal of Pollination Ecology): complete, not cut SICI DOIs
   data_doi_prefixes: ["10.5281/", "10.5061/", "10.6084/", "10.17632/", "10.1594/", "10.15468/", "10.48580/", "10.6073/", "10.5285/", "10.7910/"]
 
 taxonomy:
@@ -360,21 +463,44 @@ benchmarks:
     Italian National Database of Monovarietal Extra Virgin Olive Oils: other subject
   web_offline:                   # resources found offline when the curated list was checked
     Tree of Life Web Project: offline since November 2025 (note of the curated record)
+    ZFMK Biodiversity Data Center: page not found (HTTP 404) on 14 December 2026; no page of the data centre on the site of the Leibniz Institute for the Analysis of Biodiversity Change
+    National Ecosystem Data Bank: site not found (HTTP 404) on 14 December 2026
+    Tree Atlas Project: site gone (HTTP 410) on 14 December 2026
+    Portal de datos de Biodiversidad: host name not found (DNS) on 15 December 2026
   web_listed_twice:              # the same resource listed again under another name
     TRY: TRY Plant Trait Database
   web_inactive_marker: '<<<!!!<<<'   # re3data's notice of an offline, closed or moved repository
-  miner_harvest_dates: 9-10 September 2026   # modification times (UTC) of the scidata_miner stage files
+  miner_harvest_dates: 9-10 September 2026   # modification times (UTC) of the scidata_miner stage files (data/inputs/miner_stage_files.csv)
   miner_source: scidata_miner_project/out/master.csv        # in the library folder; copied without abstracts by src/inputs.py
   miner_master: data/inputs/miner_records.csv.gz
   miner_excluded_data_kinds: ["point cloud / LiDAR"]   # remote sensing, as satellite, drone and LiDAR titles
   miner_excluded_types: [review]                     # literature reviews are not datasets
   miner_open_metadata_sources: [zenodo, dryad, datacite]   # descriptions copied only from CC0 repository metadata
+  miner_ml_hub_sources: [huggingface]   # machine-learning dataset hubs: titles are repository names, most records lack descriptions; kept outside the core set
+  # Hub records of tests, benchmarks, language-model and code data, sequences, synthetic or augmented copies, country
+  # statistics, robotics, drawings, question-answer and chat data, mathematics and text corpora are removed (matched in the title and the repository name of the link).
+  miner_ml_hub_exclude: '\b(test|tests|testing|demo|toy|dummy|tmp|debug|sql|text to sql|tokeni[sz]ed|instruct\w*|vqa|cot|eval\w*|gemma|llama|qwen|mistral|gpt\w*|llm\w*|prompt\w*|embedding\w*|benchmark\w*|livesqlbench|guard|usersim|cds|\d+ ?bp|genom\w*|nucleotide\w*|autointerp|synthetic|synth|fake|augment\w*|aug\d*|owid|our world in data|unsdg|aichi|statistics|prices?|stuffed|lego|mug|robot\w*|lerobot|rlbench|cartoon|anime|precure|fireemblem|numinamath|electricsheep\w*|sdxl|dall e\w*|dalle\w*|convos?|im2latex|sobol|gaussian noise|randomnoise|humaneval|openai|bird ?bench|flora ?bench|stockfish|fishtest|pgns?|codenib|sequences?|corpus|chat\w*|qa|math\w*|reasoning|translation|summary review|wikipedia)\b'
+  miner_excluded_client_prefixes: data/curated/excluded_client_prefixes.csv   # DOI prefixes of the excluded clients (DataCite API, 15 December 2026): scidata_miner records with these DOIs are removed
+  miner_excluded_doi_prefixes: ["10.25504/fairsharing.", "10.6067/"]   # FAIRsharing records of standards and databases; tDAR archaeological records
+  # Links that are not public dataset pages (private share links, drafts, profile and collection pages)
+  miner_private_links: 'figshare\.com/s/|datadryad\.org/stash/share/|data\.mendeley\.com/(drafts|datasets/[^/]+/(edit|draft))|datadryad\.org/(resource|stash)/?$|figshare\.com/authors/|dataverse\.harvard\.edu/dataverse/|[?&]view_only='
+  previous_release_ids: data/inputs/entry_ids_previous.csv.gz   # entry_id of each entry of the previous release with its DOI, link and member DOIs (src/previous_ids.py); ids are kept for the same datasets
 
 labelling_sample:
   n: 340
   sizes: {repository_core: 200, repository_subjects: 60, data_papers: 40, library: 20, web: 20}
-  seed: 20261213   # entries of each stratum ranked by SHA-256 of 'seed|DOI or link'; the smallest are drawn
+  seed: 20261216   # entries of each stratum ranked by SHA-256 of 'seed|DOI or link'; the smallest are drawn
   strata: [tier, group match in title or scientific name, group match only in subjects]
+
+recall_sample:                   # harvested records removed by the screening, assessed with the scope definition of the catalogue
+  n_per_stratum: 15              # records of each removal rule (all records of a rule with fewer)
+  seed: 20261216                 # records ranked by SHA-256 of 'seed|DOI'; the smallest are drawn
+  client_strata: [excluded client]   # rules whose records are sampled per client, as separate strata
+  n_per_client: 10               # records of each client of these rules (all records of a client with fewer)
+  not_sampled: [excluded client (listed once), published through a GBIF IPT, occurrence download, digital specimen, record without a title]   # resources listed once and specimen-level DOIs (outside the scope by definition), and records without a title (cannot be judged)
+
+validation:
+  assessment_seed: 20261216      # rows of the assessment files ordered by SHA-256 of 'seed|step|DOI or link' (src/assessment_files.py)
 
 regions:
   # removed before continents and extent are assigned: places named after European countries, funders, and

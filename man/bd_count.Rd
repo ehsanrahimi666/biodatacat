@@ -11,15 +11,15 @@ bd_count(x, by = "groups")
 
 \item{by}{Column to count by; multi-valued columns ("groups", "data_types",
 "realms", "regions") are split at semicolons, so an entry counts once in
-each of its values.}
+each of its values. "decade" counts by decade of publication.}
 }
 \value{
 A data frame with the values of \code{by} and the number of entries,
-largest first.
+largest first (decades in time order).
 }
 \description{
 Count catalogue entries by a column
 }
 \examples{
-bd_count(bd_search("birds"), "data_types")
+bd_count(bd_search("birds", data = bd_catalogue()), "data_types")
 }

@@ -18,20 +18,24 @@ wisc.neotoma,Neotoma fossil-site datasets (listed once)
 gbif.col,ChecklistBank checklists and Plazi treatments (ChecklistBank listed once)
 kmot.obis,OBIS-SEAMAP datasets (OBIS listed once)
 zypi.vnulkh,DSMZ StrainInfo strain records (one DOI per strain)
-cdl.ucsd,"UC San Diego Library digital collections (herbarium specimens, mass spectra)"
 ucdco.jjl,National Folklore Collection (folklore texts)
 pdsc.repo,PARADISEC (language and culture recordings)
-dans.archive,DANS archaeology finds
 bl.ads,Archaeology Data Service
 cul.r2r,Rolling Deck to Repository (ship instrument data)
-ardcx.curtin,Curtin University geochronology samples
 ryng.eocfuh,Worldwide Protein Data Bank structures
 caltech.data,CaltechDATA laboratory data
-bxbq.udhdyc,bonndata maize mutant-line records
 rg.rg,ResearchGate unpublished items
 ylyl.fair,"FAIRsharing records of standards, ontologies and databases"
 qpcj.ebas,EBAS atmospheric composition data
 asu.tdar,"tDAR archaeological records (burials, coding sheets)"
 cngb.gigadb,GigaDB genomic data and per-specimen files of GigaScience articles
 nrct.db1,theses and research reports of the National Research Council of Thailand registered as datasets
+inist.cds,CDS VizieR catalogues of astronomical data
+stsci.mast,MAST archive of astronomical observations (Space Telescope Science Institute)
+inist.cdsp,Sciences Po socio-political data service (survey data and software images)
+jams.rurlqc,NASA Jet Propulsion Laboratory publication records (papers and presentations)
+inist.ill,neutron-scattering experiments of the Institut Laue-Langevin
+heliophy.spdf,space-physics data of the NASA Space Physics Data Facility
+figshare.bm,"British Museum records of collection objects, crafts and oral history"
+tib.ubp,pages of historical newspapers (OCR text)
 gbif.*,GBIF node clients: GBIF-registered datasets (GBIF listed once)

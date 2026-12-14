@@ -1,23 +1,27 @@
 Package: biodatacat
 Type: Package
 Title: Search a Global Catalogue of Biodiversity Datasets
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: c(
     person("Ehsan", "Rahimi", email = "ehsanrahimi666@gmail.com",
            role = c("aut", "cre"), comment = c(ORCID = "0000-0002-8401-472X")),
     person("Chuleui", "Jung", email = "cjung@gknu.ac.kr", role = "aut"))
-Description: Search, filter, count and cite the entries of a global catalogue
-    of biodiversity datasets about living organisms, held in data repositories
-    and on the websites of databases and monitoring programmes, by taxon group,
-    species, data type, realm, region, extent and access route. The full
-    catalogue is downloaded once from its Zenodo release and cached. Datasets
-    published after a catalogue release can be found with a live query of the
-    DataCite REST API.
+Description: Search, filter, summarise, browse, export and cite the entries
+    of a global catalogue of biodiversity datasets that name living organisms,
+    held in data repositories and on the websites of databases and monitoring
+    programmes. Entries are found by taxon group or part of a group (such as
+    seabirds or bumblebees), scientific name (with synonyms from the GBIF
+    Backbone Taxonomy), DOI of a dataset or article, or free text with phrases,
+    alternatives and exclusions, and narrowed by data type, realm, region,
+    extent, years, repository, licence and access route; an interactive app
+    offers the same search. The full catalogue is downloaded once from its
+    Zenodo release and cached. Datasets not in a catalogue release can be found
+    with live queries of the DataCite and GBIF APIs.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Depends: R (>= 4.1.0)
-Imports: jsonlite, tools, utils
-Suggests: testthat (>= 3.0.0), knitr, rmarkdown
+Imports: jsonlite, stats, tools, utils
+Suggests: testthat (>= 3.0.0), knitr, rmarkdown, shiny, curl
 VignetteBuilder: knitr
 URL: https://github.com/ehsanrahimi666/biodatacat, https://ehsanrahimi666.github.io/biodatacat/
 BugReports: https://github.com/ehsanrahimi666/biodatacat/issues

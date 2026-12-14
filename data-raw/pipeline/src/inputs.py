@@ -11,10 +11,12 @@ What it does
 Inputs
     LIBRARY_ROOT (environment variable; default: the parent of this folder): BM["library_source"], BM["miner_source"]
 Outputs
-    data/inputs/library_list.csv, data/inputs/miner_records.csv.gz
+    data/inputs/library_list.csv, data/inputs/miner_records.csv.gz, data/inputs/miner_stage_files.csv (size and
+    modification time of the scidata_miner output files, which date the harvest)
 Run
     python src/inputs.py
 """
+import datetime as dt
 import gzip
 import io
 import os
@@ -76,6 +78,11 @@ def main() -> None:
     m.to_csv(buf, index=False)
     with gzip.GzipFile(ROOT / BM["miner_master"], "wb", compresslevel=6, mtime=0) as fh:
         fh.write(buf.getvalue().encode("utf-8"))
+    stage = sorted((f for f in (LIB / BM["miner_source"]).parent.iterdir() if f.suffix in (".jsonl", ".csv")),
+                   key=lambda f: f.stat().st_mtime)
+    pd.DataFrame([{"file": f.name, "bytes": f.stat().st_size,
+                   "modified_utc": dt.datetime.fromtimestamp(f.stat().st_mtime, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+                  for f in stage]).to_csv(out / "miner_stage_files.csv", index=False)
     print(f"library list: {len(lib)} rows kept; left out: {int(own.sum())} folders of the authors' own analyses and "
           f"{int((layers & ~own).sum())} climate and land-cover layers; miner records: {len(m)}")
 

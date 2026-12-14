@@ -53,27 +53,51 @@ Entries come from four sources (`tier`):
 Three columns qualify an entry. `group_basis` says how its taxon groups were
 assigned (title, scientific name, curation or subject keywords). `record_class`
 separates datasets from literature extracts (tables, figures and treatments
-extracted from articles) and from series with one DOI per item (a wood sample,
-station, fossil site, specimen or file). `core` is `TRUE` for datasets whose group is named in the title,
-by a scientific name or through curation, other than journal supplements and the
-extracts and series above. `known_issue` names documented data
+extracted from articles), from series with one DOI per item (a wood sample,
+station, site, specimen, object, file, month or taxon page), from copies of
+agency datasets republished by another archive and from records of the
+machine-learning platforms Hugging Face Hub, Kaggle and IEEE DataPort. `core` is `TRUE` for datasets whose group is
+named in the title, by a scientific name or through curation, other than
+journal supplements and the classes above. `known_issue` names documented data
 problems of a dataset, such as misplaced coordinates.
 
-## Searching by group, species or text
+## Searching by group
 
-`bd_search()` recognises the group names listed by `bd_groups()`, in common or
-scientific form:
+`bd_search()` recognises the names listed by `bd_groups()`: taxon groups in
+common or scientific form, parts of groups and topics.
 
 ```{r groups}
-head(bd_groups(), 4)
+head(bd_groups()[, c("alias", "group", "related")], 4)
 fish <- bd_search("fishes")
 table(fish$match)
 ```
 
 With `related = TRUE` (the default), a search also returns datasets of broader
-and related groups, ranked after the datasets of the group itself. Any query
-that is not a group name is matched as text against titles and descriptions,
-so species names work directly:
+and related groups, ranked after the datasets of the group itself. Curated
+resources (databases, atlases and the library datasets) rank first, and journal
+supplements, literature extracts, items of series, republished copies and
+machine-learning platform records rank last.
+
+Names of parts of a group, such as "seabirds", "bats", "bumblebees", "corals",
+"conifers" or "crops", return the datasets of the group whose title or
+description mentions that part (`match` is "subgroup"); `narrow = FALSE`
+returns the whole group. Topics such as "invasive species", "endangered
+species", "pollination" or "fisheries" are searched in all entries. These names
+are matched by patterns, which can also match other meanings of a word; matches
+in the title (`in_title`) are more reliable than matches in the description,
+which rank lower, and `fields = "title"` searches titles only.
+
+```{r parts}
+seabirds <- bd_search("seabirds")
+table(seabirds$match)
+invasive <- bd_search("invasive species")
+nrow(invasive)
+```
+
+## Scientific names and DOIs
+
+Without a GBIF lookup, a scientific name is searched as free text: both words
+must appear in the title or description.
 
 ```{r species}
 bd_search("Apis mellifera")[, c("title", "tier", "year")] |>
@@ -81,24 +105,95 @@ bd_search("Apis mellifera")[, c("title", "tier", "year")] |>
   head(5)
 ```
 
-## Narrowing the results
+With `gbif = TRUE` (an internet connection is needed), a capitalised genus,
+species or subspecies name is resolved with the GBIF species API. If GBIF
+matches it exactly, the name, its accepted name and its synonyms are searched
+as whole names, and the datasets of its catalogue group are added at a lower
+rank (`match` is "taxon group"), because they may include the species without
+naming it; otherwise the query is searched as free text. `bd_taxon()` returns
+the lookup itself.
+
+```{r gbif, eval = FALSE}
+bd_taxon("Bombus terrestris")
+bumblebee <- bd_search("Bombus terrestris", gbif = TRUE)
+```
+
+A DOI finds the entry of a dataset, of one of its versions or parts, or the
+datasets of an article; `bd_doi()` does the same for several DOIs and says how
+each entry was found.
+
+```{r doi}
+x <- catalogue[!is.na(catalogue$related_paper_dois), ][1, ]
+article <- strsplit(x$related_paper_dois, ";")[[1]][1]
+bd_doi(article)[, c("entry_id", "doi_query", "doi_role")]
+```
+
+## Free text
+
+Any other query is searched in titles and descriptions. Words must all appear,
+in any order and without regard to case (singular and plural forms match each
+other); `"quoted phrases"` must appear as written; `OR` (in capitals) between
+two terms accepts either; a term
+preceded by `-` must not appear; and `*` at the end of a word matches any
+ending. `regex = TRUE` reads the query as a regular expression instead, and
+`fields` adds other columns, such as `creators`.
+
+```{r text}
+nets <- bd_search('"pollination network*" OR "plant-pollinator"')
+nrow(nets)
+nrow(bd_search("bees -honey*"))
+```
+
+Several queries are combined with `combine = "any"` (the default) or `"all"`;
+the `query` column says which queries found each entry:
+
+```{r several}
+bees_pesticides <- bd_search(c("bees", "pesticide*"), combine = "all")
+nrow(bees_pesticides)
+```
+
+## Narrowing, sorting and summarising
 
 `bd_filter()` keeps the entries that meet every condition given:
 
 ```{r filter}
 marine <- bd_filter(fish, realm = "marine", core = TRUE)
 nrow(marine)
-recent <- bd_filter(marine, years = c(2015, 2026))
+recent <- bd_filter(marine, years = c(2015, 2026), open_licence = TRUE)
 bd_count(recent, by = "data_types")
 ```
 
 The filters are `type` (data types), `realm`, `region` (continents and
-oceans), `extent`, `access` (access routes, such as "open_download" or
-"data_request"), `years`, `tier`,
-`supplements`, `core` and `text` (a regular expression on titles and
-descriptions).
+oceans), `group`, `extent`, `access` (access routes, such as "open_download"),
+`licence` and `open_licence`, `repository` (for example "zenodo|dryad"),
+`creator`, `years`, `min_citations`, `min_downloads`, `has_doi`,
+`record_class`, `tier`, `supplements`, `core`, `known_issues` (`FALSE` drops
+entries with documented data problems), `text` (entries must match) and
+`exclude` (entries must not match), the last two being regular expressions on
+titles and descriptions.
 
-## Exporting citations
+`bd_sort()` orders entries by rank, year, citations, downloads or title, and
+`bd_summary()` describes a set of entries:
+
+```{r summary}
+head(bd_sort(recent, "newest")$year)
+bd_summary(fish, top = 4)
+```
+
+## Browsing and exporting
+
+`bd_browse()` writes the entries to an HTML table with a link for every dataset,
+a filter box and sortable columns, and opens it in the web browser;
+`bd_open()` opens the links of selected entries; `bd_export()` writes a CSV,
+tab-separated, RIS or BibTeX file; `bd_app()` starts an interactive app with
+the same search and filters (it needs the shiny package).
+
+```{r browse, eval = FALSE}
+bd_browse(recent)
+bd_open(recent, rows = 1:3)
+bd_export(recent, "fish.csv")
+bd_app()
+```
 
 `bd_cite()` writes one RIS or BibTeX record per entry:
 
@@ -110,12 +205,17 @@ cat(head(ris, 12), sep = "\n")
 With `file = "fish.ris"` the records are written to a file that EndNote,
 Zotero and Mendeley import.
 
-## Datasets published after a release
+## Datasets outside the catalogue
 
 `bd_live()` queries the DataCite REST API for dataset records that match a
-query, drops those already in the catalogue and those of excluded clients, and
-returns the rest. These records have not been screened for scope.
+query and drops those already in the catalogue and those of excluded clients.
+It finds datasets registered after a release, datasets that the harvest
+queries of the catalogue did not reach and records that its selection rules
+left out. With
+`source = "gbif"` it searches the datasets published through GBIF
+(occurrence, checklist and sampling-event datasets), which the catalogue lists
+only as one resource. These records have not been screened for scope.
 
 ```{r live, eval = FALSE}
-new <- bd_live("Danaus plexippus", n = 100)
+new <- bd_live("Danaus plexippus", n = 100, source = c("datacite", "gbif"))
 ```

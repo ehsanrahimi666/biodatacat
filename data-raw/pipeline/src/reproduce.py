@@ -26,6 +26,7 @@ import pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 COMPARED = ["data/derived/genus_groups.csv", "data/derived/species_groups.csv.gz", "data/derived/species_per_group.csv", "data/derived/catalogue.csv.gz",
+            "data/derived/screened_out.csv.gz",
             "output/full/*.csv", "output/full/labelling_sample.xlsx"]
 NOT_FROM_BUILD = {"output/full/package_example.csv"}  # written by src/package_data.py
 

@@ -1,0 +1,905 @@
+row_id,in_scope,out_of_scope_reason,organisms,evidence
+R001,N,remote sensing or environmental layer,,Description: vegetation condition index derived from MODIS MOD13Q1 satellite products.
+R002,Y,,red-listed boreal forest species (deadwood-dependent taxa),Title: presence of red-listed species in managed boreal forests.
+R003,N,molecular,,Description: centromeric region sequence analysis of Cerasus speciosa (genome data).
+R004,Y,,bees and flowering plants,Description: quantitative bee-plant interaction matrices from a dry forest in Colombia.
+R005,Y,,animals (vertebrates and invertebrates),"Description: database of genome size (C-value) records for 4972 animal species, a species trait database."
+R006,Y,,savanna trees and large mammal herbivores,Title: browsing and fire effects on tree density in an African savanna.
+R007,N,"clinical, laboratory-animal or chemistry",,Description: fatty acid profiles and meat colour of lamb fed a feed additive (feed/food chemistry).
+R008,N,not data,,"Description: an ontology of animal diseases, not a dataset of organisms."
+R009,N,other,,Description: a general institutional catalogue and repository for environmental research data.
+R010,Y,,beet webworm (Loxostege sticticalis),"Description: model outputs/projections built from about 7,000 occurrences of the beet webworm."
+R011,N,molecular,,Description: protein sequence structured-unit predictor for synthetic antibodies.
+R012,N,molecular,,Description: gene expression assays of finger citron flower buds.
+R013,N,not data,,Title: code for an analytical model (software only).
+R014,Y,,fish and their prey,Title: fish feeding traits and population estimates from trawl surveys.
+R015,N,"clinical, laboratory-animal or chemistry",,Title: neutron experiment on biosurfactants and model membranes (biophysical chemistry).
+R016,N,"clinical, laboratory-animal or chemistry",,Description: therapy table for breast cancer patients (clinical).
+R017,N,not about organisms,,Title: innovation statistics for logging and manufacturing industries.
+R018,N,not about organisms,,"Title: innovation statistics for service, logging and manufacturing industries."
+R019,N,"single specimen, strain or result table",,Title: a single herbarium specimen (SIO-0006392) of Hypnea valentiae.
+R020,N,not data,,Description: institutional repository giving access to publications of a vegetable crops institute.
+R021,N,"clinical, laboratory-animal or chemistry",,Description: antimicrobial resistance of clinical bacterial isolates from India.
+R022,N,not about organisms,,Repository: PARADISEC language/oral tradition recording of a folk story.
+R023,N,not data,,"Title: spam advertisement for drugs, not a dataset."
+R024,N,"clinical, laboratory-animal or chemistry",,Title: antioxidant extracts in fish gelatin films for fried food (food chemistry).
+R025,Y,,plants (fossil pollen taxa),"Description: 52,013 fossil pollen samples from 963 sites used to assess vegetation stability."
+R026,N,not about organisms,,Title: hydro plant energy network replication data (engineering).
+R027,N,not data,,Title: a coding sheet for archaeological fauna (documentation).
+R028,N,not about organisms,,"Description: archaeological project maps, photos and excavation data."
+R029,N,remote sensing or environmental layer,,Title: canopy cover of tree islands from UAV (drone-derived product).
+R030,N,not about organisms,,Title: exoplanet WASP-52 b atmosphere (astronomy).
+R031,N,molecular,,Repository: Protein Data Bank structure of a mushroom lectin.
+R032,N,"clinical, laboratory-animal or chemistry",,Title: neutron study of DAG location in plant lipids (chemistry).
+R033,Y,,"ascidians, symbiotic amphipods and mussels, leatherjacket fish",Description: frequencies and densities of symbionts in ascidians and palatability trials.
+R034,N,not about organisms,,Title: archaeological excavation report and archive.
+R035,Y,,"kelp forest invertebrates (abalone, sea urchins)",Title: lengths of organisms from subtidal kelp forest monitoring surveys.
+R036,N,not about organisms,,Title: exoplanet radial velocities and light curves (astronomy).
+R037,N,not about organisms,,"Description: underway temperature, conductivity and pigment oceanographic measurements."
+R038,N,"clinical, laboratory-animal or chemistry",,Description: electrophysiology of laboratory non-human primates with induced seizures.
+R039,N,molecular,,Description: label-free proteomic quantification of bull seminal plasma proteins.
+R040,Y,,Arctic flowering plants and insect visitors,Title: flower and insect diversity as predictors of plant-pollinator network structure.
+R041,Y,,calcareous grassland plant species,Title: population genetic diversity of grassland plants.
+R042,Y,,birds and avian malaria parasites,Description: captured birds screened for malaria parasite lineages across 18 localities.
+R043,Y,,nettle-feeding butterflies and their parasitoids,Description: field monitoring of butterfly larvae and parasitoid interactions.
+R044,N,not about organisms,,Title: images from an archaeological evaluation.
+R045,N,remote sensing or environmental layer,,"Title: wildfire perimeters, elevation, ecoregion and vegetation index layers."
+R046,N,"clinical, laboratory-animal or chemistry",,"Title: in vitro, animal and human clinical trials on tooth bleaching agents."
+R047,N,"clinical, laboratory-animal or chemistry",,Title: Cr(VI) adsorption on eggshell membranes (chemistry/materials).
+R048,Y,,Padina pavonica (brown alga),Title: population change of the brown alga Padina pavonica in southern Britain.
+R049,N,not data,,Description: a review article on Ganoderma metabolites.
+R050,Y,,marine species of the Ceram Sea,Title: species checklist for the Ceram Sea built from occurrence data.
+R051,Y,,birds,Description: avian flight initiation distance (fear behaviour) across species.
+R052,Y,,zebra mussels and non-target aquatic organisms,Title and subjects: copper toxicity to zebra mussels and non-target organisms (organism responses).
+R053,N,"single specimen, strain or result table",,Description: a single table of autogeny incidence in Ochlerotatus mosquitoes from an article.
+R054,N,"clinical, laboratory-animal or chemistry",,Title: malaria vaccine clinical trial (NCT01994525) on Vivli.
+R055,N,molecular,,Title: genomic data of a single vascular plant specimen.
+R056,Y,,American common eider (Somateria mollissima dresseri),Title: satellite telemetry movement data of common eiders to infer nesting.
+R057,N,not about organisms,,Title: water treatment plant sensor data.
+R058,N,molecular,,Title: multi-omic signatures of longevity across species.
+R059,N,"single specimen, strain or result table",,Description: cryo-electron tomography tilt series of one bacterial strain.
+R060,N,not data,,Title and repository: a university thesis on bioremediation of chlorinated chemicals.
+R061,N,molecular,,Repository: Protein Data Bank structure of influenza hemagglutinin.
+R062,N,not data,,Description: a folklore story collected in schools (text document).
+R063,N,not data,,Title: a PowerPoint file on cytotoxicity tests.
+R064,N,"single specimen, strain or result table",,Description: photo of seedlings of a single maize mutant line.
+R065,N,remote sensing or environmental layer,,Description: tree cover loss statistics from Global Forest Watch (satellite-derived).
+R066,N,not data,,Title and repository: an unpublished ResearchGate item reporting Trichoderma species (text).
+R067,N,"clinical, laboratory-animal or chemistry",,Description: Patch-seq recordings from macaque brain slices (laboratory animal).
+R068,Y,,Artemisia thuscula and arbuscular mycorrhizal fungi,Description: field mycorrhizal colonization and nursery responsiveness of a Canary endemic shrub.
+R069,N,not about organisms,,Title: natural gas liquids supply statistics.
+R070,N,not data,,Description: a digitised historical newspaper article.
+R071,Y,,Swedish biodiversity (all taxa),Description: national platform for publishing and accessing biodiversity data.
+R072,N,molecular,,Repository: NMR resonance assignments of a pollen allergen protein.
+R073,N,GBIF or OBIS occurrence records,,Description: Bionomia links on specimen data aggregated by GBIF.
+R074,Y,,"rainbow trout, zebrafish, fathead minnow, three-spined stickleback",Description: physiological parameters and their variability for four fish species.
+R075,N,"single specimen, strain or result table",,Title: a single herbarium specimen (SIO-0006750) of Zonaria farlowii.
+R076,N,"single specimen, strain or result table",,Description: photo of seedlings of a single maize mutant line.
+R077,N,not about organisms,,Title: emission spectrum of an exoplanet (astronomy).
+R078,N,GBIF or OBIS occurrence records,,Description: Bionomia links on specimen data aggregated by GBIF.
+R079,N,not about organisms,,Title: topsoil temperature sensor data (physical environment).
+R080,N,not about organisms,,Title: Van Allen Probe ion measurements (space physics).
+R081,N,not about organisms,,Description: economic study of human social costs of vulture decline.
+R082,N,molecular,,Title: cross-species systems biology for therapeutic targets.
+R083,N,"clinical, laboratory-animal or chemistry",,Title: organelle segmentations of an immortalized human T-cell line.
+R084,N,molecular,,Title: genomic data of a single plant specimen.
+R085,Y,,bees,Description: bee specimen records database mapped on Discover Life.
+R086,N,not about organisms,,Title: WASP-107 observations (astronomy).
+R087,N,"clinical, laboratory-animal or chemistry",,Description: intracortical recordings from a laboratory macaque.
+R088,N,"clinical, laboratory-animal or chemistry",,Title: photochemistry of nanomaterials in surface water.
+R089,Y,,flowering plants and pollinators,"Description: global compilation of 87,385 plant-pollinator interactions in 435 networks."
+R090,Y,,Venturia inaequalis (apple scab fungus) on apple trees,Title: population structure (population genetics) of the apple scab pathogen.
+R091,N,not data,,Description: spam advertisement for mushroom gummies.
+R092,N,"clinical, laboratory-animal or chemistry",,Description: chondrocyte transplantation experiments in laboratory mice and rabbits.
+R093,N,not about organisms,,Title: national opinion poll.
+R094,N,not about organisms,,Description: a 3D scan object of a human skull from a 3D model library.
+R095,N,not data,,Title and repository: a university research report on online media viewers.
+R096,N,not about organisms,,Title: exoplanet phase curve (astronomy).
+R097,N,"single specimen, strain or result table",,Description: photo of seedlings of a single maize mutant line.
+R098,Y,,benthic foraminifera (fossil),Subjects: counts of benthic foraminifera species in a sediment section.
+R099,N,not data,,Description: a folklore story collected in schools (text document).
+R100,N,not data,,Repository: a Kasetsart University thesis on mosquito repellency.
+R101,N,not about organisms,,Title: HST imaging of active galactic nuclei (astronomy).
+R102,Y,,wolves and their prey,Description: stable isotope diet data for wolves and potential prey.
+R103,N,not about organisms,,Description: financial reports of energy service companies.
+R104,Y,,abalone and other subtidal reef invertebrates and fish,"Title: fishery-independent surveys of abalone populations on reefs (28,000 records)."
+R105,N,not data,,Repository and title: a university dissertation on nuclear power plant risk.
+R106,Y,,"Caribbean coral larvae (Acropora cervicornis, Orbicella faveolata)",Description: survival counts and settlement behaviour of coral larvae under pesticide exposure.
+R107,N,not data,,Description: a dendrochronological dating report for an archaeological site.
+R108,N,"clinical, laboratory-animal or chemistry",,Description: animal numbers for qPCR on laboratory mouse embryos.
+R109,N,remote sensing or environmental layer,,Title: spaceborne solar-induced fluorescence measurements.
+R110,N,not about organisms,,Title: household demand analysis for animal proteins (economics).
+R111,N,remote sensing or environmental layer,,"Description: calcium, oxygen and carbon isotope data of carbonates and foraminifera (palaeoclimate proxy)."
+R112,N,not data,,Repository: a Swiss Academies factsheet on plant breeding techniques.
+R113,N,molecular,,Description: chloroplast genomes and protein-coding gene alignments of Annonaceae.
+R114,Y,,rice (Oryza sativa),Description: heat stress effects on spikelet fertility and pollen tube growth of rice genotypes.
+R115,N,not data,,Description: a digitised historical newspaper article.
+R116,Y,,woolly opossum (Caluromys philander),Description: histological image stacks of a developmental series of ten opossum individuals.
+R117,N,not about organisms,,Title: physical oceanography and CFC tracer measurements.
+R118,N,remote sensing or environmental layer,,Title: spatial coverage mapping of water hyacinth over Lake Tana from images (remote sensing product).
+R119,N,not data,,Description: published archaeological report series.
+R120,Y,,"hamlets (Hypoplectrus spp., reef fish)",Subjects: demographic inference and endemism in Hypoplectrus reef fish (population genetics).
+R121,N,not about organisms,,Title: national opinion poll.
+R122,Y,,marine species of the Arctic Ocean,Title: species checklist for the Arctic Ocean built from occurrence data.
+R123,N,not data,,Title: a systematic review article on burned conifer trees.
+R124,N,not about organisms,,Title: a snake robot for planetary exploration (engineering).
+R125,N,"clinical, laboratory-animal or chemistry",,Title: neutron study for plant-based dairy products (food science).
+R126,N,not data,,Repository: a Mahidol University thesis on laboratory rats infected with Giardia.
+R127,N,not data,,Description: a digitised historical newspaper article.
+R128,Y,,forest birds,Description: avian surveys across forest age classes in Gippsland.
+R129,Y,,copepods,Description: measured traits of copepods under experimental acidification rates.
+R130,N,not data,,Title: a presentation/document on biodiversity activities with no data described.
+R131,Y,,entomopathogenic nematode Steinernema pakistanense and insect pests,"Title: identification, phylogeny and insect bioassays of a native nematode."
+R132,N,not about organisms,,Description: map of global bee research literature by year and country.
+R133,N,molecular,,Title: serum metabolomics and lipidomics of monkeys.
+R134,N,not data,,Description: spam advertisement for keto gummies.
+R135,N,not data,,Description: an R script for statistical analyses (software only).
+R136,N,molecular,,Repository: NMR structure of a wasp-derived peptide.
+R137,Y,,Onnia tomentosa (root rot fungus) on white spruce,Description: population structure of a fungal pathogen from 180 basidiocarps.
+R138,N,not about organisms,,Title: simulations of hot Jupiter atmospheres (astronomy).
+R139,N,"clinical, laboratory-animal or chemistry",,Title: neutron study of PEG-decorated vesicles (chemistry).
+R140,Y,,butterflies,Title: European Butterfly Monitoring Scheme data.
+R141,N,molecular,,Repository: Protein Data Bank structure of spider silk protein.
+R142,N,not data,,Title: a coding sheet for an archaeological fauna dataset (documentation).
+R143,N,GBIF or OBIS occurrence records,,Description: Bionomia links on specimen data aggregated by GBIF.
+R144,Y,,birds (200 species),Description: annotated bird images (CUB-200-2011).
+R145,Y,,freshwater fishes of Poland,Description: geo-referenced distribution data of freshwater fishes of Poland.
+R146,N,not data,,Description: a digitised historical newspaper article.
+R147,Y,,soil arthropods and cover crop plants,Description: soil arthropod communities in cover crop plots.
+R148,N,remote sensing or environmental layer,,Subjects: foraminiferal oxygen and carbon isotopes from a sediment core (palaeoclimate proxy).
+R149,N,"single specimen, strain or result table",,Title: tree-ring measurements from a single larch sample (dendroclimatology).
+R150,N,remote sensing or environmental layer,,Description: strontium isotope isoscape from plant samples for mobility studies (geochemistry).
+R151,Y,,deep-sea nematodes,Description: carbon isotope values of about 100 nematodes from in situ feeding experiments.
+R152,N,molecular,,Title: genomic data of a single vascular plant specimen.
+R153,N,molecular,,Description: microarray transcriptome analyses of melanoma cell lines.
+R154,Y,,"roe deer, red deer, wild boar, Eurasian lynx",Subjects: movement behaviour and habitat selection of four wildlife species near roads.
+R155,N,molecular,,Repository: Protein Data Bank crystal structure of a Plasmodium protein.
+R156,N,molecular,,Title: transcriptomic analysis of wound xylem in Pinus canariensis.
+R157,N,remote sensing or environmental layer,,Subjects: planktic foraminifera oxygen and carbon isotopes in a sediment core (palaeoclimate proxy).
+R158,N,not data,,Description: a folklore story collected in schools (text document).
+R159,N,"clinical, laboratory-animal or chemistry",,Description: intracortical recordings from a laboratory macaque.
+R160,N,not about organisms,,Title and repository: a single image file in a social science repository.
+R161,N,molecular,,Description: human immunoglobulin germline receptor reference set.
+R162,N,molecular,,Repository: NMR structure of a spider toxin peptide.
+R163,N,not about organisms,,Description: a texture-painted 3D art model of a tree stump.
+R164,N,remote sensing or environmental layer,,Description: landslide inventory with MODIS/Sentinel-2 vegetation indices.
+R165,N,GBIF or OBIS occurrence records,,Title: Swedish fungal occurrence records filtered from a GBIF download.
+R166,N,molecular,,Title: linkage and association mapping of QTL for rust resistance in maize.
+R167,Y,,Gallotia galloti (Tenerife lizard),"Title: size, age, telomere and ecophysiology data of individual lizards."
+R168,Y,,mountain mouse (Thomasomys niveipes) and the fungus Clathrus archeri,Title: record of a rodent feeding on a fungus (trophic interaction).
+R169,Y,,Roseate Tern (Sterna dougallii dougallii),Title: genetic diversity and metapopulation connectivity of an endangered seabird.
+R170,N,not about organisms,,"Description: court reports, police records and interviews on hunting law enforcement."
+R171,U,,,Title only: 'Plant Index Shatin+' with no description; cannot tell if it is a plant list.
+R172,N,remote sensing or environmental layer,,Description: stable isotope ratios of foraminifera shells from a sediment trap (palaeoclimate proxy calibration).
+R173,N,"clinical, laboratory-animal or chemistry",,Title: cadmium pollution of soil and rice (chemistry).
+R174,Y,,epiphytic and deadwood-associated lichens on Scots pine,Title: lichen occurrence on living pines and deadwood in retention forestry.
+R175,Y,,Burmese python (Python bivittatus),Description: stable isotope diet data from muscle of 423 Burmese pythons.
+R176,N,not data,,Title: a coding sheet for an archaeological vertebrate dataset (documentation).
+R177,N,molecular,,Description: a genome database for Vaccinium.
+R178,Y,,white heath aster (Symphyotrichum ericoides) and co-occurring plants,"Description: quadrat measurements of aster height, density, flowers and species richness."
+R179,N,not data,,Title: an R script on human turn-taking (software only).
+R180,Y,,Western blacknose dace (Rhinichthys obtusus),Title and description: tabular biogeography data for a North American fish.
+R181,N,not about organisms,,Title: life cycle inventory of milled silica sand (materials).
+R182,N,"clinical, laboratory-animal or chemistry",,Description: DFT computational chemistry results.
+R183,N,remote sensing or environmental layer,,Description: gridded weekly leaf chlorophyll content at 0.5 degree resolution.
+R184,N,"clinical, laboratory-animal or chemistry",,Description: patch clamp physiology of neurons in laboratory mouse and macaque.
+R185,N,not about organisms,,Description: archaeological survey of Mesolithic settlement sites.
+R186,N,not about organisms,,Description: dissertation survey data from students.
+R187,N,"single specimen, strain or result table",,Description: cryo-electron tomography tilt series of one Helicobacter pylori mutant strain.
+R188,N,not about organisms,,Description: a single 3D graphics model from a 3D object library.
+R189,N,remote sensing or environmental layer,,Title and description: a biome subdivision map of tundra areas (spatial vegetation/climate product).
+R190,N,"single specimen, strain or result table",,Description: Bayesian tree files and analysis input/output (analysis results).
+R191,N,"clinical, laboratory-animal or chemistry",,Description: aluminium content of crustacean foods (food chemistry).
+R192,N,molecular,,Description: transposon mutant library and biofilm gene screening of a poultry pathogen.
+R193,N,"single specimen, strain or result table",,Title: a single Cell Image Library image record of plankton.
+R194,Y,,eight woody plant species of a beech forest,Title: water potential series of 8 species in Hayedo de Montejo.
+R195,N,remote sensing or environmental layer,,Title: global canopy height from GEDI LiDAR waveforms.
+R196,N,"clinical, laboratory-animal or chemistry",,Description: laboratory recovery methods for anthrax spores from sample matrices.
+R197,N,not data,,"Title: spam advertisement, not a dataset."
+R198,N,molecular,,Title: tomato metabolome data.
+R199,N,not about organisms,,Title: Van Allen Probe ion rates (space physics).
+R200,N,not about organisms,,Description: archaeological trial trenching archive.
+R201,N,not data,,Description: a paper based on a panel discussion (text document).
+R202,Y,,flowering plants and pollinators,Title: Web of Life matrices of 79 global pollination networks with pollinator guilds.
+R203,Y,,"phytoplankton, zooplankton and bacterioplankton",Title: plankton biomass and composition data for Puget Sound.
+R204,N,"clinical, laboratory-animal or chemistry",,Title: neutron study of ceramide lamellar phases (chemistry).
+R205,N,not data,,Description: a peer review oath checklist (text document).
+R206,N,"single specimen, strain or result table",,Description: a single table of culture collection and GenBank numbers of isolates.
+R207,Y,,lepidopteran insects,Title: DNA barcoding survey of Lepidoptera in Xinjiang wild fruit forests.
+R208,N,GBIF or OBIS occurrence records,,Description: Bionomia links on specimen data aggregated by GBIF.
+R209,N,not about organisms,,Title: life cycle inventory of process steam (energy).
+R210,N,molecular,,Title: LSU sequence alignment for a phylogenetic revision of Peronospora.
+R211,N,molecular,,Repository: NMR structure of a spider venom peptide.
+R212,N,not about organisms,,Subjects: social science survey of cat owners' relationship perceptions.
+R213,Y,,cetaceans (7 species),Description: 36 sighting and acoustic records of 7 cetacean species.
+R214,N,GBIF or OBIS occurrence records,,Title: GBIF-derived occurrence dataset for 20 Cameroon tree species.
+R215,Y,,"organisms held in biological collections (microbes, plants, animals)",Description: network of biological collections for biomonitoring and biodiversity conservation.
+R216,N,not about organisms,,"Title: stream stage, water temperature and climate metrics."
+R217,Y,,bees,Title: global patterns of bee distribution (distribution data product).
+R218,U,,,Description: unspecified meta-analysis data in plant biology; topic not stated.
+R219,Y,,vertebrates,Description: VertNet biodiversity data portal for vertebrate collections.
+R220,N,not about organisms,,Title and repository: a single image file in a social science repository.
+R221,N,not data,,"Title: spam advertisement, not a dataset."
+R222,N,"clinical, laboratory-animal or chemistry",,Description: neurophysiology recordings from laboratory macaques.
+R223,N,not data,,Title: a perspective article on transformative change for biodiversity.
+R224,Y,,angiosperm sister species (selfing and outcrossing),Description: mating system and niche breadth data for sister species of angiosperms.
+R225,Y,,wheat (Triticum aestivum),Title: germination of wheat seeds under plant extracts (experimental data).
+R226,N,GBIF or OBIS occurrence records,,Description: Bionomia links on specimen data aggregated by GBIF.
+R227,N,molecular,,Description: metagenomics and 16S amplicon data of maize bacterial communities.
+R228,N,not about organisms,,Title: TESS observations of millisecond pulsars (astronomy).
+R229,Y,,zooplankton,Title: zooplankton biomass during a research cruise.
+R230,N,not about organisms,,Description: a 3D model of a religious object.
+R231,Y,,phytoplankton,Title: phytoplankton community response to aerosol deposition.
+R232,N,not about organisms,,Description: field measurements of particulate matter and volatile organic compounds.
+R233,N,not about organisms,,Title: RR Lyrae variable stars (astronomy).
+R234,Y,,rock outcrop amphibians (anurans),Title: morphological traits of amphibians in the Western Ghats.
+R235,Y,,woody plants of a tropical forest,Title: regeneration census of woody species after Hurricane Hugo at El Verde.
+R236,U,,,Title: 'code and environment data' while the description is a study of community assembly and feeding guilds; organism data unclear.
+R237,Y,,all taxa (morphological phylogenetic matrices and images),"Description: MorphoBank archive of systematics data, matrices and images."
+R238,N,molecular,,Title: plant synteny network clusters (genome synteny data).
+R239,Y,,Anopheles mosquito vectors,Title: potential distribution of mosquito vector species in Colombia.
+R240,N,"clinical, laboratory-animal or chemistry",,Title: extracting veterinary electronic patient records (clinical).
+R241,Y,,birds,"Description: tabular bird and tree data across North American cities, 1997-2020."
+R242,U,,,Title only: an unpublished item on birds and snakes at Sha Tin Hoi with no description.
+R243,N,not about organisms,,Title: JWST spectra of an exoplanet (astronomy).
+R244,N,not about organisms,,Title: audio interview with a traditional singer (cultural heritage).
+R245,N,molecular,,Title: annotated sequencing data and scripts for a microbiology manuscript.
+R246,N,remote sensing or environmental layer,,Title: coral d18O and Sr/Ca palaeoclimate data.
+R247,N,not about organisms,,Subjects: grain composition percentages of a sediment core (sedimentology).
+R248,N,not data,,Title: Matlab code for audio segmentation (software only).
+R249,N,molecular,,"Description: sequence alignment, partition file and tree for a diatom species description."
+R250,N,molecular,,Repository: NMR chemical shift assignments of a protein complex.
+R251,N,GBIF or OBIS occurrence records,,Title: a derived GBIF dataset of observations.
+R252,N,not about organisms,,Repository: PARADISEC language recording of a folk story.
+R253,Y,,rare vascular plants,Title: rare plant inventory survey at Cuyahoga Valley National Park.
+R254,N,not data,,Title: an unpublished guide on environmental health assessment of power plants (text).
+R255,N,"clinical, laboratory-animal or chemistry",,Title: element and heavy metal concentrations in moss for atmospheric deposition monitoring (chemistry).
+R256,N,not data,,"Title: spam advertisement, not a dataset."
+R257,N,not about organisms,,Title and repository: a single image file in a social science repository.
+R258,N,remote sensing or environmental layer,,Title: coral Sr/Ca palaeoclimate (sea surface temperature) reconstruction.
+R259,N,not data,,Description: a collection of folklore and local history stories (text documents).
+R260,Y,,fish eggs of northern Gulf of Mexico fishes,Title: DNA sequences identifying fish eggs from a spawning habitat survey.
+R261,N,molecular,,Description: phylogenetic tree of Tim17 family proteins.
+R262,N,not about organisms,,Title: archaeological photo logs.
+R263,Y,,desert shrubland plant communities,Title: species composition and biomass in rainfall manipulation experiments.
+R264,Y,,mosquitoes and the pathogens they carry,Title: high-flying mosquitoes with their infection status.
+R265,N,"clinical, laboratory-animal or chemistry",,Title: rodent cognitive social models (laboratory animals).
+R266,N,not data,,Description: an R script to draw figures (software only).
+R267,Y,,Harmonia axyridis and co-occurring species,Title: citizen science data on co-occurrences of the invasive ladybird Harmonia axyridis.
+R268,Y,,benthic agglutinated foraminifera,Title: ATP content (living biomass) of benthic foraminifera species at a station.
+R269,Y,,guppy (Poecilia reticulata),Title: female mate choice behaviour of guppies under turbidity.
+R270,N,not about organisms,,Title: CTD oceanographic data from a research cruise.
+R271,N,not data,,Repository: a plain-language research summary on maize plant density (text).
+R272,N,not data,,Repository: a Thammasat University thesis on shrimp farming business success.
+R273,N,molecular,,"Description: COI and 18S alignments, distance matrix and gene trees for an Osedax species description."
+R274,Y,,molluscs (shell remains from an archaeological mound),Title: shell taxa identified from all contexts at Cline Terrace Mound.
+R275,Y,,bamboo coral assemblages and associated species (45 species),Title: biodiversity monitoring of bamboo coral assemblages in the North Aegean Sea.
+R276,Y,,ricefishes (Oryzias),Subjects: population structure and divergence of ricefish in a river system.
+R277,N,not about organisms,,Description: household survey percentages on trees and hedges on property.
+R278,Y,,planktic foraminifera (fossil assemblages),Description: planktic foraminiferal species counts from IODP Site U1587 (with derived proxies).
+R279,Y,,a socially monogamous songbird,Title: extra-pair mating and parental care data in a songbird.
+R280,N,not data,,Title: a review article on coral reef accretion methods.
+R281,Y,,Weddell seal,Title: at-surface behaviour and location tracking of a tagged Weddell seal.
+R282,Y,,Fucus and rocky intertidal macroalgae,Title: point intercept surveys of Fucus in rocky intertidal monitoring.
+R283,N,other,,Description: a general research data and mapping repository for tropical ecosystem projects.
+R284,N,not about organisms,,Title: X-ray observations of Hercules X-1 (astronomy).
+R285,N,not about organisms,,Title: costs of drinking water plants (economics).
+R286,N,not about organisms,,Title: a xenotime mineral sample (geology).
+R287,N,not about organisms,,Description: EEG and fNIRS recordings from human participants.
+R288,N,remote sensing or environmental layer,,Description: model-derived 10 m mangrove extent maps (satellite-based).
+R289,N,GBIF or OBIS occurrence records,,Description: Bionomia links on specimen data aggregated by GBIF.
+R290,N,remote sensing or environmental layer,,Title: oxygen and carbon isotope ratios of foraminifera (palaeoclimate proxy).
+R291,N,remote sensing or environmental layer,,Description: drone RGB and multispectral orthomosaics and a surface model.
+R292,Y,,Lythrum tribracteatum and Poa maroccana,Title: new species records added to the Maltese flora.
+R293,Y,,earliest skeletal animals (fossils),Title: neutron tomography images of fossils of early skeletal animals.
+R294,Y,,coral reef fishes,Title: local fish assemblage data on coral reefs.
+R295,Y,,plants (pollen taxa),Title: decadal-scale pollen records of plant diversity change in Europe.
+R296,N,"clinical, laboratory-animal or chemistry",,Description: surveillance of pathogens isolated from hospital patients.
+R297,N,molecular,,Description: 16S sequencing OTUs of intestinal flora (microbiome).
+R298,Y,,trees of Harvard Forest,Title: tree inventories (field measurements) at Harvard Forest.
+R299,Y,,"benthic invertebrates (oligochaetes, nematodes and others)",Title: vertical distribution and densities of animal groups in Lake Baikal sediment.
+R300,Y,,marine protists,Title and description: protist community and interaction network in the Gulf of Mexico.
+R301,N,"single specimen, strain or result table",,Description: eight summary magnitudes harvested from a book annex table.
+R302,Y,,Arctic tundra vegetation,"Description: plant biomass, LAI and NDVI measured in permanent vegetation plots."
+R303,Y,,"plastisphere communities (arthropods, fungi)",Description: community composition data on arthropods and fungi of the Antarctic plastisphere.
+R304,N,"clinical, laboratory-animal or chemistry",,Repository: Vivli individual patient data from an atrial fibrillation trial.
+R305,N,other,,Description: an institutional data catalogue spanning many forestry research divisions.
+R306,Y,,Florida panther and white-tailed deer,Subjects: predator-prey dynamics and deer survival data.
+R307,N,"clinical, laboratory-animal or chemistry",,Description: antifungal susceptibility testing of clinical isolates.
+R308,N,not data,,Title: Fungal Planet species description sheets (text).
+R309,N,molecular,,Title: Hi-C detection of chromosomal rearrangements in human tumours.
+R310,N,"clinical, laboratory-animal or chemistry",,Title: toxicokinetics of opioids in pigs (pharmacology).
+R311,N,not about organisms,,Title: national travel survey of people.
+R312,N,molecular,,Description: oligonucleotide sequences used in a cancer cell line study.
+R313,N,GBIF or OBIS occurrence records,,Title: cleaned GBIF occurrence dataset for Taiwan butterflies.
+R314,N,molecular,,Repository: NMR structure of a mosquito peptide.
+R315,Y,,zebra mussel (Dreissena polymorpha),Title: effects of ceria nanoparticles on a freshwater bivalve (ecotoxicological responses).
+R316,N,molecular,,Repository: Protein Data Bank structure of sperm whale myoglobin.
+R317,N,not data,,Title: a release form (document).
+R318,N,not about organisms,,Description: fluid-structure engineering simulation of tree canopies.
+R319,N,not data,,Repository: a Chulalongkorn University thesis on cloning a snake venom protease.
+R320,N,"clinical, laboratory-animal or chemistry",,Title: virulence of bacteremic Aeromonas isolates in clinical and animal infections.
+R321,Y,,Nile crocodile and American alligator,Title: pulmonary anatomy data of the Nile crocodile.
+R322,N,not about organisms,,Title: nitrate and phosphate concentrations in the water column.
+R323,N,not about organisms,,Title: CTD oceanographic data from a research cruise.
+R324,N,"single specimen, strain or result table",,Description: a single table listing Eupelmidae species of Bulgaria from an article.
+R325,Y,,ichthyoplankton (fish eggs and larvae),Title: MOCNESS ichthyoplankton survey data in the Gulf of Mexico.
+R326,N,not about organisms,,Title: CTD oceanographic data from a research cruise.
+R327,Y,,Miocene plants (macrofossils),Subjects: plant taxa list of the Miocene macroflora of Belchatow.
+R328,N,molecular,,Description: BLASTP hits of carbohydrate-active enzymes from digester metagenomes.
+R329,N,"clinical, laboratory-animal or chemistry",,Title: X-ray scattering on polymer micelles (chemistry).
+R330,N,not about organisms,,Description: a painted mummy case (museum object).
+R331,Y,,monarch butterfly and its habitat plants,Description: habitat and monarch monitoring programme.
+R332,N,molecular,,Title: sequence data for re-classifying bacterial strains in microbial repositories.
+R333,N,not about organisms,,Title: archaeological evaluation archive.
+R334,N,"clinical, laboratory-animal or chemistry",,Title: mass spectrometry of biomarkers in human urine for poisoning.
+R335,N,molecular,,Repository: NMR structure of bee apamin peptide.
+R336,N,not about organisms,,Description: archaeological watching brief archive.
+R337,N,molecular,,Repository: Protein Data Bank structure of a frog peptide.
+R338,N,"clinical, laboratory-animal or chemistry",,Description: endothelial cell activation profiling (biomedical laboratory data).
+R339,N,not data,,"Title: spam advertisement, not a dataset."
+R340,N,remote sensing or environmental layer,,Description: climate-sensitive tree-ring width series of Engelmann spruce (climate proxy).
+R341,Y,,xenacanthiform shark (fossil),Repository: MorphoBank project with morphological data of a Carboniferous shark.
+R342,N,not data,,"Title: spam advertisement, not a dataset."
+R343,N,molecular,,Description: RNA motif sequences and alignment from fungal comparative genomics.
+R344,N,not about organisms,,Title: national opinion poll.
+R345,Y,,forest plants including invasive species,"Description: aboveground vegetation, seed bank, regenerant survival and plant traits."
+R346,Y,,heterotrophic and autotrophic plankton,Title: plankton cell counts and carbon by size group from microscopy.
+R347,N,"single specimen, strain or result table",,Description: photo of seedlings of a single maize mutant line.
+R348,N,remote sensing or environmental layer,,Description: agricultural clearing and road mapping in forest landscapes (land use).
+R349,Y,,juvenile Chinook salmon and other estuarine fishes,Title: four decades of juvenile fish monitoring in the San Francisco Estuary.
+R350,N,not about organisms,,Description: soil methane flux chamber measurements (biogeochemistry).
+R351,N,"single specimen, strain or result table",,Title and subjects: a single 'cat brain' object with only generic text about cats.
+R352,N,not about organisms,,Description: a 3D mesh model of one tree from a 3D object library.
+R353,N,not data,,"Title: spam advertisement, not a dataset."
+R354,N,molecular,,Title: de novo transcriptome assembly of Calotropis gigantea.
+R355,N,not about organisms,,Title: TESS light curves of a star (astronomy).
+R356,Y,,flathead oak borer (Coraebus undatus),Description: microscopy sections mapping ommatidia across the beetle retina.
+R357,N,not data,,Description: a final design report for a state park (text).
+R358,N,"single specimen, strain or result table",,Description: cryo-electron tomography tilt series of one E. coli strain.
+R359,N,not data,,Description: R code for statistical analyses (software only).
+R360,N,"single specimen, strain or result table",,Title: image data of a single vascular plant specimen.
+R361,N,not data,,Title: a metadata file describing the files of a chimpanzee study collection (documentation only).
+R362,N,not about organisms,,Repository: PARADISEC language recording of a story book.
+R363,N,remote sensing or environmental layer,,Title: canopy cover of tree islands from UAV (drone-derived product).
+R364,U,,,Title: BIONESS profile and plankton sample collection data; unclear whether organism counts are included.
+R365,U,,,Description: a modelling study of bycatch and species interactions; the content of the supplementary collection is not stated.
+R366,N,not about organisms,,Description: radiocarbon ages of foraminifera tests for core chronology (geochronology).
+R367,N,remote sensing or environmental layer,,"Title: radar technology for sensing surface, topography and vegetation."
+R368,Y,,pollinators and flowering plants,Description: pollinator partner flexibility with changing plant communities.
+R369,N,"clinical, laboratory-animal or chemistry",,Title: blood levels of a pesticide in people near a chemical plant.
+R370,N,"single specimen, strain or result table",,Title: a single herbarium specimen (SIO-0001411) of Corallina chilensis.
+R371,Y,,wetland plants,"Title: wetland vegetation community composition, biomass and nutrient content."
+R372,N,molecular,,Title: QTL mapping of berry aroma compounds in hybrid grapes.
+R373,N,not about organisms,,Title: development of an X-ray absorption spectroscopy technique.
+R374,N,molecular,,Description: benchmark of gene orthology conversion methods.
+R375,N,not about organisms,,Title: observations of exoplanet WASP-166b (astronomy).
+R376,Y,,flowering plants and pollinators,"Description: 1,522 European plant-pollinator networks with 1,543 plant and 2,668 pollinator taxa."
+R377,Y,,"three-spined stickleback, whitefish and zooplankton",Description: feeding rates of juvenile fish on seven zooplankton species.
+R378,N,not about organisms,,Title: advance layoff notice data (economics).
+R379,N,"clinical, laboratory-animal or chemistry",,Title: a clinical scale for herb-drug interactions.
+R380,N,"clinical, laboratory-animal or chemistry",,Description: FTIR and UV-VIS data of chitosan nanoparticles (chemistry).
+R381,N,molecular,,Repository: Protein Data Bank structure of a scorpion neurotoxin.
+R382,N,remote sensing or environmental layer,,Title: remote sensing of eucalypt vegetation health.
+R383,N,"clinical, laboratory-animal or chemistry",,Title: extraction of flavonoid compounds from flowers (chemistry).
+R384,N,not data,,Description: a folklore story about wild animals (text document).
+R385,N,"clinical, laboratory-animal or chemistry",,Title and subjects: behaviour videos of a laboratory animal model with lesions and drug injections.
+R386,Y,,flowering plants and pollinators,Title: seasonal plant-pollinator networks in agricultural landscapes.
+R387,N,GBIF or OBIS occurrence records,,Title: plant occurrence data for southern Africa taken from GBIF.
+R388,Y,,"cleaner shrimp, fish parasites and caged fish",Title: data on cleaner shrimp removing parasite eggs on fish cages.
+R389,N,not about organisms,,Title: rotary drum reactor plant dataset (engineering).
+R390,N,remote sensing or environmental layer,,Title: remote sensing land-use change and landscape metrics.
+R391,N,not about organisms,,Title: exoplanet discovery data (astronomy).
+R392,N,not about organisms,,Title: JWST exoplanet spectra products (astronomy).
+R393,Y,,butterflies,Title: butterfly population surveys in prairie restorations.
+R394,N,GBIF or OBIS occurrence records,,Description: Bionomia links on specimen data aggregated by GBIF.
+R395,N,"clinical, laboratory-animal or chemistry",,Description: intracortical recordings from a laboratory macaque.
+R396,Y,,birds,Description: BirdLife bird range maps provided on request.
+R397,N,not about organisms,,Title: JWST observations of an exoplanet (astronomy).
+R398,N,remote sensing or environmental layer,,Description: land cover classification from satellite images.
+R399,N,GBIF or OBIS occurrence records,,"Description: archived snapshot of GBIF, iDigBio and BioCASe datasets."
+R400,N,"clinical, laboratory-animal or chemistry",,Description: quantum chemistry simulations of a heme protein.
+R401,Y,,groundfish and benthic invertebrates,Description: weight and number by species from standardized bottom trawl hauls.
+R402,N,not about organisms,,Title: CTD oceanographic data from a research cruise.
+R403,N,not data,,Title: genome browser plugins for epigenomics (software).
+R404,Y,,organisms in Canadian biological collections,Description: Canadensys repository of biological collection data.
+R405,N,remote sensing or environmental layer,,Subjects: cellulose oxygen and carbon isotopes for climate calibration (climate proxy).
+R406,N,not about organisms,,Title: precipitation conductivity measurements (atmospheric chemistry).
+R407,Y,,"red wood ants (Formica pratensis, F. polyctena)",Description: in situ activity patterns of wood-ant nests over several years.
+R408,Y,,European butterflies,Title: climatic niche characteristics of European butterflies (data product from distributions).
+R409,N,remote sensing or environmental layer,,Title: monthly means of daily maximum relative humidity (climate layer).
+R410,N,molecular,,Repository: Protein Data Bank structure of influenza hemagglutinin.
+R411,N,not about organisms,,Description: opinion poll about fur clothing.
+R412,Y,,"wild plants, animals and insects of Saskatchewan",Description: conservation data centre managing observation records of wild species.
+R413,N,not about organisms,,Title: transiting exoplanet system (astronomy).
+R414,N,"clinical, laboratory-animal or chemistry",,Title: phase III clinical trial in graft-versus-host disease.
+R415,Y,,plains zebra (Equus burchellii),Subjects: animal tracking of migratory zebra in Botswana (Movebank).
+R416,N,not about organisms,,Title: hourly electricity demand data.
+R417,Y,,early Jurassic crocodilians (fossils),Title: synchrotron imaging of fossils of two early crocodilians.
+R418,N,"single specimen, strain or result table",,Repository: a SciELO article figure/table item on hoof mineral concentrations of foals.
+R419,Y,,UK butterflies,Title: UK Butterfly Monitoring Scheme phenology data.
+R420,N,molecular,,Title: co-expression of an Arabidopsis protein phosphatase gene.
+R421,N,not about organisms,,Description: geological investigation of an ancient hydrothermal mound.
+R422,N,not data,,"Title: spam advertisement, not a dataset."
+R423,N,not about organisms,,Title: thermosalinograph data from a research cruise.
+R424,N,not about organisms,,Description: fluid dynamics study of fish-like swimming for underwater vehicles (engineering).
+R425,N,not about organisms,,Title: advance layoff notice data (economics).
+R426,Y,,Medium Tree Finch (Camarhynchus pauper),Title: nesting success and nest height of an endangered finch.
+R427,Y,,wildlife of the Northwest Territories,Description: geo-referenced wildlife observation database.
+R428,N,not about organisms,,Title: national opinion poll.
+R429,N,not data,,Repository: an institutional repository item that reads as an article on yeti crab dimorphism.
+R430,N,not about organisms,,Title and repository: a single image file in a social science repository.
+R431,Y,,black garden ant (Lasius niger),Title: ant pheromone deposition behaviour data.
+R432,N,not about organisms,,Title: exoplanet photometry and radial velocities (astronomy).
+R433,N,"single specimen, strain or result table",,Title: a single supplementary file on antifungal response of laboratory yeast hybrids.
+R434,N,"clinical, laboratory-animal or chemistry",,Title: sensory analysis of boiled potato samples (food records).
+R435,N,not about organisms,,Title: synchrotron beamline commissioning experiment.
+R436,N,not about organisms,,Title: sulphate measurements (atmospheric chemistry).
+R437,Y,,small mammals of the Middle Volga region,Description: MySQL database on small mammals.
+R438,N,molecular,,Title: RNA sequencing of boar reproductive organs.
+R439,N,molecular,,Title: synteny block file for animal genomes in a synteny network dataset.
+R440,N,GBIF or OBIS occurrence records,,Description: Bionomia links on specimen data aggregated by GBIF.
+R441,N,GBIF or OBIS occurrence records,,Title: derived dataset combining six GBIF occurrence downloads for Humulus.
+R442,N,not about organisms,,Description: 3D model of an agate gem (cultural heritage object).
+R443,N,not about organisms,,Title: exoplanet phase curve (astronomy).
+R444,N,not about organisms,,Title: Van Allen Probe proton measurements (space physics).
+R445,N,GBIF or OBIS occurrence records,,Description: WorldClim layers and GBIF occurrence data used for niche models.
+R446,N,not about organisms,,Title: Van Allen Probe helium measurements (space physics).
+R447,N,remote sensing or environmental layer,,Description: gridded vegetation model outputs of ozone flux and carbon storage.
+R448,N,not data,,Title: a survival causal tree method with no data described.
+R449,Y,,three-spotted tilapia (Oreochromis andersonii),Description: aquaculture genetic improvement data on a G3 tilapia family.
+R450,N,"single specimen, strain or result table",,Description: a single 3D synchrotron reconstruction of a caiman egg/embryo specimen.
+R451,Y,,Fremont cottonwood (Populus fremontii) and stream detritivores,"Subjects and description: cottonwood genotype leaf litter traits, decomposition and detritivores."
+R452,N,molecular,,Description: primer sequences used in a study.
+R453,N,remote sensing or environmental layer,,Description: Copernicus satellite-derived vegetation phenology raster.
+R454,N,not about organisms,,Title: CTD oceanographic data from a research cruise.
+R455,N,molecular,,Title: genomic data of a single vascular plant specimen.
+R456,N,not about organisms,,Description: a single archaeological bone tool artifact.
+R457,Y,,Arctic tundra plants,Description: leaf area index of tundra vegetation in a snowfence experiment (field plots).
+R458,N,not data,,"Title: spam advertisement, not a dataset."
+R459,Y,,plains zebra (Equus burchellii),Subjects: reference data for animal tracking of migratory zebra (Movebank).
+R460,N,not data,,Repository: a university thesis on a polychaete-oyster trophic relationship.
+R461,N,"single specimen, strain or result table",,Title: 3D reconstruction of a single gibbon specimen (CCEC 50001733).
+R462,Y,,"planktic foraminifera, radiolarians and small metazoans",Title: protozoan and metazoan abundance in water samples at a station.
+R463,N,"clinical, laboratory-animal or chemistry",,Title: chemical and antibacterial data of synthesized compounds.
+R464,N,not data,,"Title: spam advertisement, not a dataset."
+R465,N,molecular,,Description: RNA-seq differential expression of diatom Pfam domains.
+R466,Y,,Culicoides biting midges,Title: spatial and temporal abundance of Culicoides midges in nine countries.
+R467,Y,,animals represented in archaeological faunal remains,Title: faunal remains dataset from Rowe Pueblo.
+R468,N,"clinical, laboratory-animal or chemistry",,Description: bone regeneration experiment in laboratory rats.
+R469,N,remote sensing or environmental layer,,Title: vegetation structure from airborne radar tomography.
+R470,Y,,tracked animals (many taxa),Title: Movebank animal tracking data.
+R471,N,molecular,,Subjects and repository: supplemental material for a genetics journal article on developmental biology.
+R472,N,molecular,,Description: RNA-seq mapping rates table for apple samples.
+R473,N,not about organisms,,Title: use of protective equipment by sanitation workers.
+R474,N,not about organisms,,Description: cultural heritage recording about a decorated jar.
+R475,N,"clinical, laboratory-animal or chemistry",,Description: laboratory electrophysiology recordings (silicon probes) from wasp brains.
+R476,N,not data,,Description: journal author guidelines record.
+R477,N,molecular,,Title: citrus proteomics data.
+R478,N,not data,,Description: a folklore story about farm animals (text document).
+R479,N,molecular,,Title: plant genome synteny network clusters.
+R480,N,not about organisms,,Title: exoplanet light curves (astronomy).
+R481,N,not about organisms,,Title and repository: a single image file in a social science repository.
+R482,N,not data,,Title: code for a plant phenology analysis (software only).
+R483,N,GBIF or OBIS occurrence records,,Description: derived occurrence dataset from GBIF.
+R484,N,not about organisms,,Description: interview on traditional textile making (cultural heritage).
+R485,N,not about organisms,,Description: a single archaeological stone point artifact.
+R486,N,not data,,Subjects: population model simulations and code on insecticide resistance.
+R487,Y,,sand flax (Linum arenicola) and its pollinators,Description: flower visitation watches and fruit set of an endangered herb.
+R488,N,molecular,,Description: rDNA and other marker sequences for Podosphaera phylogeny.
+R489,N,"clinical, laboratory-animal or chemistry",,Title: neutron study of a platinum catalyst (chemistry).
+R490,Y,,"large benthic foraminifera (Amphisorus, Calcarina)",Title and subjects: growth and biological processes of foraminifera under ocean acidification.
+R491,N,not about organisms,,Title: socio-economic survey of medicinal plant use by people.
+R492,N,not about organisms,,Title: Van Allen Probe ion measurements (space physics).
+R493,N,"clinical, laboratory-animal or chemistry",,Title: molecular docking of phytochemicals with a viral protein.
+R494,Y,,Hermann's tortoise (Testudo hermanni),Title: genetic diversity hotspot of Hermann's tortoise (population genetics).
+R495,N,not data,,Description: a recorded verbal consent note.
+R496,N,"clinical, laboratory-animal or chemistry",,Title: preclinical drug testing in an animal model.
+R497,N,not about organisms,,Title: water quality sensor data in the Upper Mississippi River.
+R498,Y,,Oreobates frogs,Title: dataset accompanying the description of a new Oreobates frog species.
+R499,Y,,endangered wild animals of Wolong,Description: long time-span video dataset of endangered animal behaviour.
+R500,N,"clinical, laboratory-animal or chemistry",,Title: neutron study of plant cell wall sphingolipids (chemistry).
+R501,Y,,birds,Title: bird community surveys in pine plantations of northwest Ohio.
+R502,N,remote sensing or environmental layer,,Description: 1 m canopy cover and height derived from LiDAR and imagery.
+R503,N,not about organisms,,Title: TESS exoplanet transit times (astronomy).
+R504,Y,,amphibian chytrid fungus (Batrachochytrium dendrobatidis) and amphibian hosts,Description: Bd lineage records from literature and fieldwork used for distribution modelling.
+R505,N,molecular,,Title: genomic data of a single vascular plant specimen.
+R506,Y,,marine microorganisms (plankton groups),Title: physical oceanography and microorganism composition during five cruises.
+R507,N,molecular,,Description: annotation of regulated genes from porcine muscle transcriptomics.
+R508,N,molecular,,Title: QTL analysis of disease resistance in faba bean.
+R509,N,GBIF or OBIS occurrence records,,"Description: archived graph of GBIF, iDigBio and BioCASe datasets."
+R510,N,"single specimen, strain or result table",,Title: a single herbarium specimen (SIO-0005309) of Ulva australis.
+R511,N,not about organisms,,Title: energy generator data (EIA Form 860M).
+R512,N,not about organisms,,Title: a xenotime mineral sample (geology).
+R513,Y,,"Drosophila species (D. melanogaster, D. mojavensis, D. persimilis, D. mettleri)",Description: comparative neuron morphology across four Drosophila species.
+R514,Y,,Antarctic birds and seals,"Title: observations of birds and seals at Mawson and Davis stations, 1954-1959."
+R515,Y,,invasive flatworm Obama nungara and its prey,Title: population dynamics of an exotic flatworm (interaction network).
+R516,Y,,copepods,"Title: copepod body size measurements for multiple species, 2003-2018."
+R517,N,not data,,Repository and title: an institutional thesis on Florida Grasshopper Sparrow habitat.
+R518,N,molecular,,Repository: Protein Data Bank structure of a tilapia protein.
+R519,N,"single specimen, strain or result table",,Description: cryo-electron tomography of one E. coli strain.
+R520,Y,,forest wildlife (large mammals),Description: annotated drone recordings of forest wildlife for animal monitoring.
+R521,Y,,pikas (Ochotona spp.),Title: microhabitat use of sympatric pikas (master dataset).
+R522,N,not about organisms,,Title: Hall thruster plume spectroscopy (engineering).
+R523,N,not data,,Title: a single species page snapshot of an online flora (treatment text with collection list).
+R524,N,molecular,,Description: metabolite table from gut metabolome of griffons.
+R525,N,not data,,Description: a treatise on waste co-incineration in cement plants.
+R526,N,not about organisms,,Subjects: archaeological feature photo log.
+R527,Y,,Acoptolabrus ground beetles,Title: morphological measurements of snail-feeding ground beetles.
+R528,N,not about organisms,,Title: thermal expansion of a crystal structure (materials).
+R529,Y,,koala (Phascolarctos cinereus),Title: koala behavioural thermoregulation data.
+R530,N,not about organisms,,Title and repository: a single image file in a social science repository.
+R531,N,not data,,Description: a collection of folklore and local history stories (text documents).
+R532,N,GBIF or OBIS occurrence records,,Title: curated copy of OBIS marine occurrence records.
+R533,N,other,,"Description: simulated genetic data from a model, not records of real organisms."
+R534,N,not about organisms,,Title: willingness to pay for animal welfare (consumer economics).
+R535,N,not about organisms,,Title: Van Allen Probe oxygen measurements (space physics).
+R536,N,not about organisms,,Description: spatial index of data centers and power plants.
+R537,Y,,marine macrophytes (seagrasses and macroalgae),Title: functional traits of marine macrophytes and primary production.
+R538,Y,,grassland plants and pollinators,Title and description: grassland plant-pollinator networks with flower removal.
+R539,N,"clinical, laboratory-animal or chemistry",,Title: phase 2 clinical trial in children with kidney disease.
+R540,N,not about organisms,,Title: innovation statistics for logging and manufacturing industries.
+R541,N,"clinical, laboratory-animal or chemistry",,Description: computational chemistry of a crown ether.
+R542,Y,,Asian tiger mosquito (Aedes albopictus),Subjects: reproductive physiology of an invasive vector mosquito.
+R543,N,"clinical, laboratory-animal or chemistry",,Description: experimental data on piglet brain development and behaviour (laboratory animal study).
+R544,N,GBIF or OBIS occurrence records,,Title: occurrence data download from GBIF for Burundi trees.
+R545,N,not data,,Description: an EST clustering shell script (software).
+R546,N,not data,,Title: a systematic review protocol (text).
+R547,Y,,French flora and fauna,Description: national inventory of natural heritage data including plant and animal species.
+R548,N,not data,,Repository: a Chulalongkorn University thesis on a plant extract in laboratory mice.
+R549,N,"clinical, laboratory-animal or chemistry",,Description: Patch-seq data from non-human primates (laboratory animals).
+R550,N,not about organisms,,Title: oceanographic CTD cast profile.
+R551,Y,,desert plant communities,Description: vegetation quadrat surveys with soil sampling in Kalamaili Nature Reserve.
+R552,Y,,ants and plants,Title: ant-plant interaction networks and specialisation.
+R553,N,"clinical, laboratory-animal or chemistry",,Title: element and heavy metal concentrations in moss for atmospheric deposition monitoring (chemistry).
+R554,N,not about organisms,,Description: archaeological evaluation and excavation archive.
+R555,N,"clinical, laboratory-animal or chemistry",,Title: cryo-electron tomography of HeLa cells (human cell line).
+R556,Y,,all taxa (DNA barcodes),Title: BOLD Systems barcode data.
+R557,N,molecular,,Repository: NMR chemical shift assignments of a cyanobacterial protein.
+R558,Y,,butterflies (56 sub-species),"Description: 24,836 images of butterfly specimens for classification."
+R559,N,not about organisms,,Description: numerical modelling of evaporation over microstructured skin surfaces (biophysics simulation).
+R560,N,not about organisms,,Title: WASP-52b observations (astronomy).
+R561,Y,,phytoplankton groups,Title: phytoplankton group composition during a Polarstern cruise.
+R562,N,not about organisms,,Title: Martian global climate model with chlorine chemistry.
+R563,N,molecular,,Title: draft genomes of fungi isolated from the International Space Station.
+R564,N,not about organisms,,Title: location choice of multinational firms (economics).
+R565,Y,,zooplankton,"Title: 30-year time series of zooplankton abundance, biomass and traits at Plymouth L4."
+R566,N,not about organisms,,Description: corrosivity of salt solutions for wood treatment (materials).
+R567,Y,,serpentine grassland plants,"Title: species richness, endemism and abundance patterns in a serpentine grassland."
+R568,N,not about organisms,,Title and repository: a single image file in a social science repository.
+R569,N,not data,,"Title: spam advertisement, not a dataset."
+R570,U,,,Title only: an unpublished item on diagnostic species of dry grasslands with no description; type of item unknown.
+R571,N,molecular,,Description: 16S and gapA Illumina sequences of bacteria.
+R572,N,"single specimen, strain or result table",,Title: image data of a single vascular plant specimen.
+R573,N,remote sensing or environmental layer,,Title: stable carbon and oxygen isotopes of foraminifera (palaeoclimate proxy).
+R574,N,not about organisms,,Title: atmospheric xylene measurements.
+R575,Y,,Antarctic fishes caught as krill-fishery bycatch,Title: genetic identification of fish bycatch compared with observer records.
+R576,N,"clinical, laboratory-animal or chemistry",,Description: primary DEER (electron resonance spectroscopy) data and field sweeps.
+R577,N,not about organisms,,Title: national opinion poll.
+R578,N,not data,,Description: a digitised historical newspaper article.
+R579,Y,,birds,Description: map of Important Bird Areas in the Netherlands selected by bird criteria.
+R580,N,molecular,,Title: file in a genome synteny network dataset.
+R581,N,not about organisms,,Repository: PARADISEC language recording about customary fish knowledge.
+R582,Y,,root-knot nematode (Meloidogyne incognita) and neem,Title: management experiment of root-knot nematode with neem.
+R583,N,"single specimen, strain or result table",,Title: a single fossil jawbone specimen (GIT919-5) scanned by tomography.
+R584,N,not about organisms,,Title: ground-based magnetic field data.
+R585,N,not about organisms,,Description: qualitative interviews on human-animal relations and AI.
+R586,N,not about organisms,,Title: innovation statistics for logging and manufacturing industries.
+R587,N,not about organisms,,Title and repository: a single image file in a social science repository.
+R588,N,"clinical, laboratory-animal or chemistry",,Title: laboratory Drosophila model of polyglutamine disease.
+R589,N,"clinical, laboratory-animal or chemistry",,Title: whole-animal approach for a therapeutic lead (laboratory animals).
+R590,N,remote sensing or environmental layer,,Description: 2 m vegetation classification maps of atolls from remote sensing.
+R591,N,not data,,Description: a folklore story about cures from weeds (text document).
+R592,N,"clinical, laboratory-animal or chemistry",,Description: calcium imaging responses of glioma cell lines.
+R593,N,not data,,Repository: a Mahidol University thesis on remote sensing of seagrass beds.
+R594,N,"clinical, laboratory-animal or chemistry",,Description: hyperalgesia measurements in laboratory rats.
+R595,Y,,smooth stingray (Dasyatis brevicaudata),Title: fine-scale movements of stingrays near shark cage-diving.
+R596,Y,,plankton and fish larvae,Description: CalCOFI ocean surveys of plankton and fish larvae.
+R597,N,not about organisms,,Repository: PARADISEC language recording of a legend.
+R598,N,molecular,,Title: ADA3 regulation of mammary epithelial and tumour cells.
+R599,N,not about organisms,,Title: tungsten measurements (atmospheric chemistry).
+R600,N,not data,,Description: a folklore story about herbs (text document).
+R601,N,not about organisms,,Subjects and description: cultural resources (archaeology) survey for an energy project.
+R602,N,"single specimen, strain or result table",,Repository: a SciELO article figure/table item on dairy cattle inbreeding.
+R603,Y,,urban forest tree species of China,Title: species diversity data of China's urban forests.
+R604,Y,,cave invertebrates,Title and description: cave invertebrate biodiversity dataset.
+R605,N,GBIF or OBIS occurrence records,,Description: Bionomia links on specimen data aggregated by GBIF.
+R606,N,"clinical, laboratory-animal or chemistry",,Title: gene rescue in translational animal models (laboratory animals).
+R607,Y,,yellowtail kingfish (Seriola lalandi),Title: behavioural and metabolic traits of a pelagic fish under acidification and warming.
+R608,N,GBIF or OBIS occurrence records,,Description: Bionomia links on specimen data aggregated by GBIF.
+R609,N,other,,Description: a general institutional data repository.
+R610,N,molecular,,Description: GO enrichment of differentially expressed wheat genes.
+R611,N,not data,,"Description: code, data splits and model predictions for leaf-disease classifiers; no images included."
+R612,Y,,seagrasses,Description: global point and polygon occurrence data of seagrasses (UNEP-WCMC).
+R613,Y,,European butterflies,Title: checklist of European butterflies with a country occurrence matrix.
+R614,N,not data,,Repository: a plain-language summary text on mangrove ecosystem services.
+R615,N,not about organisms,,Title: advance layoff notice data (economics).
+R616,N,not about organisms,,Description: survey responses on smart home device adoption.
+R617,N,molecular,,Title: phylogenetic sequence data used to describe a new Bacidia lichen species.
+R618,N,GBIF or OBIS occurrence records,,Title: global snapshot of OBIS occurrence records.
+R619,N,not data,,"Title: spam advertisement, not a dataset."
+R620,N,molecular,,Title: odorant binding proteins and molecular modelling in thrips.
+R621,N,not about organisms,,Title: life cycle inventory of process steam (energy).
+R622,N,"clinical, laboratory-animal or chemistry",,Title: drug resistance markers in clinical malaria parasites.
+R623,Y,,an invasive weed,Title: trait evolution during a global weed invasion.
+R624,N,"clinical, laboratory-animal or chemistry",,Title: library of antiviral plant compounds from PubChem (chemistry).
+R625,N,not about organisms,,Title: aerosol light scattering measurements.
+R626,Y,,plants and pollinators,Title: Kashmir Himalaya plant-pollinator meta-network.
+R627,Y,,canopy insects and their bird predators,Title and description: predation on forest canopy insects across latitudes.
+R628,N,not data,,Title: a release form (document).
+R629,N,not about organisms,,Title: photovoltaic plant production measurements.
+R630,N,not about organisms,,Title: energy generator data (EIA Form 860M).
+R631,N,not about organisms,,Title: JWST transmission spectrum of an exoplanet (astronomy).
+R632,N,not data,,Title: a consent form (document).
+R633,N,not about organisms,,Title: JWST exoplanet products (astronomy).
+R634,N,GBIF or OBIS occurrence records,,Description: Bionomia links on specimen data aggregated by GBIF.
+R635,N,not about organisms,,Title: TESS light curves of a star (astronomy).
+R636,Y,,plants (53 species),Description: leaf scan images of 3655 plant samples from Pl@ntLeaves.
+R637,N,not data,,Description: a digitised historical newspaper article.
+R638,Y,,Paederinae rove beetles (fossils in amber),Title: MorphoBank phylogenetic and taxonomic project on fossil rove beetles.
+R639,Y,,Inga vera and its flower visitors,"Title: phenology, nectar dynamics and reproductive success of Inga vera."
+R640,N,not data,,Repository: a Thammasat University thesis on plant-based ice cream purchasing.
+R641,N,molecular,,Description: genes of a co-expression module (WGCNA) in tongue sole.
+R642,N,not about organisms,,Description: a paper on a snake-like robot (engineering).
+R643,N,not about organisms,,Title: interviews with people on salt consumption.
+R644,Y,,phytoplankton and chemotrophic microbes,"Description: cell size and nutrient uptake (Vmax, Km) trait data of microorganisms."
+R645,N,"clinical, laboratory-animal or chemistry",,Description: nanocarrier surface chemistry with plant protoplasts (laboratory chemistry).
+R646,Y,,micronekton and zooplankton,Title: respiration rates of micronekton and zooplankton.
+R647,N,"clinical, laboratory-animal or chemistry",,Title: veterinary drug residue analysis in animal-based foods.
+R648,N,"clinical, laboratory-animal or chemistry",,Title: chemical composition of henna leaves against a skin infection.
+R649,N,"clinical, laboratory-animal or chemistry",,Title: biosynthesis of gold nanoclusters for drug delivery.
+R650,N,not about organisms,,Title: TESS light curves of a star (astronomy).
+R651,N,GBIF or OBIS occurrence records,,Description: gridded GBIF occurrence data and analysis code for a Florida checklist.
+R652,N,not about organisms,,"Description: soil temperature, moisture and meteorological data of termite habitat."
+R653,N,not about organisms,,Title: atmospheric dibenzopyrene measurements.
+R654,N,not data,,"Title: spam advertisement, not a dataset."
+R655,N,"clinical, laboratory-animal or chemistry",,Title: atmospheric chamber oxidation experiment (chemistry).
+R656,N,not about organisms,,Subjects and description: engineering flow prediction inspired by whale baleen.
+R657,N,"clinical, laboratory-animal or chemistry",,Title only: an unpublished item on avian influenza in a province (veterinary disease).
+R658,N,not about organisms,,Description: planetary science analog of Europa surface features.
+R659,N,not about organisms,,Description: stellar structure model of WASP-12 (astronomy).
+R660,N,"single specimen, strain or result table",,Title: 3D reconstruction of a single chimpanzee infant specimen (CCEC 50001738).
+R661,N,not about organisms,,Title: CTD oceanographic data from a research cruise.
+R662,N,molecular,,Subjects and description: metagenomic detection and genetic characterization of mosquito viruses.
+R663,N,molecular,,Description: normalized miRNA abundances in soybean roots.
+R664,Y,,vegetation of Klamath network parks,Title: Klamath vegetation monitoring data package.
+R665,Y,,reptiles (community-level model),Title: GDM-based change in effective area of similar environments for reptiles (distribution model product).
+R666,N,not data,,Description: R code for analyses (software only).
+R667,Y,,southern elephant seal,Title: dive duration tracking data of a tagged elephant seal.
+R668,N,"single specimen, strain or result table",,Description: a single supplementary table summarising behaviour from an article.
+R669,N,not about organisms,,Title: X-ray observation of the Crab pulsar (astronomy).
+R670,N,"clinical, laboratory-animal or chemistry",,Title: clusterin and amyloid toxicity in human neurons (biomedical).
+R671,Y,,wild bees,Title: habitat use by wild bees in agro-natural landscapes.
+R672,Y,,planktonic foraminifera,Description: distribution of planktonic foraminifera in core-top sediments.
+R673,N,not data,,Title: code for an analytical model (software only).
+R674,N,remote sensing or environmental layer,,Description: ecosystem carbon-climate model runs and benchmark data.
+R675,N,not about organisms,,Subjects: smear-slide sediment composition (sedimentology).
+R676,Y,,grasses and woody plants,Title: competitive and soil resource effects of grasses and woody plants.
+R677,N,"clinical, laboratory-animal or chemistry",,Description: antibiotic susceptibility surveillance of clinical isolates.
+R678,Y,,white-tailed tropicbird (Phaethon lepturus),Subjects: GPS tracking of tropicbird foraging (Movebank).
+R679,N,molecular,,Description: hub genes from transcriptomic WGCNA modules.
+R680,Y,,"invertebrate pests of grain crops (insects, mites)",Title: invertebrate occurrences reported from grain farms.
+R681,N,not about organisms,,Title: CTD oceanographic data from a research cruise.
+R682,Y,,an endangered Australian freshwater fish,Subjects: population genetics and genotyping for genetic management.
+R683,N,not about organisms,,Description: a single archaeological stone point artifact.
+R684,Y,,"bush lupine, herbivorous caterpillars and their virus",Description: leaf retention of bush lupines and virus infection of herbivorous insects.
+R685,Y,,Amphisbaena trachura (worm lizard),Title: new distribution record of Amphisbaena trachura in Argentina.
+R686,N,not data,,"Title: spam advertisement, not a dataset."
+R687,N,not about organisms,,Description: numerical and experimental fluid mechanics of particle interception.
+R688,Y,,great tit (Parus major) and seed-producing trees,Title: seed abundance and yolk composition in a wild bird population.
+R689,Y,,coccolithophores and planktonic foraminifera (fossil assemblages),Title: coccolith and planktonic foraminifera assemblages of a sediment core (with proxies).
+R690,N,"single specimen, strain or result table",,Description: cryo-electron tomography of one E. coli strain.
+R691,N,not about organisms,,Repository: PARADISEC language recording about snake types.
+R692,N,not data,,Title: code to reproduce an analysis (software only).
+R693,Y,,fishes,Title: FishBase database.
+R694,N,"single specimen, strain or result table",,Description: cryo-electron tomography of one Legionella strain.
+R695,N,"clinical, laboratory-animal or chemistry",,Title: inflammation and carcinogenesis experiments in laboratory mice.
+R696,N,"clinical, laboratory-animal or chemistry",,Title: pharmacokinetics of ivermectin metabolites (pharmacology).
+R697,N,remote sensing or environmental layer,,Title: bio-optical (spectral) property database of cultured phytoplankton.
+R698,N,not about organisms,,Title: advance layoff notice data (economics).
+R699,N,molecular,,Title: molecular phylogenetic sequence data of hynobiid salamanders.
+R700,N,molecular,,Title: Aspergillus fumigatus pangenome dataset.
+R701,N,"single specimen, strain or result table",,Title: 3D reconstruction of a single placoderm fossil specimen (NMV P230859).
+R702,N,not about organisms,,Description: a 3D art model of a satchel from a 3D object library.
+R703,N,not about organisms,,Subjects: engineering simulation of a biomimetic vehicle.
+R704,N,not about organisms,,Description: a sculpture relief (cultural heritage object).
+R705,Y,,African wild dog (Lycaon pictus),Title and subjects: mortality of African wild dogs with temperature and rainfall.
+R706,Y,,Southeast Asian trees,Description: results and code on conserving Southeast Asian tree species (distribution-based).
+R707,N,"clinical, laboratory-animal or chemistry",,Title: copper-catalysed organic synthesis (chemistry).
+R708,Y,,white-tailed tropicbird (Phaethon lepturus),Subjects: reference data for GPS tracking of tropicbird foraging (Movebank).
+R709,Y,,grassland plants,Description: plant community responses to micronutrient fertilization.
+R710,N,not data,,Description: a folklore story (text document).
+R711,N,remote sensing or environmental layer,,Title: Mg/Ca-based palaeotemperatures from benthic foraminifera (climate proxy).
+R712,Y,,grey mangrove (Avicennia marina),Title: soil and vegetation data from natural and rehabilitated mangrove stands.
+R713,N,not about organisms,,"Description: a text corpus (SQL benchmark), not organism data."
+R714,N,"clinical, laboratory-animal or chemistry",,Title: functionality of plant-based cheeses (food science).
+R715,Y,,western marsh harrier (Circus aeruginosus),Title: GPS tracking dataset of breeding marsh harriers.
+R716,N,not data,,Title: a review of hemp byproducts in ruminant feeding.
+R717,N,not about organisms,,Title: ground-based magnetic field data.
+R718,N,not data,,Title and description: a PDF of a research article on RNA methylation.
+R719,N,molecular,,Title: file in a plant genome synteny network dataset.
+R720,Y,,songbirds,Title: behavioural responses of songbirds to preen oil odour cues.
+R721,N,molecular,,Title: root fungal diversity data (amplicon-based community profiling) of maize roots.
+R722,N,molecular,,Title: meta-analysis of MHC class IIA gene polymorphism across vertebrates.
+R723,N,"single specimen, strain or result table",,Description: cryo-electron tomography of one Myxococcus strain.
+R724,N,not data,,"Title: spam advertisement, not a dataset."
+R725,N,not about organisms,,Title: potable water volumes processed by drinking water plants.
+R726,N,not about organisms,,Repository: PARADISEC language recording about seaweed farmers.
+R727,N,not data,,"Title: spam advertisement, not a dataset."
+R728,N,not about organisms,,Description: financial reports of energy service companies.
+R729,N,"clinical, laboratory-animal or chemistry",,Title: ecotoxicity of nanoparticles loaded with ascorbic acid for fish feed.
+R730,Y,,animals identified from archaeological bone fragments,Title: species composition of bone fragments identified by collagen fingerprinting.
+R731,N,not data,,Description: an ontology of host-pathogen interactions.
+R732,Y,,trees and phytoplankton,Title: size structure data of tree and phytoplankton communities.
+R733,Y,,buzz-pollinated plants and bees,Title: floral traits and visiting bee species in interaction networks.
+R734,N,molecular,,Description: supplementary material of a genome-wide association study in rainbow trout.
+R735,N,not about organisms,,Title and repository: a single image file in a social science repository.
+R736,Y,,honey bees and bumble bees,Title and description: foraging behaviour (movement) data of bee species.
+R737,Y,,European butterflies,Title: climatic risk atlas of European butterflies (distribution-based atlas).
+R738,N,molecular,,Repository: Protein Data Bank structure of a myoglobin mutant.
+R739,Y,,lekking animals,Description: supplementary data on lekking as collective behaviour.
+R740,N,"clinical, laboratory-animal or chemistry",,Title: meta-analysis of brucellosis prevalence in sheep and goats (veterinary disease).
+R741,N,not about organisms,,Repository: PARADISEC language recording of a frog story.
+R742,N,not about organisms,,Title: Van Allen Probe helium measurements (space physics).
+R743,N,"clinical, laboratory-animal or chemistry",,Description: immunohistochemistry and lab values per experimental rat.
+R744,N,"clinical, laboratory-animal or chemistry",,Title: development of an ELISA diagnostic assay for a plant virus (laboratory assay).
+R745,N,not about organisms,,Title and repository: a single image file in a social science repository.
+R746,Y,,trees (gymnosperms and angiosperms),Description: a global trait database on tree longevity.
+R747,N,"clinical, laboratory-animal or chemistry",,Description: antimicrobial susceptibility surveillance of clinical isolates.
+R748,N,remote sensing or environmental layer,,Subjects: benthic foraminifera stable isotopes from a sediment core (palaeoclimate proxy).
+R749,Y,,vegetation of fortress shelters (vascular plants),Description: phytosociological releves documenting vegetation inventory.
+R750,Y,,white-tailed deer,"Title: body and antler measurements of harvested deer, 1984-2025."
+R751,N,not data,,Description: R code for computational simulations (software only).
+R752,N,remote sensing or environmental layer,,Subjects: foraminifera oxygen and carbon isotope ratios (palaeoclimate proxy).
+R753,Y,,adult trees along a transect,"Title: measurements of adult trees and neighbours (dbh, condition, distances)."
+R754,Y,,corals and reef benthos,Subjects: coral and substrate cover from photo-transect surveys of Heron Reef.
+R755,Y,,leafcutter ant Acromyrmex versicolor and its fungus,Description: foraging behaviour experiments on leafcutter ant colonies.
+R756,Y,,"European bees and hoverflies (3,000 species)",Title: national records of European bee and hoverfly species.
+R757,N,remote sensing or environmental layer,,Title: 30 m NDVI maps from remote sensing.
+R758,N,not about organisms,,Title: physical oceanography station data.
+R759,N,remote sensing or environmental layer,,Description: Sentinel-2 imagery with urban tree cover labels.
+R760,N,"clinical, laboratory-animal or chemistry",,Description: nutrient release from fertilizer hydrogel granules (chemistry).
+R761,N,remote sensing or environmental layer,,Title: foraminifera-bound nitrogen isotopes (palaeoclimate proxy).
+R762,Y,,annual bluegrass (Poa annua) phenotypes,Description: data for a diagnostic assay of herbicide resistance in bluegrass phenotypes.
+R763,N,not about organisms,,Repository: PARADISEC language recording of a game.
+R764,N,GBIF or OBIS occurrence records,,Description: Bionomia links on specimen data aggregated by GBIF.
+R765,N,not data,,Title and repository: an unpublished ResearchGate documentation article on medicinal plants.
+R766,N,molecular,,Title: genetic basis of cuticular hydrocarbon variation in an ant (genetic mapping).
+R767,Y,,the fly Themira superba,Title: chemical composition and use of the osmeterium secretion in a fly.
+R768,Y,,aromatic flower varieties of Bangladesh,Description: image dataset of twelve aromatic flower varieties.
+R769,N,"clinical, laboratory-animal or chemistry",,Title: element and heavy metal concentrations in moss for deposition monitoring (chemistry).
+R770,N,not about organisms,,Title: thermosalinograph data from a research cruise.
+R771,Y,,"pollinators, flowering plants and soil fauna","Title: pollinator, plant and soil fauna data from urban grass and meadow habitats."
+R772,Y,,harvested and camera-trapped wildlife,Title: harvest and camera trap data integrated in species distribution models.
+R773,N,molecular,,Title: genome annotation of three myriapod species.
+R774,Y,,two focal wildlife species,Title: least cost corridors modelled for two species (connectivity product from distributions).
+R775,Y,,many taxa across the tree of life,Description: data and scripts on land use impacts across the tree of life (assemblage data).
+R776,Y,,spiders,Description: raw species matrix and habitat structure variables for forest spiders.
+R777,N,not data,,Description: a digitised historical newspaper article.
+R778,N,"clinical, laboratory-animal or chemistry",,Title: generative molecular design for drug discovery (chemistry).
+R779,N,molecular,,Title: comparative genomics of repeat load in gene neighborhoods.
+R780,N,molecular,,Title: genomic prediction of disease resistance with environmental covariates.
+R781,N,GBIF or OBIS occurrence records,,Title: parsed GBIF global plant occurrence data.
+R782,Y,,mammals of a Russian nature reserve,Title: mammal phenology records from the Chronicle of Nature programme.
+R783,N,"clinical, laboratory-animal or chemistry",,Title: clinical trial of an antifungal drug in patients.
+R784,N,GBIF or OBIS occurrence records,,Description: Bionomia links on specimen data aggregated by GBIF.
+R785,N,"single specimen, strain or result table",,Description: cryo-electron tomography of one Myxococcus strain.
+R786,Y,,seagrasses,"Description: seagrass presence, species composition and meadow community data from reef surveys."
+R787,N,molecular,,Repository: NMR resonance assignments of a mite allergen protein.
+R788,Y,,mudpuppy salamander (Necturus maculosus),Subjects: genomic population structure and gene flow of an aquatic salamander.
+R789,Y,,phytoplankton,Title: phytoplankton thermal traits under light and nutrient treatments.
+R790,Y,,corals,Title: island-scale coral cover analysis from reef benthic monitoring.
+R791,N,"clinical, laboratory-animal or chemistry",,Description: plant tissue and soil element concentrations for geochemical exploration.
+R792,N,other,,"Description: a multi-disciplinary environmental data portal record, currently unavailable."
+R793,N,molecular,,Title: protein kinase and microRNA clusters in cancer cells.
+R794,N,not data,,Description: a digitised historical newspaper article.
+R795,U,,,Title only: 'Free running Bee Neurons' on Synapse with no description; content unclear.
+R796,N,GBIF or OBIS occurrence records,,Description: Bionomia links on specimen data aggregated by GBIF.
+R797,Y,,planktonic foraminifera,Title: foraminifera fluxes from sediment traps in the Peru-Chile Current.
+R798,N,"clinical, laboratory-animal or chemistry",,Title: spectroscopic characterization of an iron catalyst species (chemistry).
+R799,N,molecular,,Description: identification of fungal virulence factors (genomic/bioinformatic dataset).
+R800,N,not about organisms,,Description: experimental archaeology on handaxe butchery effectiveness.
+R801,Y,,cave-dwelling Palaumysis mysid crustaceans,Title: new record and species of cave mysid with identification keys.
+R802,N,molecular,,Title: pangenome-guided mining of a fungal gene as a virulence determinant.
+R803,N,"clinical, laboratory-animal or chemistry",,Title: DDT and PCB contaminant concentrations in zooplankton (pollutant chemistry).
+R804,N,other,,Description: a metadata catalogue platform for biodiversity resources.
+R805,N,not about organisms,,Title: exoplanet transmission spectroscopy (astronomy).
+R806,N,not data,,"Title: spam advertisement, not a dataset."
+R807,N,"clinical, laboratory-animal or chemistry",,Title: antimicrobial peptide MIC records and biophysical correlates (laboratory/chemistry).
+R808,Y,,modelled species and their habitat,Title and description: annotated images used for species habitat modelling.
+R809,N,not data,,Title: a release form (document).
+R810,N,molecular,,Description: network analysis of metagenomics enzymes in soil.
+R811,Y,,phytoplankton,Title and subjects: phytoplankton taxa abundance in surface water off Peru.
+R812,N,not data,,Description: a digitised historical newspaper article.
+R813,Y,,a diurnal primate,Title: thermal drone data on nocturnal subgrouping of a primate.
+R814,N,not about organisms,,Description: a sculpture of a woman (cultural heritage object).
+R815,Y,,Sierra Nevada meadow plants,Title: plant species richness and abundance in meadow plots.
+R816,Y,,organisms monitored at long-term ecological research sites,Description: global network of long-term site-based ecological research and monitoring.
+R817,Y,,campo rupestre plant species,Title: flower colour and distribution of campo rupestre plant species.
+R818,Y,,native bees and plants,Title: native bee-plant interaction records for seed-mix design.
+R819,N,"single specimen, strain or result table",,Title: image data of a single plant specimen (RL0516).
+R820,N,not about organisms,,Description: archaeological watching brief archive.
+R821,N,not about organisms,,Repository: PARADISEC language recording of a frog story.
+R822,N,not about organisms,,Description: archaeological site evaluations.
+R823,N,molecular,,Subjects and description: raw data and images for a plant cell and molecular biology preprint.
+R824,Y,,bees,Title: passive acoustic monitoring recordings of bees.
+R825,N,not about organisms,,Title: national opinion poll.
+R826,N,not data,,Description: advertisement text for a nail care product.
+R827,N,"single specimen, strain or result table",,Description: photo of seedlings of a single maize mutant line.
+R828,Y,,waterfowl and shorebirds,Description: abundance and biodiversity surveys of waterfowl and shorebirds.
+R829,Y,,bees and plants,"Description: curated global bee-plant interaction dataset with 981,982 records."
+R830,Y,,marine birds (16 species),Title and description: checklist of marine birds of Golfo Dulce.
+R831,N,"single specimen, strain or result table",,Description: photo of seedlings of a single maize mutant line.
+R832,N,not about organisms,,Title: Van Allen Probe helium measurements (space physics).
+R833,Y,,Anopheles mosquito species,Title: ecological niche model outputs for three Anopheles species in China.
+R834,Y,,Perinereis falklandica (polychaete),Title: first record and range extension of a polychaete in Peru.
+R835,N,not about organisms,,Title: temperature logger measurements at a hydrothermal field.
+R836,N,"clinical, laboratory-animal or chemistry",,Description: zoonotic and foodborne disease morbidity statistics and inspection data.
+R837,N,remote sensing or environmental layer,,Description: smoke dispersion modelling with meteorological reanalysis.
+R838,Y,,crops and their pollinators,Description: global crop pollination database covering 49 crops and their visitors.
+R839,N,not about organisms,,Title: atmospheric mercury measurements.
+R840,N,"clinical, laboratory-animal or chemistry",,Title: anti-glycan IgG responses in filarial infections (immunology).
+R841,N,not about organisms,,Description: annotated video on wool spinning craft (cultural heritage).
+R842,N,"clinical, laboratory-animal or chemistry",,Description: antimicrobial susceptibility surveillance of clinical isolates.
+R843,N,not data,,Title: a release form (document).
+R844,N,not about organisms,,Title: exoplanet radial velocity curve (astronomy).
+R845,N,not about organisms,,Description: census statistics of greenhouse and mushroom growing area.
+R846,N,remote sensing or environmental layer,,Description: flux tower network data on carbon and energy exchange.
+R847,N,not about organisms,,Description: a photogrammetric 3D model of a building.
+R848,Y,,entomopathogenic fungi and soil insect pests,Title: fungal blastospore release from attract-and-kill beads and kill effect on insects.
+R849,Y,,Hawaiian native plants,Title: merged plant traits used to fit a vulnerability model.
+R850,N,not data,,Title: Matlab code for community models (software only).
+R851,Y,,honey bees,Title: honey bee waggle dance data on foraging.
+R852,N,molecular,,Repository: NMR structure of a spider toxin peptide.
+R853,N,not about organisms,,Title: exoplanet atmospheric retrievals (astronomy).
+R854,N,GBIF or OBIS occurrence records,,Title: OBIS occurrence records matched with sea temperature.
+R855,N,not data,,Description: a paper presenting the design of an ichnology database.
+R856,Y,,terrestrial palynomorphs (pollen and spores of plants),Title and subjects: abundance of pollen and spore taxa in a sediment core.
+R857,N,not data,,Title: a PDF document on tree-cover transition.
+R858,N,remote sensing or environmental layer,,Title: remote sensing for biodiversity in a reef reserve.
+R859,N,not about organisms,,Description: JWST phase-curve data products for an exoplanet (astronomy).
+R860,N,"clinical, laboratory-animal or chemistry",,Title: phytoremediation of heavy metals with nanoparticles (chemistry).
+R861,N,not data,,Repository: a Thammasat University thesis on seed coating of pepper.
+R862,N,"clinical, laboratory-animal or chemistry",,Title: timeliness of reporting avian influenza outbreaks (veterinary epidemiology).
+R863,N,not data,,Repository: a plain-language research summary on fungal detection.
+R864,N,"clinical, laboratory-animal or chemistry",,Description: molecular activities of plant compounds on targets and diseases (pharmacology).
+R865,N,"clinical, laboratory-animal or chemistry",,Subjects and description: neurophysiology recordings from laboratory mice.
+R866,Y,,vascular plants of semi-natural grasslands,Description: surveyed vascular plant communities for biodiversity assessment.
+R867,N,not data,,Description: conference talk slides (presentation).
+R868,N,"clinical, laboratory-animal or chemistry",,Title: synthesis and stabilization of silver nanoparticles (chemistry).
+R869,N,not about organisms,,Title: EEG brain connectome study in children.
+R870,Y,,mesocarnivores and other wildlife,Description: remote camera survey documenting mesocarnivore occurrence.
+R871,N,remote sensing or environmental layer,,Description: tree cover delineated on aerial imagery (land cover product).
+R872,Y,,brown bear (Ursus arctos),Title: 40 years of brown bear field sign monitoring.
+R873,Y,,red drum (Sciaenops ocellatus),"Subjects: metabolic programming, body composition and survival skills of a marine fish."
+R874,N,"single specimen, strain or result table",,Description: cryo-electron tomography of one Legionella strain.
+R875,N,"single specimen, strain or result table",,Title: image data of a single plant specimen (RL0355).
+R876,Y,,common sea star (Asterias rubens),Title: coelomic fluid and coelomocyte changes in sea stars under stressors.
+R877,N,not data,,Title and repository: an unpublished research news item about carnivorous plants.
+R878,N,not data,,Description: advertisement text for a nail fungus product.
+R879,N,remote sensing or environmental layer,,Title: Landsat NDVI phenology record of marsh.
+R880,N,not data,,Description: a research profile summary on parasitic wasp taxonomy.
+R881,N,molecular,,Description: supplementary material of a prostate cancer molecular study.
+R882,Y,,"mountain yellow-legged frogs (Rana muscosa, R. sierrae) and the chytrid fungus","Subjects: host resistance, tolerance and transmission in an amphibian disease."
+R883,N,remote sensing or environmental layer,,Subjects: benthic and planktic foraminiferal stable isotopes (palaeoclimate proxy).
+R884,Y,,drepanosauromorph reptiles (fossils),Description: interactive RTI photographs of fossil reptile skulls.
+R885,N,remote sensing or environmental layer,,Description: Sentinel-2 derived vegetation vigour rasters.
+R886,N,not about organisms,,Title: a solvable model of trapped bosonic mixtures (physics).
+R887,N,"clinical, laboratory-animal or chemistry",,Title: chemotherapy experiment in a mouse model of colorectal cancer.
+R888,N,"single specimen, strain or result table",,Description: photo of seedlings of a single maize mutant line.
+R889,N,remote sensing or environmental layer,,Title: Landsat satellite images and vegetation indices.
+R890,N,molecular,,Title and description: ITS phylogenetic tree and dataset for a fungal species description.
+R891,U,,,Description: hierarchical Bayesian models for missing classification data; the organisms covered are not stated.
+R892,Y,,flowering plants and pollinators,Title: pollination network structure and pollen transfer dynamics.
+R893,Y,,Vespa velutina and Apis mellifera,Title: future range dynamics and overlap of the hornet and honey bee (distribution models).
+R894,N,not about organisms,,Title: neutron spin echo instrument comparison (physics).
+R895,Y,,phytoplankton,Title and subjects: phytoplankton taxa abundance in the Wadden Sea.
+R896,U,,,Title only: 'Special protected zones SITES' with subject 'biota' and no description.
+R897,N,GBIF or OBIS occurrence records,,Description: Bionomia links on specimen data aggregated by GBIF.
+R898,Y,,Grapholita dimorpha (fruit pest moth),Title: MaxEnt habitat distribution model outputs for a fruit pest.
+R899,N,not about organisms,,Description: aircraft movements by engine type (transport statistics).
+R900,N,not about organisms,,Title: water temperature data from a research cruise.
+R901,N,remote sensing or environmental layer,,Description: satellite-derived soil water index and vegetation storage (hydrology).
+R902,N,not about organisms,,Title: JWST exoplanet products (astronomy).
+R903,N,not data,,Description: a digitised historical newspaper article.
+R904,N,remote sensing or environmental layer,,Title: UAV images of sorghum fields for weed segmentation (drone imagery).

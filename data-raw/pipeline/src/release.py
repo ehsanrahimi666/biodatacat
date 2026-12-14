@@ -47,17 +47,22 @@ CC_BY = """The data files of this release are licensed under the Creative Common
 Copyright (c) 2026 Ehsan Rahimi and Chuleui Jung
 """
 REL = ROOT / "release"
-RELEASE = {"version": "1.0.0", "doi": "10.5281/zenodo.25124249"}
+RELEASE = {"version": "1.0.1", "doi": "10.5281/zenodo.25175188"}
 FIELDS = [
-    ("entry_id", "Stable identifier of the entry (BDC-000001 ...)."),
+    ("entry_id", "Identifier of the entry (BDC-000001 ...). An entry keeps the identifier of the same dataset in the "
+                 "previous release (same DOI or link, a shared member DOI, or for library and web entries the same "
+                 "name); "
+                 "new entries are numbered after the highest identifier of that release, and identifiers of removed "
+                 "entries are not reused."),
     ("tier", "Source of the entry: A_repository (DataCite repository datasets), A_miner (datasets found by the "
              "scidata_miner pipeline in data journals, articles with data statements, Dryad, Zenodo, DataCite and the "
-             "Hugging Face Hub, that are not entries of the DataCite tier; some carry DOIs that the DataCite screening "
-             "removed, such as records of excluded clients), L_library (library of global ecology datasets) or B_web "
+             "Hugging Face Hub, that are not entries of the DataCite tier; some carry DOIs of excluded DataCite "
+             "clients, whose other records are out of scope), L_library (library of global ecology datasets) or B_web "
              "(databases, atlases and monitoring programmes)."),
     ("title", "Title of the dataset or resource."),
-    ("link", "Link: DOI address (https://doi.org/...) of the dataset, its web address, or the DOI address or another "
-             "web address of the article that holds the data."),
+    ("link", "Link: DOI address (https://doi.org/...) of the dataset, or its web address; for A_miner entries whose "
+             "data statement names no dataset DOI or usable dataset address (data in the article, or in a code repository "
+             "such as GitHub without a recorded address), the DOI address or another web address of the article."),
     ("doi", "DOI of the representative record; for files of a Dataverse dataset, the DOI of that dataset."),
     ("member_dois", "DOIs of the records merged into the entry (versions, copies and parts), separated by semicolons; "
                     "for A_miner entries, the DOI of the article or dataset record and the dataset DOIs named in its "
@@ -67,11 +72,13 @@ FIELDS = [
     ("repository", "Repository or host."),
     ("publisher", "Publisher as given in the metadata."),
     ("client", "DataCite client of the representative record."),
-    ("year", "Publication year."),
+    ("year", "Publication year; for republished copies, the year of the copy."),
     ("creators", "First three creators, separated by semicolons ('et al.' when there are more), decoded from "
                  "character entities; names without letters are left out."),
     ("groups", "Taxon groups, separated by semicolons."),
-    ("group_basis", "Basis of the group assignment: title, scientific name, subjects or curated."),
+    ("group_basis", "Basis of the group assignment: title, scientific name, subjects or curated. A title that names "
+                    "organisms only by generic terms (such as species, biodiversity or plankton) counts as title, also "
+                    "when the groups come from the subjects."),
     ("data_types", "Data types, separated by semicolons ('unclassified' when no data type is recognised)."),
     ("realms", "Marine, freshwater or terrestrial, separated by semicolons ('not stated' when no realm is named)."),
     ("extent", "Extent class: global (the title or subjects call the data global, worldwide or of the world; for "
@@ -106,21 +113,32 @@ FIELDS = [
                      "from articles into the Biodiversity Literature Repository); single-sample series (tree-ring "
                      "series of single wood samples, one DOI each); station series (Environmental Data Initiative "
                      "records with one DOI per station, taxon and variable); fossil site record (fossil pollen "
-                     "and microfossil records of sediment cores and drilling sites, one DOI per core or site); or item series (items of a title series with one DOI per "
-                     "sample, site, station, specimen or file)."),
+                     "and microfossil records of sediment cores and drilling sites, one DOI per core or site); item "
+                     "series (items of a title series with one DOI per sample, site, station, specimen, object, file, "
+                     "month or taxon page, and numbered parts of a dataset); republished copy (copies of datasets of US agencies "
+                     "published by ICPSR, which republishes datasets of other archives; the original can also be an "
+                     "entry); or machine-learning platform record (records of Kaggle, IEEE DataPort and the Hugging "
+                     "Face Hub, which include derived and test sets and copies of data published elsewhere)."),
     ("related_paper_dois", "DOIs of related works named in the metadata of repository records, mostly articles that the "
                            "dataset supplements; some are other datasets. DOIs already in member_dois are not repeated, so "
-                           "the article DOI of an A_miner entry is in member_dois."),
+                           "the article DOI of an A_miner entry is in member_dois. The semicolon inside SICI DOIs of "
+                           "older articles (...2.0.CO;2) is written as %3b (lower case, as all DOIs here) in this "
+                           "column and in member_dois, because semicolons separate the values of these columns. SICI DOIs "
+                           "that the source metadata cut before their end are left out."),
     ("sources", "Sources that list the entry."),
     ("citations", "Citation count reported by DataCite or the source."),
     ("views", "View count reported by DataCite."),
     ("downloads", "Download count reported by DataCite or the source."),
-    ("description", "First 400 characters of the description; for scidata_miner entries, the summary of the record "
-                    "written by scidata_miner."),
+    ("description", "For A_repository entries, the first 400 characters of the description of the DataCite record. For "
+                    "A_miner entries, the summary written by scidata_miner: the data type and keywords, and for records "
+                    "of Zenodo, Dryad and DataCite (metadata released under CC0) the opening of the dataset description; "
+                    "for other sources only the data type and keywords. Empty for library and web entries without a "
+                    "description."),
     ("known_issue", "Documented data problem of the dataset (data/curated/known_issues.csv in code.zip)."),
     ("year_flag", "'implausible year' for publication years after the release year or before 1700."),
     ("core", "True for entries of the core set: groups named in the title, by a scientific name or through curation, "
-             "excluding supplements, literature extracts and the four kinds of series."),
+             "excluding supplements, literature extracts, the four kinds of series, republished copies and "
+             "machine-learning platform records."),
 ]
 
 
@@ -183,28 +201,29 @@ def main() -> None:
     cov = pd.read_csv(ROOT / "output" / "full" / "coverage_web.csv", dtype=str, keep_default_na=False)
     cov["source"] = cov["source"].replace({"pilot": "web_search"})
     cov.to_csv(data / "web_coverage.csv", index=False, encoding="utf-8")
+    shutil.copy2(ROOT / "data" / "derived" / "screened_out.csv.gz", data / "screened_out.csv.gz")
     lines = ["# Global catalogue of biodiversity datasets: data files", "",
              f"Release {RELEASE['version']}, DOI {RELEASE['doi']}.", "",
-             "Scope: datasets whose records describe living organisms (taxa and checklists, traits, interactions, "
-             "distributions and range maps, abundance and monitoring, movement, behaviour and physiology, population "
-             "genetics, DNA barcodes, and images or sound of organisms), including field, farm and aquaculture data on "
-             "cultivated and domesticated organisms. Outside the scope: occurrence datasets registered with GBIF or OBIS, "
-             "satellite, airborne and drone imagery and the products derived from it, hyperspectral and multispectral "
-             "measurements, LiDAR data, environmental layers (land cover, land use, climate, soil, "
-             "vegetation indices, gridded crop yields), climate proxies, national production and price statistics, "
-             "genomes, transcriptomes, gene-expression and microbiome data, clinical, laboratory-animal, feed, food and "
-             "chemistry records, software-only records, theses and other text documents, and DOIs of single specimens, "
-             "strains or result tables. Entries are selected by rules: DataCite records by client, record type, title "
+             " ".join(C.CFG["scope"]["definition"].split()) + " "
+             "Entries are selected by rules: DataCite records by client, record type, title "
              "and subjects; scidata_miner records by source (GBIF records are removed), by the data labels of that pipeline, "
              "by title and by an organism group named in the title or keywords; web resources by rules on re3data "
              "registry records and by review; library datasets by folder and by review (the rules are in "
              "config/catalogue.yaml and the scripts in src/, in code.zip). Remote-sensing data, environmental layers and climate proxies are "
              "recognised mostly by words in titles, so records that describe them in other words, such as reflectance "
-             "spectra, terrestrial laser scans, point clouds or aerial photography, can remain. The core column marks "
-             "the entries whose group is named in the title, by a scientific name or through curation.", "",
+             "spectra, terrestrial laser scans, point clouds or aerial photography, can remain, and some core-set "
+             "entries hold only environmental measurements made at sites named after organisms or habitats, such as "
+             "coral reefs. Titles that use tree in computing or medical senses that the rules do not list, such as "
+             "B+-trees, LSM-trees or coronary trees, are assigned to plants; satellite and drone products named in "
+             "spellings that the rules miss, such as PlanetScope, WorldView or UAVs, can remain; and Movebank tracking "
+             "packages whose titles mention remote sensing or satellite images were removed. The core column marks the entries whose group is named in the title, by a scientific name or "
+             "through curation and which are not supplements of single articles or in one of the flagged record "
+             "classes. Links of web resources taken from re3data are given as recorded in the registry; some of these "
+             "sites refuse automated requests or return server errors.", "",
              f"catalogue.csv.gz: {len(cat):,} entries, one per dataset (UTF-8, comma-separated, gzip-compressed).",
              "web_resources.csv: databases, atlases and monitoring programmes with link verification.",
              "screening_counts.csv: records removed and kept at each screening and merging step.",
+             "screened_out.csv.gz: each harvested DataCite record removed by the screening, with the rule that removed it.",
              "library_coverage.csv, web_coverage.csv: whether each library dataset and web resource was found by the "
              "automatic sources.",
              "datacite_*.jsonl.gz: the DataCite records harvested for this release, one JSON record per line, by "
@@ -216,10 +235,15 @@ def main() -> None:
              "Licence: Creative Commons Attribution 4.0 International (CC BY 4.0). Descriptions of repository records come "
              "from DataCite, Zenodo and Dryad metadata, which are released under CC0.", "",
              "The R package biodatacat (https://github.com/ehsanrahimi666/biodatacat) downloads this file and searches "
-             "it by taxon group, species or text.", "",
-             "Code files: code.zip holds the scripts, configuration and curated tables that build the catalogue, and the "
-             "source of the R package; its data/inputs folder holds the library list and the scidata_miner records "
-             "(without abstracts) that the scripts read. The datacite_*.jsonl.gz files are the DataCite records "
+             "it by taxon group, part of a group, topic, scientific name, DOI or text.", "",
+             "Code files: code.zip holds the scripts, configuration and curated tables that build the catalogue, the "
+             "summary tables that the scripts write (output/full, from which the counts of the data descriptor are taken), the "
+             "source of the R package, and the scidata_miner pipeline (folder scidata_miner) that harvested data journals, "
+             "repositories and articles with data statements; its data/inputs folder holds the library list, the scidata_miner records "
+             "(without abstracts), the modification times of the scidata_miner output files (miner_stage_files.csv) and "
+             "the identifiers of the entries of release 1.0.0 (entry_ids_previous.csv.gz, written by "
+             "src/previous_ids.py from catalogue.csv.gz of https://doi.org/10.5281/zenodo.25124249) that the scripts "
+             "read. The datacite_*.jsonl.gz files are the DataCite records "
              "harvested on 11 December 2026 (UTC); place them in data/raw_full of the unzipped code folder and run "
              "python run_all.py to rebuild the catalogue (instructions in README.md of code.zip).", "",
              "## Fields of catalogue.csv.gz", ""]
@@ -248,6 +272,14 @@ def main() -> None:
               "For the DataCite rows, removed gives the records removed by each rule, listed in the order in which the "
               "rules are applied (each record is counted at the first rule that removes it); the row 'harvested' gives the "
               "number of DOIs harvested and 'records about organisms after exclusions' the number retained.", "",
+              "screened_out.csv.gz: doi, client (DataCite client identifier), reason (the first rule that removed the "
+              "record: an excluded client, a client resource listed once, an excluded series of a client's records, "
+              "museum objects, text records, a record published through a GBIF IPT, an occurrence download, a copy of GBIF "
+              "or OBIS records named in its title, a digital "
+              "specimen, an exclusion rule on the title, no organism group in title or subjects, a file of a dataset "
+              "excluded by its title, a version of a dataset excluded by its title, social-science records of a republisher, or a record without a title) and title. "
+              "Records that named no organism group but were added to the catalogue through the data papers and "
+              "harvested datasets are not listed.", "",
               "library_coverage.csv: topic (folder of the library), dataset, dois (DOIs listed for it), found (True or "
               "False), method (DOI, name or review), found_in (tiers of the entries found), matched_titles (titles of "
               "the entries found), review (the decision of the manual review) and listings (number of library listings "
@@ -275,6 +307,9 @@ def main() -> None:
     for f in ["harvest_full_log.csv", "harvest_query.txt", "data_audit_full.md", "data_lineage_full.csv",
               "recount.csv", "reproducibility_check.csv", "environment.txt"]:
         shutil.copy2(ROOT / "logs" / f, code / "logs" / f)
+    (code / "output" / "full").mkdir(parents=True)
+    for f in sorted((ROOT / "output" / "full").glob("*.csv")):
+        shutil.copy2(f, code / "output" / "full" / f.name)
     (code / "LICENSE").write_text(MIT, encoding="utf-8")
     (data / "LICENSE").write_text(CC_BY, encoding="utf-8")
     (code / "package").mkdir()
@@ -284,6 +319,8 @@ def main() -> None:
         shutil.copy2(ROOT / f, code / f)
     for f in (ROOT / "package").glob("biodatacat_*.tar.gz"):
         shutil.copy2(f, code / "package" / f.name)
+    shutil.copytree(ROOT / "scidata_miner", code / "scidata_miner",
+                    ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache", "out", ".cache"))
     for f in harvest_files():
         shutil.copy2(f, data / f.name)
     zip_folder(code, data / "code.zip")

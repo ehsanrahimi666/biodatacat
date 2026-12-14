@@ -1,142 +1,243 @@
-alias,group,related,pattern
-mammals,mammals,multi_taxon,
-mammal,mammals,multi_taxon,
-mammalia,mammals,multi_taxon,
-rodents,mammals,multi_taxon,
-bats,mammals,multi_taxon,
-primates,mammals,multi_taxon,
-deer,mammals,multi_taxon,
-whales,mammals,multi_taxon,
-dolphins,mammals,multi_taxon,
-ungulates,mammals,multi_taxon,
-carnivores,mammals,multi_taxon,
-marine mammals,mammals,multi_taxon,
-birds,birds,multi_taxon,
-bird,birds,multi_taxon,
-avian,birds,multi_taxon,
-aves,birds,multi_taxon,
-songbirds,birds,multi_taxon,
-seabirds,birds,multi_taxon,
-shorebirds,birds,multi_taxon,
-waterbirds,birds,multi_taxon,
-waterfowl,birds,multi_taxon,
-raptors,birds,multi_taxon,
-reptiles,reptiles,multi_taxon,
-reptile,reptiles,multi_taxon,
-reptilia,reptiles,multi_taxon,
-lizards,reptiles,multi_taxon,
-snakes,reptiles,multi_taxon,
-turtles,reptiles,multi_taxon,
-tortoises,reptiles,multi_taxon,
-crocodiles,reptiles,multi_taxon,
-squamates,reptiles,multi_taxon,
-amphibians,amphibians,multi_taxon,
-amphibian,amphibians,multi_taxon,
-amphibia,amphibians,multi_taxon,
-frogs,amphibians,multi_taxon,
-toads,amphibians,multi_taxon,
-salamanders,amphibians,multi_taxon,
-newts,amphibians,multi_taxon,
-anurans,amphibians,multi_taxon,
-fish,fishes,multi_taxon,
-fishes,fishes,multi_taxon,
-sharks,fishes,multi_taxon,
-reef fish,fishes,multi_taxon,
-teleosts,fishes,multi_taxon,
-elasmobranchs,fishes,multi_taxon,
-actinopterygii,fishes,multi_taxon,
-bees,bees,pollinators|other_insects|multi_taxon,
-bee,bees,pollinators|other_insects|multi_taxon,
-bumblebees,bees,pollinators|other_insects|multi_taxon,
-honeybees,bees,pollinators|other_insects|multi_taxon,
-wild bees,bees,pollinators|other_insects|multi_taxon,
-apoidea,bees,pollinators|other_insects|multi_taxon,
-anthophila,bees,pollinators|other_insects|multi_taxon,
-butterflies,butterflies_moths,pollinators|other_insects|multi_taxon,
-butterfly,butterflies_moths,pollinators|other_insects|multi_taxon,
-moths,butterflies_moths,pollinators|other_insects|multi_taxon,
-moth,butterflies_moths,pollinators|other_insects|multi_taxon,
-lepidoptera,butterflies_moths,pollinators|other_insects|multi_taxon,
-beetles,beetles,other_insects|multi_taxon,
-beetle,beetles,other_insects|multi_taxon,
-coleoptera,beetles,other_insects|multi_taxon,
-insects,other_insects,bees|butterflies_moths|beetles|pollinators|multi_taxon,
-insect,other_insects,bees|butterflies_moths|beetles|pollinators|multi_taxon,
-insecta,other_insects,bees|butterflies_moths|beetles|pollinators|multi_taxon,
-ants,other_insects,bees|butterflies_moths|beetles|pollinators|multi_taxon,
-wasps,other_insects,bees|butterflies_moths|beetles|pollinators|multi_taxon,
-flies,other_insects,bees|butterflies_moths|beetles|pollinators|multi_taxon,
-diptera,other_insects,bees|butterflies_moths|beetles|pollinators|multi_taxon,
-hymenoptera,other_insects,bees|butterflies_moths|beetles|pollinators|multi_taxon,
-dragonflies,other_insects,bees|butterflies_moths|beetles|pollinators|multi_taxon,
-grasshoppers,other_insects,bees|butterflies_moths|beetles|pollinators|multi_taxon,
-aphids,other_insects,bees|butterflies_moths|beetles|pollinators|multi_taxon,
-termites,other_insects,bees|butterflies_moths|beetles|pollinators|multi_taxon,
-mosquitoes,other_insects,bees|butterflies_moths|beetles|pollinators|multi_taxon,
-arachnids,arachnids,other_invertebrates|multi_taxon,
-spiders,arachnids,other_invertebrates|multi_taxon,
-spider,arachnids,other_invertebrates|multi_taxon,
-mites,arachnids,other_invertebrates|multi_taxon,
-scorpions,arachnids,other_invertebrates|multi_taxon,
-ticks,arachnids,other_invertebrates|multi_taxon,
-crustaceans,crustaceans,other_invertebrates|multi_taxon,
-crabs,crustaceans,other_invertebrates|multi_taxon,
-shrimps,crustaceans,other_invertebrates|multi_taxon,
-krill,crustaceans,other_invertebrates|multi_taxon,
-copepods,crustaceans,other_invertebrates|multi_taxon,
-molluscs,molluscs,other_invertebrates|multi_taxon,
-mollusks,molluscs,other_invertebrates|multi_taxon,
-snails,molluscs,other_invertebrates|multi_taxon,
-bivalves,molluscs,other_invertebrates|multi_taxon,
-mussels,molluscs,other_invertebrates|multi_taxon,
-oysters,molluscs,other_invertebrates|multi_taxon,
-cephalopods,molluscs,other_invertebrates|multi_taxon,
-squids,molluscs,other_invertebrates|multi_taxon,
-corals,cnidarians,other_invertebrates|multi_taxon,
-coral,cnidarians,other_invertebrates|multi_taxon,
-jellyfish,cnidarians,other_invertebrates|multi_taxon,
-cnidarians,cnidarians,other_invertebrates|multi_taxon,
-invertebrates,other_invertebrates,other_insects|bees|butterflies_moths|beetles|arachnids|crustaceans|molluscs|cnidarians|multi_taxon,
-macroinvertebrates,other_invertebrates,other_insects|bees|butterflies_moths|beetles|arachnids|crustaceans|molluscs|cnidarians|multi_taxon,
-nematodes,other_invertebrates,other_insects|bees|butterflies_moths|beetles|arachnids|crustaceans|molluscs|cnidarians|multi_taxon,
-earthworms,other_invertebrates,other_insects|bees|butterflies_moths|beetles|arachnids|crustaceans|molluscs|cnidarians|multi_taxon,
-sponges,other_invertebrates,other_insects|bees|butterflies_moths|beetles|arachnids|crustaceans|molluscs|cnidarians|multi_taxon,
-echinoderms,other_invertebrates,other_insects|bees|butterflies_moths|beetles|arachnids|crustaceans|molluscs|cnidarians|multi_taxon,
-zooplankton,other_invertebrates,other_insects|bees|butterflies_moths|beetles|arachnids|crustaceans|molluscs|cnidarians|multi_taxon,
-plants,vascular_plants,multi_taxon,
-plant,vascular_plants,multi_taxon,
-vegetation,vascular_plants,multi_taxon,
-trees,vascular_plants,multi_taxon,
-flora,vascular_plants,multi_taxon,
-flowering plants,vascular_plants,multi_taxon,
-angiosperms,vascular_plants,multi_taxon,
-grasses,vascular_plants,multi_taxon,
-ferns,vascular_plants,multi_taxon,
-orchids,vascular_plants,multi_taxon,
-bryophytes,bryophytes,vascular_plants|multi_taxon,
-mosses,bryophytes,vascular_plants|multi_taxon,
-liverworts,bryophytes,vascular_plants|multi_taxon,
-algae,algae_protists,multi_taxon,
-seaweeds,algae_protists,multi_taxon,
-phytoplankton,algae_protists,multi_taxon,
-diatoms,algae_protists,multi_taxon,
-protists,algae_protists,multi_taxon,
-foraminifera,algae_protists,multi_taxon,
-fungi,fungi_lichens,multi_taxon,
-fungus,fungi_lichens,multi_taxon,
-mushrooms,fungi_lichens,multi_taxon,
-lichens,fungi_lichens,multi_taxon,
-mycorrhizal fungi,fungi_lichens,multi_taxon,
-bacteria,microorganisms,multi_taxon,
-microorganisms,microorganisms,multi_taxon,
-microbes,microorganisms,multi_taxon,
-pollinators,pollinators,bees|butterflies_moths,
-pollinator,pollinators,bees|butterflies_moths,
-biodiversity,multi_taxon,,
-species,multi_taxon,,
-wildlife,multi_taxon,,
-vertebrates,mammals|birds|reptiles|amphibians|fishes,multi_taxon,
-animals,mammals|birds|reptiles|amphibians|fishes|bees|butterflies_moths|beetles|other_insects|arachnids|crustaceans|molluscs|cnidarians|other_invertebrates|pollinators,multi_taxon,
-monarch,,,Danaus plexippus|monarch butterfl
-monarch butterfly,,,Danaus plexippus|monarch butterfl
-danaus plexippus,,,Danaus plexippus|monarch butterfl
+alias,group,related,pattern,narrow
+mammals,mammals,multi_taxon,,
+mammal,mammals,multi_taxon,,
+mammalia,mammals,multi_taxon,,
+rodents,mammals,multi_taxon,,\b(rodents?|rodentia|mice|mouse|rats?|voles?|squirrels?|gerbils?|hamsters?|lemmings?|chipmunks?|marmots?|beavers?|porcupines?|capybaras?|jerboas?|dormice|dormouse|muskrats?|gophers?|agoutis?|chinchillas?|guinea pigs?|murid\w*|cricetid\w*|sciurid\w*)\b
+bats,mammals,multi_taxon,,\b((?-i:(?!BATS?\b))bats?|chiroptera\w*|flying fox(es)?|pipistrell\w*|myotis|rhinolophus|vespertilion\w*|pteropod\w*)\b
+primates,mammals,multi_taxon,,\b(primates?|monkeys?|apes?|lemurs?|chimpanzees?|gorillas?|orang-?utans?|macaques?|baboons?|gibbons?|marmosets?|tamarins?|capuchins?|colobus|galagos?|loris(es)?|tarsiers?|bonobos?|macaca|pan troglodytes)\b
+deer,mammals,multi_taxon,,\b((?-i:(?!DEER\b))deer|cervids?|cervidae|elk|moose|reindeer|caribou|roe|wapiti|muntjacs?|cervus|odocoileus|rangifer|alces|capreolus)\b
+whales,mammals,multi_taxon,,\b(whales?(?! sharks?)|cetaceans?|cetacea|mysticet\w*|odontocet\w*|humpbacks?|orcas?|belugas?|narwhals?|megaptera|balaen\w*|physeter)\b
+dolphins,mammals,multi_taxon,,\b(dolphins?|porpoises?|delphin\w*|tursiops|phocoen\w*|cetaceans?|cetacea|odontocet\w*)\b
+ungulates,mammals,multi_taxon,,\b(ungulates?|deer|cervids?|antelopes?|bovids?|cattle|cows?|sheep|goats?|horses?|zebras?|giraffes?|camels?|pigs?|boars?|bison|buffalo(es)?|gazelles?|ibex|elk|moose|reindeer|caribou|rhinos?|rhinoceros(es)?|hippos?|hippopotam\w*|tapirs?|wildebeest|equids?|suids?|artiodactyl\w*|perissodactyl\w*)\b
+carnivores,mammals,multi_taxon,,\b(carnivores?|carnivora|lions?|tigers?|leopards?|jaguars?|cheetahs?|pumas?|cougars?|lynx|bobcats?|wolf|wolves|coyotes?|jackals?|fox|foxes|bears?|otters?|badgers?|weasels?|stoats?|minks?|martens?|wolverines?|hyenas?|hyaenas?|mongooses?|civets?|seals?|sea lions?|walrus(es)?|raccoons?|skunks?|felids?|canids?|mustelids?|ursids?|pinnipeds?|panthera|canis|ursus|vulpes)\b
+marine mammals,mammals,multi_taxon,,\b(marine mammals?|whales?(?! sharks?)|dolphins?|porpoises?|seals?|sea lions?|walrus(es)?|manatees?|dugongs?|sea otters?|cetaceans?|cetacea|pinnipeds?|sirenians?|polar bears?)\b
+seals,mammals,multi_taxon,,\b(seals?|pinnipeds?|phocid\w*|otariid\w*|sea lions?|fur seals?|elephant seals?|walrus(es)?)\b
+elephants,mammals,multi_taxon,,\b(elephants?(?! (seals?|shrews?|fish(es)?))|loxodonta|elephas|proboscide\w*)\b
+bears,mammals,multi_taxon,,\b(bears?|ursids?|ursus|polar bears?|grizzl(y|ies)|pandas?)\b
+big cats,mammals,multi_taxon,,\b(big cats?|lions?|tigers?|leopards?|jaguars?|cheetahs?|snow leopards?|pumas?|cougars?|panthera)\b
+wolves,mammals,multi_taxon,,\b(wolf|wolves|canis lupus|grey wolf|gray wolf)\b
+otters,mammals,multi_taxon,,\b(otters?|lutra|enhydra|lontra)\b
+shrews,mammals,multi_taxon,,\b(shrews?|soricid\w*|sorex|crocidura)\b
+livestock,mammals|birds,multi_taxon,,\b(livestock|cattle|cows?|dairy|sheep|goats?|pigs?|swine|horses?|poultry|chickens?|broilers?|grazing animals?|herds?)\b
+cattle,mammals,multi_taxon,,\b(cattle|cows?|bovine|bos taurus|bos indicus|dairy|beef|calves|steers?)\b
+birds,birds,multi_taxon,,
+bird,birds,multi_taxon,,
+avian,birds,multi_taxon,,
+aves,birds,multi_taxon,,
+songbirds,birds,multi_taxon,,\b(songbirds?|passerines?|passeriform\w*|warblers?|sparrows?|finch(es)?|thrush(es)?|tits?|chickadees?|flycatchers?|swallows?|larks?|wrens?|starlings?|blackbirds?|robins?|buntings?|pipits?|wagtails?|crows?|ravens?|jays?|magpies?|corvids?)\b
+seabirds,birds,multi_taxon,,\b((?<!sbe )sea-?birds?(?! (electronics|scientific|ctds?|sbe|sensors?|instruments?))|albatross(es)?|petrels?|shearwaters?|gulls?|terns?|puffins?|gannets?|boob(y|ies)|cormorants?|shags?|penguins?|auks?|guillemots?|murres?|frigatebirds?|skuas?|kittiwakes?|pachyptila|procellari\w*|larids?|alcids?|sulids?)\b
+shorebirds,birds,multi_taxon,,\b(shorebirds?|waders?|sandpipers?|plovers?|curlews?|godwits?|dunlins?|(?<!root-)(?<!root )knots?|stints?|oystercatchers?|avocets?|stilts?|turnstones?|snipes?|phalaropes?|lapwings?|redshanks?|greenshanks?|charadri\w*|scolopac\w*)\b
+waterbirds,birds,multi_taxon,,\b(waterbirds?|water birds?|waterfowl|wildfowl|ducks?|geese|goose|swans?|herons?|egrets?|cranes?|rails?|coots?|grebes?|loons?|divers?|flamingos?|storks?|ibis(es)?|spoonbills?|pelicans?|cormorants?|shorebirds?|waders?|anatid\w*|ardeid\w*)\b
+waterfowl,birds,multi_taxon,,\b(waterfowl|wildfowl|ducks?|geese|goose|swans?|teals?|mallards?|eiders?|wigeons?|pintails?|anatid\w*|anseriform\w*)\b
+raptors,birds,multi_taxon,,\b(raptors?|birds? of prey|eagles?|hawks?|falcons?|kestrels?|harriers?|kites?|buzzards?|vultures?|condors?|ospreys?|owls?|accipitri\w*|falconi\w*|strigi\w*)\b
+owls,birds,multi_taxon,,\b(owls?|strigi\w*|tyto|bubo|strix|athene)\b
+penguins,birds,multi_taxon,,\b(penguins?|sphenisc\w*|aptenodytes|pygoscelis|eudyptes)\b
+parrots,birds,multi_taxon,,\b(parrots?|parakeets?|macaws?|cockatoos?|lorikeets?|psittac\w*)\b
+hummingbirds,birds,multi_taxon,,\b(hummingbirds?|trochil\w*)\b
+poultry,birds,multi_taxon,,\b(poultry|chickens?|hens|broilers?|gallus|domestic fowl|(?-i:turkeys?)|meleagris)\b
+reptiles,reptiles,multi_taxon,,
+reptile,reptiles,multi_taxon,,
+reptilia,reptiles,multi_taxon,,
+lizards,reptiles,multi_taxon,,\b(lizards?|geckos?|skinks?|iguanas?|anoles?|anolis|varanus|chameleons?|agamids?|lacert\w*|sauria)\b
+snakes,reptiles,multi_taxon,,\b(snakes?|serpents?|vipers?|(?<!in )(?<!using )(?<!with )pythons?(?! (code|scripts?|packages?|librar(y|ies)|implementation|software|version|programs?|notebooks?|modules?|[0-9]))|boas?|cobras?|rattlesnakes?|colubrids?|elapids?|viperids?|serpentes|ophidia\w*)\b
+turtles,reptiles,multi_taxon,,\b(turtles?|testudin\w*|terrapins?|chelonians?|chelonia\w*|sea turtles?|tortoises?)\b
+sea turtles,reptiles,multi_taxon,,\b(sea turtles?|marine turtles?|chelonia mydas|caretta|dermochelys|eretmochelys|lepidochelys|natator)\b
+tortoises,reptiles,multi_taxon,,\b(tortoises?|testudinid\w*|gopherus|geochelone|chelonoidis)\b
+crocodiles,reptiles,multi_taxon,,\b(crocodiles?|crocodil\w*|alligators?|caimans?|gharials?|crocodylia\w*)\b
+squamates,reptiles,multi_taxon,,\b(squamat\w*|lizards?|snakes?|geckos?|skinks?|amphisbaen\w*)\b
+amphibians,amphibians,multi_taxon,,
+amphibian,amphibians,multi_taxon,,
+amphibia,amphibians,multi_taxon,,
+frogs,amphibians,multi_taxon,,\b(frogs?|tree ?frogs?|bullfrogs?|anura\w*|ranids?|hylids?|rana|lithobates)\b
+toads,amphibians,multi_taxon,,\b(toads?|bufo\w*|anura\w*)\b
+salamanders,amphibians,multi_taxon,,\b(salamanders?|caudata|urodel\w*|(?-i:(?!NEWTS?\b))newts?|axolotls?|plethodon\w*|ambystom\w*)\b
+newts,amphibians,multi_taxon,,\b((?-i:(?!NEWTS?\b))newts?|triturus|salamandrid\w*|notophthalmus|taricha|lissotriton)\b
+anurans,amphibians,multi_taxon,,\b(anura\w*|frogs?|toads?)\b
+caecilians,amphibians,multi_taxon,,\b(caecilians?|gymnophiona)\b
+fish,fishes,multi_taxon,,
+fishes,fishes,multi_taxon,,
+teleosts,fishes,multi_taxon,,
+actinopterygii,fishes,multi_taxon,,
+sharks,fishes,multi_taxon,,\b(sharks?(?! (slough|river|creek|lake)\b)|selachi\w*|carcharhin\w*|lamnid\w*|elasmobranch\w*)\b
+rays,fishes,multi_taxon,,\b(stingrays?|manta rays?|eagle rays?|electric rays?|guitarfish(es)?|sawfish(es)?|skates?|batoid\w*|rajid\w*|myliobat\w*|dasyatid\w*)\b
+reef fish,fishes,multi_taxon,,\b((coral )?reef(-associated)? fish(es)?)\b
+elasmobranchs,fishes,multi_taxon,,\b(elasmobranch\w*|sharks?(?! (slough|river|creek|lake)\b)|stingrays?|manta rays?|skates?|batoid\w*|chondrichthy\w*)\b
+salmon,fishes,multi_taxon,,\b(salmon(s|ids?|idae)?|salmo|oncorhynchus|smolts?|trout|arctic chars?|salvelinus)\b
+trout,fishes,multi_taxon,,\b(trout|salmo trutta|oncorhynchus mykiss|salvelinus)\b
+tuna,fishes,multi_taxon,,\b(tunas?|thunnus|katsuwonus|scombrid\w*)\b
+cod,fishes,multi_taxon,,\b((?<!cape )cod|gadus|gadid\w*)\b
+eels,fishes,multi_taxon,,\b(eels?|anguilla\w*)\b
+carp,fishes,multi_taxon,,\b(carps?|cyprinid\w*|cyprinus)\b
+freshwater fish,fishes,multi_taxon,,\b(freshwater fish(es)?|river fish(es)?|lake fish(es)?|stream fish(es)?)\b
+fisheries,*,,,\b(fisher(y|ies)|(?<!electro-)(?<!electro )fishing|catch(es)?|landings?|stock assessments?|by-?catch)\b
+aquaculture,*,,,\b(aquacultur\w*|fish farm\w*|mariculture|hatcher(y|ies)|fish culture)\b
+bees,bees,pollinators|other_insects|multi_taxon,,
+bee,bees,pollinators|other_insects|multi_taxon,,
+apoidea,bees,pollinators|other_insects|multi_taxon,,
+anthophila,bees,pollinators|other_insects|multi_taxon,,
+bumblebees,bees,pollinators|other_insects|multi_taxon,,\b(bumble ?bees?|bombus)\b
+honeybees,bees,pollinators|other_insects|multi_taxon,,\b(honey ?bees?|apis|apicultur\w*|beekeep\w*|hives?|apiar\w*|colon(y|ies) loss(es)?)\b
+honey bees,bees,pollinators|other_insects|multi_taxon,,\b(honey ?bees?|apis|apicultur\w*|beekeep\w*|hives?|apiar\w*|colon(y|ies) loss(es)?)\b
+wild bees,bees,pollinators|other_insects|multi_taxon,,\b(wild bees?|solitary bees?|native bees?|bumble ?bees?|bombus|osmia|andrena|megachil\w*|halict\w*|lasioglossum|stingless bees?)\b
+solitary bees,bees,pollinators|other_insects|multi_taxon,,\b(solitary bees?|osmia|andrena|megachil\w*|halict\w*|lasioglossum|colletes|trap nests?)\b
+stingless bees,bees,pollinators|other_insects|multi_taxon,,\b(stingless bees?|meliponin\w*|melipona|trigona|tetragonula|scaptotrigona)\b
+butterflies,butterflies_moths,pollinators|other_insects|multi_taxon,,\b(butterfl(y|ies)|rhopalocera|papilion\w*|nymphalid\w*|lycaenid\w*|pierid\w*|hesperiid\w*|danaus|lepidoptera\w*)\b
+butterfly,butterflies_moths,pollinators|other_insects|multi_taxon,,\b(butterfl(y|ies)|rhopalocera|papilion\w*|nymphalid\w*|lycaenid\w*|pierid\w*|hesperiid\w*|danaus|lepidoptera\w*)\b
+moths,butterflies_moths,pollinators|other_insects|multi_taxon,,\b(moths?|heterocera|noctuid\w*|geometrid\w*|sphingid\w*|tortricid\w*|pyralid\w*|erebid\w*|saturniid\w*|lepidoptera\w*|caterpillars?)\b
+moth,butterflies_moths,pollinators|other_insects|multi_taxon,,\b(moths?|heterocera|noctuid\w*|geometrid\w*|sphingid\w*|tortricid\w*|pyralid\w*|erebid\w*|saturniid\w*|lepidoptera\w*|caterpillars?)\b
+lepidoptera,butterflies_moths,pollinators|other_insects|multi_taxon,,
+caterpillars,butterflies_moths,pollinators|other_insects|multi_taxon,,\b(caterpillars?|larva(e|l)?|lepidopteran larvae)\b
+beetles,beetles,other_insects|multi_taxon,,
+beetle,beetles,other_insects|multi_taxon,,
+coleoptera,beetles,other_insects|multi_taxon,,
+dung beetles,beetles,other_insects|multi_taxon,,\b(dung beetles?|scarab\w*|onthophagus)\b
+ground beetles,beetles,other_insects|multi_taxon,,\b(ground beetles?|carabid\w*)\b
+ladybirds,beetles,other_insects|multi_taxon,,\b(ladybirds?|ladybugs?|lady beetles?|coccinellid\w*|harmonia axyridis)\b
+weevils,beetles,other_insects|multi_taxon,,\b(weevils?|curculionid\w*)\b
+bark beetles,beetles,other_insects|multi_taxon,,\b(bark beetles?|scolytin\w*|ips typographus|dendroctonus)\b
+insects,other_insects,bees|butterflies_moths|beetles|pollinators|multi_taxon,,
+insect,other_insects,bees|butterflies_moths|beetles|pollinators|multi_taxon,,
+insecta,other_insects,bees|butterflies_moths|beetles|pollinators|multi_taxon,,
+ants,other_insects,multi_taxon,,\b(ants|ant (species|communit(y|ies)|assemblages?|colon(y|ies)|nests?)|formicid\w*|myrmec\w*)\b
+wasps,other_insects,bees|multi_taxon,,\b((?-i:(?!WASP\b))wasps?|vespid\w*|hornets?|parasitoids?|ichneumon\w*|braconid\w*|chalcid\w*|sawfl(y|ies)|yellowjackets?)\b
+flies,other_insects,pollinators|multi_taxon,,\b(fl(y|ies)|diptera\w*|hoverfl(y|ies)|syrphid\w*|drosophila|fruit ?fl(y|ies)|tephritid\w*|midges?|chironomid\w*|mosquito(es)?|culicid\w*|black ?fl(y|ies)|simuliid\w*|sand ?fl(y|ies)|tsetse|muscid\w*|blow ?fl(y|ies)|calliphorid\w*|crane ?fl(y|ies)|tipulid\w*)\b
+diptera,other_insects,pollinators|multi_taxon,,\b(fl(y|ies)|diptera\w*|hoverfl(y|ies)|syrphid\w*|drosophila|fruit ?fl(y|ies)|tephritid\w*|midges?|chironomid\w*|mosquito(es)?|culicid\w*|black ?fl(y|ies)|simuliid\w*|sand ?fl(y|ies)|tsetse|muscid\w*|blow ?fl(y|ies)|calliphorid\w*|crane ?fl(y|ies)|tipulid\w*)\b
+hoverflies,other_insects,pollinators|multi_taxon,,\b(hover ?fl(y|ies)|syrphid\w*|flower ?fl(y|ies))\b
+hymenoptera,other_insects,bees|multi_taxon,,\b(hymenoptera\w*|ants|(?-i:(?!WASP\b))wasps?|sawfl(y|ies)|parasitoids?|formicid\w*|vespid\w*)\b
+dragonflies,other_insects,multi_taxon,,\b(dragonfl(y|ies)|damselfl(y|ies)|odonat\w*|anisoptera|zygoptera)\b
+grasshoppers,other_insects,multi_taxon,,\b(grasshoppers?|locusts?|crickets?|katydids?|bush-?crickets?|orthoptera\w*|acridid\w*)\b
+aphids,other_insects,multi_taxon,,\b(aphids?|aphidid\w*|greenfl(y|ies)|aphis)\b
+termites,other_insects,multi_taxon,,\b(termites?|isoptera|termitid\w*)\b
+mosquitoes,other_insects,multi_taxon,,\b(mosquito(es)?|culicid\w*|anopheles|aedes|culex)\b
+true bugs,other_insects,multi_taxon,,\b(hemiptera\w*|true bugs?|heteroptera|aphids?|cicadas?|leafhoppers?|planthoppers?|psyllids?|whitefl(y|ies)|scale insects?)\b
+hemiptera,other_insects,multi_taxon,,\b(hemiptera\w*|true bugs?|heteroptera|aphids?|cicadas?|leafhoppers?|planthoppers?|psyllids?|whitefl(y|ies)|scale insects?)\b
+cicadas,other_insects,multi_taxon,,\b(cicadas?|cicadid\w*)\b
+mayflies,other_insects,multi_taxon,,\b(mayfl(y|ies)|ephemeroptera)\b
+stoneflies,other_insects,multi_taxon,,\b(stonefl(y|ies)|plecoptera)\b
+caddisflies,other_insects,multi_taxon,,\b(caddisfl(y|ies)|trichoptera)\b
+aquatic insects,other_insects,other_invertebrates|multi_taxon,,\b(aquatic insects?|mayfl(y|ies)|stonefl(y|ies)|caddisfl(y|ies)|ephemeroptera|plecoptera|trichoptera|chironomid\w*|odonat\w*|water beetles?)\b
+fleas,other_insects,multi_taxon,,\b(fleas?|siphonaptera)\b
+lice,other_insects,multi_taxon,,\b(lice|louse|phthiraptera)\b
+cockroaches,other_insects,multi_taxon,,\b(cockroach(es)?|blattodea)\b
+pests,other_insects|beetles|butterflies_moths|arachnids,multi_taxon,,\b(pests?|crop pests?|agricultural pests?|pest insects?|insect pests?|pest control)\b
+arachnids,arachnids,other_invertebrates|multi_taxon,,
+spiders,arachnids,other_invertebrates|multi_taxon,,\b(spiders?|araneae|araneid\w*|lycosid\w*|salticid\w*|linyphiid\w*)\b
+spider,arachnids,other_invertebrates|multi_taxon,,\b(spiders?|araneae|araneid\w*|lycosid\w*|salticid\w*|linyphiid\w*)\b
+mites,arachnids,other_invertebrates|multi_taxon,,\b(mites?|acari\w*|oribatid\w*|varroa|tetranychus|phytoseiid\w*)\b
+scorpions,arachnids,other_invertebrates|multi_taxon,,\b(scorpions?|scorpiones)\b
+ticks,arachnids,other_invertebrates|multi_taxon,,\b(ticks|tick (species|abundance|surveys?)|ixod\w*|argasid\w*)\b
+harvestmen,arachnids,other_invertebrates|multi_taxon,,\b(harvestmen|opiliones)\b
+crustaceans,crustaceans,other_invertebrates|multi_taxon,,
+crabs,crustaceans,other_invertebrates|multi_taxon,,\b(crabs?|brachyura\w*|decapod\w*|callinectes|carcinus)\b
+shrimps,crustaceans,other_invertebrates|multi_taxon,,\b((?-i:(?!SHRIMP\b))shrimps?|prawns?|caridea\w*|penaeid\w*|litopenaeus|penaeus)\b
+krill,crustaceans,other_invertebrates|multi_taxon,,\b(krill|euphausi\w*)\b
+copepods,crustaceans,other_invertebrates|multi_taxon,,\b(copepods?|copepoda|calanus|calanoid\w*|cyclopoid\w*|harpacticoid\w*)\b
+amphipods,crustaceans,other_invertebrates|multi_taxon,,\b(amphipods?|amphipoda|gammarid\w*)\b
+isopods,crustaceans,other_invertebrates|multi_taxon,,\b(isopods?|isopoda|woodlice|woodlouse)\b
+lobsters,crustaceans,other_invertebrates|multi_taxon,,\b(lobsters?|homarus|panulirus|nephrops)\b
+crayfish,crustaceans,other_invertebrates|multi_taxon,,\b(crayfish(es)?|procambarus|astacid\w*|pacifastacus)\b
+barnacles,crustaceans,other_invertebrates|multi_taxon,,\b(barnacles?|cirriped\w*|balanus)\b
+molluscs,molluscs,other_invertebrates|multi_taxon,,
+mollusks,molluscs,other_invertebrates|multi_taxon,,
+snails,molluscs,other_invertebrates|multi_taxon,,\b(snails?|gastropods?|gastropoda|slugs?|helix)\b
+slugs,molluscs,other_invertebrates|multi_taxon,,\b(slugs?|arion|deroceras|limax)\b
+bivalves,molluscs,other_invertebrates|multi_taxon,,\b(bivalv\w*|(?-i:(?!CLAM\b))clams?|mussels?|oysters?|scallops?|cockles?|unionid\w*)\b
+mussels,molluscs,other_invertebrates|multi_taxon,,\b(mussels?|mytilus|unionid\w*|dreissena)\b
+oysters,molluscs,other_invertebrates|multi_taxon,,\b(oysters?|crassostrea|ostrea|magallana)\b
+cephalopods,molluscs,other_invertebrates|multi_taxon,,\b(cephalopods?|cephalopoda|squids?|octopus\w*|cuttlefish(es)?|nautilus)\b
+squids,molluscs,other_invertebrates|multi_taxon,,\b(squids?|loligo|illex|dosidicus|teuthid\w*|doryteuthis)\b
+octopuses,molluscs,other_invertebrates|multi_taxon,,\b(octopus\w*|octopod\w*)\b
+cnidarians,cnidarians,other_invertebrates|multi_taxon,,
+corals,cnidarians,other_invertebrates|multi_taxon,,\b(corals?|scleractin\w*|anthozoa\w*|octocorals?|gorgonians?|acropora|porites|pocillopora)\b
+coral,cnidarians,other_invertebrates|multi_taxon,,\b(corals?|scleractin\w*|anthozoa\w*|octocorals?|gorgonians?|acropora|porites|pocillopora)\b
+jellyfish,cnidarians,other_invertebrates|multi_taxon,,\b(jellyfish(es)?|(?-i:(?!MEDUSA\b))medusa\w*|scyphozoa\w*|hydrozoa\w*|cubozoa\w*|siphonophor\w*)\b
+sea anemones,cnidarians,other_invertebrates|multi_taxon,,\b(sea anemones?|actiniaria\w*)\b
+invertebrates,other_invertebrates,other_insects|bees|butterflies_moths|beetles|arachnids|crustaceans|molluscs|cnidarians|multi_taxon,,
+macroinvertebrates,other_invertebrates,other_insects|crustaceans|molluscs|multi_taxon,,\b(macro-?invertebrates?|benthic invertebrates?|aquatic invertebrates?|macrobenth\w*|macrozoobenth\w*)\b
+nematodes,other_invertebrates,multi_taxon,,\b(nematodes?|nematoda|roundworms?)\b
+earthworms,other_invertebrates,multi_taxon,,\b(earthworms?|lumbric\w*|oligochaet\w*|megadril\w*)\b
+worms,other_invertebrates,multi_taxon,,\b((?-i:(?!WoRMS\b|WORMS\b))worms?|annelids?|polychaet\w*|oligochaet\w*|earthworms?|leech(es)?|nemert\w*|flatworms?|platyhelminth\w*)\b
+polychaetes,other_invertebrates,multi_taxon,,\b(polychaet\w*|bristle ?worms?)\b
+leeches,other_invertebrates,multi_taxon,,\b(leech(es)?|hirudine\w*)\b
+sponges,other_invertebrates,multi_taxon,,\b(sponges?|porifera|demospong\w*)\b
+echinoderms,other_invertebrates,multi_taxon,,\b(echinoderm\w*|sea urchins?|urchins?|starfish(es)?|sea stars?|sea cucumbers?|holothur\w*|brittle stars?|ophiur\w*|crinoids?|feather stars?)\b
+sea urchins,other_invertebrates,multi_taxon,,\b(sea urchins?|urchins?|echinoid\w*|strongylocentrotus)\b
+zooplankton,other_invertebrates,crustaceans|cnidarians|multi_taxon,,\b(\w*zooplankton|copepods?|krill|euphausi\w*|chaetognath\w*|appendicular\w*|salps?)\b
+benthos,other_invertebrates,crustaceans|molluscs|multi_taxon,,\b(\w*benthos|benthic (invertebrates?|fauna|communit(y|ies)|assemblages?)|meiofauna|infauna|epifauna)\b
+soil fauna,other_invertebrates,arachnids|other_insects|multi_taxon,,\b(soil (fauna|invertebrates?|arthropods?|animals?)|mesofauna|macrofauna|earthworms?|springtails?|collembola\w*|oribatid\w*|enchytrae\w*)\b
+springtails,other_invertebrates,multi_taxon,,\b(springtails?|collembola\w*)\b
+millipedes,other_invertebrates,multi_taxon,,\b(myriapod\w*|centipedes?|millipedes?|chilopoda|diplopoda)\b
+centipedes,other_invertebrates,multi_taxon,,\b(myriapod\w*|centipedes?|millipedes?|chilopoda|diplopoda)\b
+tardigrades,other_invertebrates,multi_taxon,,\b(tardigrad\w*|water bears?)\b
+rotifers,other_invertebrates,multi_taxon,,\b(rotifer\w*)\b
+bryozoans,other_invertebrates,multi_taxon,,\b(bryozoa\w*|moss animals?)\b
+plants,vascular_plants,multi_taxon,,
+plant,vascular_plants,multi_taxon,,
+vegetation,vascular_plants,multi_taxon,,
+flora,vascular_plants,multi_taxon,,
+flowering plants,vascular_plants,multi_taxon,,
+angiosperms,vascular_plants,multi_taxon,,
+trees,vascular_plants,multi_taxon,,\b(trees?|tree species|woody (plants?|species)|forest inventor(y|ies)|tree-?rings?|tree rings?|dendro\w*|timber)\b
+grasses,vascular_plants,multi_taxon,,\b((?-i:(?!GRASS\b))grass(es)?(?! gis)|poaceae|graminoids?|gramineae)\b
+ferns,vascular_plants,multi_taxon,,\b(ferns?|pteridophyt\w*|polypodi\w*|lycophyt\w*|lycopods?)\b
+orchids,vascular_plants,multi_taxon,,\b(orchids?|orchidaceae)\b
+conifers,vascular_plants,multi_taxon,,\b(conifers?|coniferous|pinaceae|pines?|pinus|spruces?|picea|firs?|abies|larch(es)?|larix|cedrus|junipers?|juniperus|gymnosperms?)\b
+pines,vascular_plants,multi_taxon,,\b(pines?|pinus)\b
+oaks,vascular_plants,multi_taxon,,\b(oaks?|quercus)\b
+eucalypts,vascular_plants,multi_taxon,,\b(eucalypt\w*|corymbia)\b
+palms,vascular_plants,multi_taxon,,\b(palms?|arecaceae|palmae)\b
+cacti,vascular_plants,multi_taxon,,\b(cact(i|us|uses)|cactaceae)\b
+mangroves,vascular_plants,multi_taxon,,\b(mangroves?|rhizophora|avicennia)\b
+seagrasses,vascular_plants,multi_taxon,,\b(sea ?grass(es)?|zostera|posidonia|thalassia|halophila|cymodocea)\b
+macrophytes,vascular_plants,multi_taxon,,\b(macrophytes?|aquatic plants?|submerged plants?|hydrophytes?|aquatic vegetation)\b
+shrubs,vascular_plants,multi_taxon,,\b(shrubs?|bushes|shrubland\w*)\b
+wildflowers,vascular_plants,pollinators|multi_taxon,,\b(wild ?flowers?|forbs?|flowering plants?)\b
+weeds,vascular_plants,multi_taxon,,\b(weeds?|weedy)\b
+invasive plants,vascular_plants,multi_taxon,,\b(invasive plants?|alien plants?|non-?native plants?|exotic plants?|naturali[sz]ed plants?|plant invasions?|invasive (species|alien species))\b
+crops,vascular_plants,multi_taxon,,\b(crops?|cultivars?|maize|corn|wheat|rice|soybeans?|barley|sorghum|millet|cassava|potato(es)?|tomato(es)?|cotton|canola|rapeseed|oilseeds?|legumes?|beans?|coffee|cocoa|cacao|sugarcane|bananas?|grapevines?|vineyards?|orchards?|apples?|citrus|olives?)\b
+seeds,vascular_plants,multi_taxon,,\b(seeds?|seed banks?|germination|seedlings?)\b
+pollen,vascular_plants,pollinators|multi_taxon,,\b(pollen|palyno\w*)\b
+medicinal plants,vascular_plants,multi_taxon,,\b(medicinal plants?|ethnobotan\w*|herbal)\b
+herbarium,vascular_plants,bryophytes|fungi_lichens|algae_protists|multi_taxon,,\b(herbari(a|um)|herbarium specimens?)\b
+bryophytes,bryophytes,vascular_plants|multi_taxon,,
+mosses,bryophytes,vascular_plants|multi_taxon,,\b(moss(es)?|musci|sphagn\w*|bryopsida|bryum)\b
+liverworts,bryophytes,vascular_plants|multi_taxon,,\b(liverworts?|marchantio\w*|hepaticae|hepaticopsida)\b
+hornworts,bryophytes,vascular_plants|multi_taxon,,\b(hornworts?|anthocerot\w*)\b
+algae,algae_protists,multi_taxon,,
+seaweeds,algae_protists,multi_taxon,,\b(seaweeds?|macroalga\w*|kelps?|rhodophyt\w*|red algae|brown algae|green algae|phaeophy\w*|fucus|sargassum|ulva|laminaria|macrocystis)\b
+kelp,algae_protists,multi_taxon,,\b(kelps?|laminaria\w*|macrocystis|ecklonia|nereocystis)\b
+phytoplankton,algae_protists,microorganisms|multi_taxon,,\b(\w*phytoplankton|diatoms?|dinoflagellat\w*|coccolithophor\w*|cyanobacteri\w*|chlorophyll|picoplankton|nanoplankton)\b
+diatoms,algae_protists,multi_taxon,,\b(diatoms?|bacillariophy\w*)\b
+dinoflagellates,algae_protists,multi_taxon,,\b(dinoflagellat\w*|dinophyc\w*|harmful algal blooms?)\b
+cyanobacteria,algae_protists|microorganisms,multi_taxon,,\b(cyanobacteri\w*|blue-green algae|cyanophyt\w*|microcystis|prochlorococcus|synechococcus|trichodesmium)\b
+protists,algae_protists,multi_taxon,,\b(protists?|protozoa\w*|ciliates?|amoeba\w*|foraminifer\w*|radiolaria\w*|flagellates?)\b
+foraminifera,algae_protists,multi_taxon,,\b(foraminifer\w*|forams?)\b
+fungi,fungi_lichens,multi_taxon,,
+fungus,fungi_lichens,multi_taxon,,
+mushrooms,fungi_lichens,multi_taxon,,\b(mushrooms?|macrofung\w*|toadstools?|agarics?|basidiocarps?|fruiting bod(y|ies)|sporocarps?)\b
+lichens,fungi_lichens,multi_taxon,,\b(lichens?|lichen(ized|ised))\b
+mycorrhizal fungi,fungi_lichens,multi_taxon,,\b(mycorrhiz\w*|arbuscular|ectomycorrhiz\w*|glomeromyc\w*)\b
+yeasts,fungi_lichens|microorganisms,multi_taxon,,\b(yeasts?|saccharomyc\w*|candida)\b
+moulds,fungi_lichens,multi_taxon,,\b(molds?|moulds?|aspergillus|penicillium)\b
+plant pathogens,fungi_lichens|microorganisms|algae_protists,multi_taxon,,\b(plant pathogens?|phytopathogen\w*|plant diseases?|rusts?|blights?|mildews?|fusarium|phytophthora)\b
+bacteria,microorganisms,multi_taxon,,\b(bacteri\w*|prokaryot\w*)\b
+microorganisms,microorganisms,multi_taxon,,
+microbes,microorganisms,multi_taxon,,
+archaea,microorganisms,multi_taxon,,\b(archaea\w*|methanogens?)\b
+pollinators,pollinators,bees|butterflies_moths,,
+pollinator,pollinators,bees|butterflies_moths,,
+pollination,*,,,\b(pollinat\w*|flower visit\w*|plant-pollinator)\b
+biodiversity,multi_taxon,,,
+species,multi_taxon,,,
+wildlife,multi_taxon,,,
+vertebrates,mammals|birds|reptiles|amphibians|fishes,multi_taxon,,
+animals,mammals|birds|reptiles|amphibians|fishes|bees|butterflies_moths|beetles|other_insects|arachnids|crustaceans|molluscs|cnidarians|other_invertebrates|pollinators,multi_taxon,,
+invasive species,*,,,\b((?<!non-)(?<!non )(?<!minimally )(?<!minimally-)invasive(?! (sampling|samples?|methods?|techniques?|procedures?|surgery|measurements?|tissue|monitoring))|biological invasions?|plant invasions?|alien species|non-?native|exotic species|introduced species|naturali[sz]ed)\b
+endangered species,*,,,\b(endangered|threatened|red list|iucn|conservation status|extinction risk|at-risk species)\b
+threatened species,*,,,\b(endangered|threatened|red list|iucn|conservation status|extinction risk|at-risk species)\b
+endemic species,*,,,\b(endemic(s|ity)?(?! (diseases?|infections?|malaria|transmission|areas? of (disease|infection)))|endemism)\b
+migratory species,*,,,\b(migratory (species|birds?|fish(es)?|animals?|bats?|insects?|butterfl(y|ies)|moths?|locusts?|routes?|populations?|behaviou?r)|(animal|bird|fish|insect|butterfly|seasonal|spring|autumn|fall) migrations?|migration (routes?|corridors?|tracking|timing|phenology)|flyways?|stopovers?)\b
+wildlife trade,*,,,\b(wildlife trade|trade in wildlife|(?-i:CITES)|bushmeat|illegal trade)\b
+monarch,,,Danaus plexippus|monarch butterfl,
+monarch butterfly,,,Danaus plexippus|monarch butterfl,
+danaus plexippus,,,Danaus plexippus|monarch butterfl,

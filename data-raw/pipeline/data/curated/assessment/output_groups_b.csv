@@ -1,0 +1,341 @@
+row_id,groups_check,groups_should_be,evidence
+G001,Y,,Title: arbuscular mycorrhizal fungi colonizing an endemic shrub (plants and fungi).
+G002,Y,,"Subjects: Crocodylia, Nile crocodile and American alligator (reptiles)."
+G003,Y,,Description: plant–pollinator interaction networks (plants and pollinators).
+G004,N,microorganisms,Title: transposon mutant library of a poultry bacterial pathogen (one bacterium).
+G005,Y,,Title: protist community of the Gulf of Mexico.
+G006,Y,,Title: foraminifera fluxes in sediment traps (protists).
+G007,NA,,"Description: data on the timeliness of reporting outbreaks (surveillance systems), not organism records."
+G008,P,crustaceans;other_invertebrates,Title: zooplankton time series; copepods (crustaceans) dominate zooplankton.
+G009,Y,,Description: wetland vegetation composition and biomass.
+G010,P,butterflies_moths;other_insects,Title: nettle-feeding butterflies and their parasitoids (parasitoid wasps and flies).
+G011,Y,,Title: a mountain mouse (rodent) eating a stinkhorn fungus.
+G012,Y,,Title: honey bee waggle dance data.
+G013,NA,,"Description: radiocarbon ages of a sediment core (chronology, not organism data)."
+G014,P,fishes;crustaceans;other_invertebrates,Description: trawl catches of fish and invertebrates (including crabs).
+G015,Y,,Title: phytoplankton thermal traits.
+G016,NA,,"Description: ecosystem carbon-climate benchmark data and model runs, not organism records."
+G017,Y,,Title: global bee distribution.
+G018,N,molluscs,Title: abalone (molluscs) population surveys; fish and coral come from a machine tag.
+G019,Y,,Title: BOLD barcode data across all taxa.
+G020,P,multi_taxon,"Description: network of biological collections (microbes, plants, animals), not only plants."
+G021,Y,,Title: national records of bees and hoverflies (other insects).
+G022,NA,,Description: dendrochronological dating report on archaeological timbers.
+G023,N,vascular_plants,Title: regeneration of woody plant species (plants only).
+G024,Y,,Title: sequence data for bacteria of the genus Lysinibacillus.
+G025,Y,,Title: QTL mapping in hybrid grapes.
+G026,Y,,Title: climatic risk atlas of European butterflies.
+G027,Y,,Description: annotated bird images.
+G028,Y,,Title: tree density in a savanna under browsing and fire (trees measured).
+G029,P,other_invertebrates;butterflies_moths;beetles,Title: a nematode tested against lepidopteran and coleopteran insects.
+G030,Y,,Title: annual bluegrass (a grass) herbicide resistance.
+G031,Y,,Description: plant and pollinator taxa in European networks.
+G032,Y,,Description: plankton and fish larvae surveys (several groups).
+G033,Y,,Title: grasses and woody plants.
+G034,Y,,Title: fungal blastospores in attract-and-kill beads; the fungus is the main organism and no target insect is named.
+G035,P,multi_taxon,"Description: repository of Canadian biological collections (plants, insects, fungi, bryophytes and more)."
+G036,Y,,Description: bee species and plant species interactions.
+G037,Y,,Title: brown bear monitoring.
+G038,Y,,Title: FishBase.
+G039,N,other_insects,Title: distribution modelling of three Anopheles mosquito species.
+G040,P,fishes;crustaceans,Description: fish feeding on zooplankton species (crustaceans such as cladocerans and copepods).
+G041,Y,,Title: descriptions of three Puccinia rust fungi.
+G042,Y,,Title: modelled compositional turnover for reptiles.
+G043,P,bees;vascular_plants,Title: native bee–plant interactions; no other insects are indicated.
+G044,P,birds,Title: satellite telemetry of the common eider (a sea duck); plants come only from a subject keyword.
+G045,NA,,"Description: a protein-sequence prediction method, not data on organisms."
+G046,Y,,Title: size structure of tree and phytoplankton communities.
+G047,NA,,"Description: soil methane flux chamber measurements, not organism records."
+G048,P,multi_taxon,"Title: cave invertebrate biodiversity spans several invertebrate groups (insects, arachnids, crustaceans and others)."
+G049,Y,,Description: geo-referenced wildlife observation database across many groups.
+G050,NA,,"Description: aluminum content of crustacean foods (food chemistry), not data describing organisms."
+G051,NA,,"Description: simulation models of insecticide resistance, no observed organisms."
+G052,P,other_invertebrates;crustaceans;molluscs;fishes,"Description: ascidians with symbiotic amphipods and mussels, and palatability tests with a fish."
+G053,NA,,Description: corrosivity of salt solutions used to treat wood (materials).
+G054,Y,,Title: butterfly population surveys.
+G055,Y,,Title: fossil rove beetles (Coleoptera).
+G056,NA,,Description: fluid-mechanics data on particle interception by a stem model.
+G057,NA,,Title: chemical and antibacterial data of synthesized compounds (data on compounds).
+G058,Y,,"Description: molecular activities of over 5,000 useful plant species."
+G059,Y,,Title: climatic niche data of European butterflies.
+G060,Y,,Title: checklist of European butterflies.
+G061,Y,,Description: maps of mangrove extent (mangrove trees are vascular plants).
+G062,NA,,Subjects: cellulose isotopes in tree rings as a climate proxy.
+G063,Y,,Description: leaf area index of tundra vegetation.
+G064,NA,,"Description: underway oceanographic measurements, no whale or other organism records."
+G065,NA,,Description: flavonoid extraction chemistry.
+G066,Y,,Title: distribution model of a tortricid moth pest.
+G067,Y,,Description: images of aromatic flowers.
+G068,Y,,Title: genetic diversity of Hermann's tortoise.
+G069,Y,,Description: national biodiversity data platform across all taxa.
+G070,Y,,Title: ATP content of benthic foraminifera (protists).
+G071,Y,,Title: grassland plant–pollinator networks.
+G072,NA,,Title: net profile and sample collection log; no organism counts are described.
+G073,Y,,Title: plant–pollinator meta-network.
+G074,NA,,Subjects: sediment grain composition percentages (sedimentology).
+G075,N,vascular_plants,Description: annual plant biomass and species richness (plants only).
+G076,Y,,Title: two plant species added to the Maltese flora.
+G077,NA,,"Description: general-purpose data repository, not organism data."
+G078,Y,,Title: Weddell seal behaviour data.
+G079,NA,,Title: hydro power plant network (energy).
+G080,Y,,Title: review of burned conifer trees (plants).
+G081,N,mammals;birds;reptiles;amphibians;fishes,Description: VertNet holds vertebrate specimen data; none of the listed groups are vertebrates.
+G082,Y,,Description: global network of long-term ecological research sites covering many groups.
+G083,Y,,Title: monitoring of bamboo coral assemblages (cnidarians).
+G084,Y,,"Subjects: red drum (Sciaenops ocellatus), a marine fish."
+G085,P,other_insects;birds,"Description: predation on canopy insects with insect, arthropod and bird tags."
+G086,NA,,Description: travel survey of people (social science).
+G087,Y,,Subjects: plant biology meta-analysis data.
+G088,P,birds;mammals,Title: observations of birds and seals (mammals).
+G089,Y,,Title: bird communities in pine plantations (vegetation as habitat covariates).
+G090,N,algae_protists,"Subjects: macroalgae abundance surveys (Fucus), a single group rather than many."
+G091,Y,,Title: flower colour and distribution of plant species.
+G092,Y,,Title: phytoplankton community response.
+G093,Y,,Title: checklist of marine birds.
+G094,N,butterflies_moths;vascular_plants;microorganisms,"Description: bush lupine, tiger moth caterpillars (Arctia) and a nucleopolyhedrovirus."
+G095,P,other_invertebrates;algae_protists,Description: magnitudes for soil nematodes and protozoa (amoebae).
+G096,Y,,Title: Asian tiger mosquito reproduction.
+G097,Y,,Title: diatom gene expression data.
+G098,Y,,Description: quadrat measurements of a white aster population.
+G099,NA,,"Description: a paper from a trauma-medicine panel discussion, not about other organisms."
+G100,Y,,Title: AMNH bee database.
+G101,Y,,Title: waterfowl and shorebirds.
+G102,N,fungi_lichens,"Title: phylogeny of powdery mildew fungi (Erysiphaceae), not plants."
+G103,Y,,Title: copepod body size measurements.
+G104,NA,,"Description: simulated genetic data, no observed organisms."
+G105,N,other_invertebrates,Title: sequence alignments of a new Osedax annelid species.
+G106,Y,,Title: Drosophila (fruit fly) experiment.
+G107,P,fishes,Title: fish assemblages on coral reefs; corals are only the setting.
+G108,Y,,Title: Caribbean coral larvae survival.
+G109,Y,,Description: plant community responses to fertilization.
+G110,N,mammals,Description: database on small mammals of one region.
+G111,NA,,Title: industrial gasification reactor data.
+G112,Y,,Title: European Butterfly Monitoring Scheme data.
+G113,P,vascular_plants;other_insects;other_invertebrates,Title: cottonwood leaf litter and stream detritivores (aquatic macroinvertebrates).
+G114,Y,,Title: Arabidopsis gene co-expression (a plant).
+G115,Y,,Description: red wood ant activity.
+G116,NA,,Description: consumer survey (social science).
+G117,Y,,Title: woolly opossum histology.
+G118,P,other_insects,Title: Culicoides biting midges; plants come only from a subject keyword.
+G119,Y,,Title: planktonic foraminifera distribution.
+G120,NA,,Description: Sentinel-2 derived vegetation vigour layer.
+G121,P,mammals;microorganisms,Description: brucellosis (a bacterium) in sheep and goats; two groups rather than many.
+G122,Y,,Subjects: mountain yellow-legged frogs and the chytrid fungus Bd.
+G123,N,crustaceans,"Subjects: zooplankton of Lake Maggiore over 450 µm (cladocerans and copepods), not other invertebrates."
+G124,Y,,Subjects: great tits (Parus major) and seed-producing tree species.
+G125,NA,,Description: human zoonotic and foodborne morbidity and inspection data.
+G126,N,mammals,Title: harvest and camera trap data for furbearer distribution models (mammals).
+G127,Y,,"Description: urban bird-habitat data (birds, trees as habitat)."
+G128,Y,,Title: common sea star (an echinoderm) physiology.
+G129,Y,,Subjects: Florida panther and white-tailed deer.
+G130,NA,,Description: primer sequences used in a study (reagent list).
+G131,P,mammals;birds,"Description: camera survey of mesocarnivores and other wildlife (mostly mammals, some birds)."
+G132,Y,,Description: tree longevity trait data.
+G133,Y,,"Description: pollen and spores of angiosperms, conifers, mosses and liverworts."
+G134,NA,,Title: modelled least-cost corridor layers; the two species are not named and no organism records are described.
+G135,N,mammals,Title: sympatric pikas (mammals).
+G136,NA,,Title: microRNA clusters in human cancers.
+G137,N,mammals,Title: mineral profile of horse hooves (one mammal species).
+G138,N,crustaceans,Title: a new mysid crustacean species; the turtle appears only in a place name.
+G139,Y,,"Description: plastisphere communities with arthropods, fungi and microbes (several groups)."
+G140,Y,,Description: images of butterfly specimens.
+G141,Y,,Title: phenology of mammals.
+G142,P,mammals;vascular_plants,Title: hemp byproducts fed to ruminants; two groups rather than many.
+G143,Y,,Title: soybean small RNA profiles.
+G144,Y,,Description: roseate tern population genetics.
+G145,Y,,Title: rare plant inventory.
+G146,Y,,Title: songbird behavioural responses.
+G147,Y,,Title: a vascular plant species account.
+G148,NA,,"Title: protected zone sites layer (site designations, not organism data)."
+G149,Y,,Title: fish egg sequences.
+G150,Y,,Description: species checklist of all marine groups in a sea.
+G151,Y,,Description: Asian hornet (a wasp) and honey bee ranges.
+G152,Y,,"Subjects: roe deer, red deer, wild boar and lynx."
+G153,Y,,Description: tree measurements along a transect.
+G154,P,algae_protists;microorganisms,Description: uptake traits of phototrophic plankton and chemotrophic microbes (two groups).
+G155,Y,,Description: tilapia families from a breeding programme.
+G156,Y,,Title: a calcareous brown alga.
+G157,P,vascular_plants;pollinators,Description: flower visitation by pollinators and fruit set of sand flax.
+G158,Y,,Title: morphological traits of frogs.
+G159,Y,,Title: salamander family phylogeny.
+G160,Y,,Description: sighting records of seven cetacean species.
+G161,P,multi_taxon,"Description: repository for tropical ecosystem research (reefs, seagrass, rainforest) covering more groups than those listed."
+G162,NA,,Title: relative humidity climate layer.
+G163,Y,,"Subjects: mudpuppy (Necturus maculosus), an aquatic salamander."
+G164,Y,,Subjects: pest insects and mites found in grain crops.
+G165,NA,,Description: nutrient release from fertilizer granules (materials science).
+G166,Y,,Title: population dynamics of an exotic flatworm.
+G167,NA,,Description: plant tissue element chemistry used for geochemical exploration.
+G168,Y,,Title: spider diversity raw data.
+G169,P,other_insects;vascular_plants,Subjects: ant–plant interaction networks; ants are missing.
+G170,NA,,Description: smoke dispersion modelling.
+G171,Y,,Title: retina of a buprestid beetle.
+G172,P,fishes,Title: genetic identification of fish bycatch; krill is only the fishery context.
+G173,P,vascular_plants;microorganisms,Title: immunoassay for a virus causing cassava mosaic disease.
+G174,P,butterflies_moths;vascular_plants,Description: monarch and habitat (milkweed and nectar plant) monitoring.
+G175,P,crustaceans;other_invertebrates,"Subjects: bulk zooplankton biomass (dominated by copepods, which are crustaceans)."
+G176,Y,,Title: smooth stingrays (cartilaginous fishes).
+G177,Y,,"Subjects: benthic cover of corals, algae and other benthos on a reef."
+G178,Y,,Title: root fungal diversity of maize.
+G179,Y,,Description: tree-ring widths of Engelmann spruce trees.
+G180,Y,,Title: pollinator diets and plant communities.
+G181,N,mammals,"Description: stable isotopes of wolves and their potential prey (mammals), a single group."
+G182,P,mammals;vascular_plants,Description: chimpanzee census plus diversity of plant and animal life.
+G183,P,beetles;other_insects;vascular_plants,Description: co-occurrences of the harlequin ladybird with other small organisms such as insects.
+G184,NA,,Description: interviews with people about salt use (oyster sauce only in the title).
+G185,Y,,Title: buzz-pollinated plants and visiting bees.
+G186,P,other_insects;microorganisms,Title: detection and genetic characterization of viruses from mosquitoes.
+G187,NA,,Subjects: sediment smear-slide composition (sedimentology).
+G188,Y,,Title: nematode isotope values.
+G189,P,birds;other_insects;mammals,Description: finch nesting with introduced ectoparasites and predators as causes of mortality.
+G190,N,vascular_plants,Subjects: serpentine grassland plant species patterns.
+G191,Y,,Title: a fossil xenacanthiform shark.
+G192,Y,,Description: records of the amphibian chytrid fungus.
+G193,Y,,Subjects: invertebrate biology phylogenetic files.
+G194,P,pollinators;vascular_plants;other_invertebrates,"Description: pollinator, plant and soil fauna data."
+G195,Y,,Description: crop pollination database with bees and other pollinators.
+G196,Y,,Description: vegetation and seed bank composition.
+G197,Y,,Description: plant and bee species interactions.
+G198,Y,,"Title: spatial coverage of water hyacinth, a plant."
+G199,N,fungi_lichens,Title: LSU alignment of Peronospora downy mildews (fungus-like oomycetes).
+G200,Y,,Title: traits of Hawaiian native plants.
+G201,Y,,Title: reproductive biology of Ochlerotatus mosquitoes.
+G202,N,multi_taxon,"Description: phylogenetic tree of a protein family across many organisms, not specifically plants."
+G203,P,birds;algae_protists,Description: birds sampled for avian malaria parasites (haemosporidian protists).
+G204,Y,,Title: passive acoustic monitoring of bees.
+G205,N,fishes,Description: gene module for vibriosis resistance in tongue sole (a fish).
+G206,NA,,"Title: an essay on transformative change, no organism data."
+G207,Y,,Title: southern elephant seal dive durations.
+G208,Y,,Subjects: koalas and the trees used for thermoregulation.
+G209,Y,,Description: leaf images of 53 plant species.
+G210,Y,,Title: UK butterfly phenology.
+G211,Y,,Subjects: phytoplankton species abundance.
+G212,Y,,Title: microorganism composition (phytoplankton and microbes).
+G213,Y,,Description: seagrass presence and species composition.
+G214,N,vascular_plants,Description: sensory analysis of potato cultivars (plants only).
+G215,Y,,Subjects: phytoplankton groups including cyanobacteria.
+G216,Y,,Title: pollen records of plant diversity.
+G217,P,vascular_plants;arachnids;other_insects,Description: soil arthropod communities under cover crops (mites and springtails).
+G218,NA,,"Description: a text-to-SQL benchmark corpus (BIRD), not about birds."
+G219,Y,,Title: a reef fish (Hypoplectrus).
+G220,NA,,Description: nitrate and phosphate in seawater (chemistry).
+G221,Y,,Subjects: fossil benthic foraminifera counts.
+G222,N,mammals,Description: fatty acids and carcass data of lambs; Moringa is only the feed additive.
+G223,NA,,Description: design of a trace-fossil database (no organism data).
+G224,NA,,"Description: theoretical community-module models, no observed organisms."
+G225,N,fishes,Title: striped marlin and mahi-mahi attack behaviour (fishes only).
+G226,Y,,Description: classification data from wildlife surveys (the method was developed for ungulate age-sex classification).
+G227,P,mammals;birds,"Description: endangered animals of Wolong (mostly mammals, some pheasants)."
+G228,P,algae_protists;microorganisms,Description: autotrophic and heterotrophic plankton cell counts (protists and picoplankton).
+G229,N,other_invertebrates,"Subjects: animal developmental and reproductive biology (so not plants); the model animal is not named, most likely an invertebrate."
+G230,P,beetles,Title: morphological measurements of ground beetles; the snails are only their prey.
+G231,NA,,Title: household food demand economics.
+G232,Y,,Title: gland secretion chemistry of a sepsid fly.
+G233,P,algae_protists,Subjects: large benthic foraminifera (protists) only.
+G234,P,vascular_plants;pollinators,Title: network structure and pollen transfer (plant–pollinator networks).
+G235,Y,,Title: an amphisbaenian (reptile) record.
+G236,Y,,Description: vegetation monitoring in national parks.
+G237,Y,,Title: trait evolution of an invasive weed.
+G238,N,multi_taxon,"Description: metadata catalogue of biodiversity resources across taxa, not a single invertebrate group."
+G239,Y,,Title: harvested white-tailed deer measurements.
+G240,Y,,Subjects: fish fossils are the only organisms in a geological project.
+G241,Y,,Title: songbird mating and parental care data.
+G242,P,molluscs;other_invertebrates,Subjects: lengths of abalone (molluscs) and sea urchins in kelp forest surveys; kelp is only the setting.
+G243,Y,,Title: ichthyoplankton (fish larvae) data.
+G244,Y,,Description: avian surveys with detailed habitat (vegetation) measurements.
+G245,Y,,Subjects: Oryzias ricefishes.
+G246,P,algae_protists;other_invertebrates,Title: large protozoan and small metazoan abundance; metazoans are missing.
+G247,NA,,"Title: protective equipment of sanitation workers (""plants"" are treatment plants)."
+G248,Y,,Title: habitat use by wild bees.
+G249,N,butterflies_moths,Title: DNA barcoding of lepidopteran insects (butterflies and moths).
+G250,Y,,Title: plant–pollinator networks.
+G251,Y,,Title: water potential of 8 plant species.
+G252,Y,,Title: Gallotia galloti lizards.
+G253,NA,,"Description: map of important bird areas (site designations, not bird records)."
+G254,NA,,Description: seafloor temperature logger data.
+G255,N,mammals,Description: seminal plasma proteins of Nellore bulls (cattle).
+G256,P,vascular_plants;pollinators,"Description: phenology, nectar and reproductive success of Inga vera, tagged as an interaction network with flower visitors."
+G257,Y,,Title: Movebank tracking data across many animal groups.
+G258,Y,,Description: vegetation plots in meadows.
+G259,Y,,Title: copepod trait response.
+G260,N,fungi_lichens,Description: table of fungal isolates (subject: mycology).
+G261,NA,,Description: strontium isotopes from plants as an environmental isoscape.
+G262,Y,,Title: maize resistance to the rust fungus Puccinia sorghi.
+G263,Y,,Subjects: yellowtail kingfish (Seriola lalandi).
+G264,Y,,Title: vegetation data of grey mangrove stands.
+G265,Y,,"Description: several animal groups (oligochaetes, nematodes and others) in lake sediment."
+G266,P,vascular_plants,"Subjects: fossil plant taxa; ""mammal zone"" is only a stratigraphic unit."
+G267,Y,,Title: review of coral reef accretion (corals).
+G268,Y,,Subjects: plant pathology and plant molecular biology data.
+G269,NA,,Description: genome browser plugins (software).
+G270,Y,,Description: skulls of Triassic drepanosauromorph reptiles.
+G271,NA,,Description: antimicrobial peptide activity records (data on compounds).
+G272,Y,,Description: BirdLife bird range maps.
+G273,NA,,Description: annotated habitat images for a modelling method; no organism group identified.
+G274,Y,,Title: western blacknose dace (a fish).
+G275,Y,,Title: red-listed species of several groups in boreal forests.
+G276,Y,,Title: a fungal root rot pathogen.
+G277,N,mammals,Title: dairy Gyr cattle traits.
+G278,Y,,Title: flower and insect diversity in pollination networks.
+G279,Y,,Subjects: African wild dog.
+G280,N,vascular_plants,Title: species diversity of urban forests (trees).
+G281,P,vascular_plants;pollinators,Title: 79 pollination networks (plant–pollinator matrices); plants are missing.
+G282,N,mammals,Title: ZooMS species identification of Palaeolithic bone fragments (large mammals).
+G283,N,mammals,Subjects: animal neurobiology dataset from laboratory mice.
+G284,Y,,Description: GPS tracking of marsh harriers.
+G285,Y,,Description: distribution data of freshwater fishes.
+G286,Y,,Description: phytosociological vegetation relevés.
+G287,Y,,Title: physiological parameters of four fish species.
+G288,Y,,Title: genetic diversity of grassland plant species.
+G289,N,mammals,Description: owner survey on pet cats and their living environment (domestic cats).
+G290,P,crustaceans;fishes;other_invertebrates,Title: cleaner shrimp removing parasite eggs (parasitic flatworms) on fish cages.
+G291,Y,,Title: Oreobates frogs.
+G292,Y,,Title: desert ant cuticular hydrocarbons.
+G293,Y,,Title: guppy mate choice.
+G294,Y,,Description: vegetation maps including coconut palm and tree canopy (plants).
+G295,Y,,Title: apple scab fungus and apple trees.
+G296,Y,,Title: beet webworm (a crambid moth).
+G297,Y,,Title: phylogenetic data for Bacidia lichens.
+G298,NA,,Description: laboratory recovery of anthrax spores from vegetation samples (method data).
+G299,P,algae_protists;crustaceans;fishes;microorganisms;other_invertebrates,"Subjects: phytoplankton, bacterioplankton, zooplankton (mainly crustaceans) and ichthyoplankton."
+G300,Y,,Title: an endangered Australian freshwater fish.
+G301,Y,,Description: juvenile fish monitoring.
+G302,NA,,"Description: court, police and interview records on hunting law enforcement."
+G303,NA,,Description: soil temperature and moisture in termite habitat (no termite records).
+G304,NA,,"Description: modelled ozone flux, vegetation and carbon layers."
+G305,Y,,Title: leafcutter ant and its fungal cultivar.
+G306,Y,,Title: avian fear responses.
+G307,P,algae_protists;vascular_plants,Title: marine macrophytes include seaweeds (algae) as well as seagrasses.
+G308,Y,,Description: honey bee and bumble bee foraging.
+G309,P,crustaceans;fishes;other_invertebrates,"Title: micronekton and zooplankton (krill, copepods, small fishes and others)."
+G310,Y,,Description: tree-ring measurements of a Siberian larch.
+G311,P,multi_taxon,Description: forestry institute catalogue covering forest plants and rare animals.
+G312,N,algae_protists,Description: drug resistance markers in the malaria parasite Plasmodium falciparum (a protist).
+G313,Y,,Title: rice spikelet sterility under heat stress.
+G314,Y,,"Description: fish feeding traits with prey functional groups (zooplankton, benthos)."
+G315,N,microorganisms,Description: 16S and gapA sequences of Pectobacterium bacteria.
+G316,Y,,Title: RNA-seq of apple flowering.
+G317,NA,,"Description: DEER (electron resonance spectroscopy) data, not deer."
+G318,NA,,Title: segmentations of an immortalized human T-cell line.
+G319,Y,,Title: MHC polymorphism across many vertebrate species.
+G320,NA,,Title: electricity demand data.
+G321,Y,,Description: angiosperm sister species data.
+G322,Y,,Title: global bee research mapping (bees are the only organisms concerned).
+G323,P,vascular_plants;fungi_lichens,Title: faba bean resistance to four Botrytis fungi (two groups rather than many).
+G324,Y,,Title: a polychaete annelid record.
+G325,NA,,Description: water quality sensor data (algae only as fluorescence).
+G326,P,multi_taxon,"Description: observation records of plants, animals and insects across all wild species."
+G327,Y,,Title: mosquito vector distribution.
+G328,N,mammals,Subjects: transplantation experiments in laboratory mice and rabbits.
+G329,Y,,Title: lichens on pine trees.
+G330,Y,,Title: lekking spans many animal groups.
+G331,N,mammals,Description: mouse embryo animal numbers.
+G332,Y,,Title: coral cover dynamics.
+G333,N,reptiles,"Description: stable isotopes of 423 Burmese pythons (reptiles), a single group."
+G334,P,other_insects;microorganisms;algae_protists,Description: mosquitoes infected with arboviruses and protozoans.
+G335,Y,,Title: global distribution of seagrasses.
+G336,Y,,Description: tundra biome subdivision based on plants and vegetation.
+G337,Y,,Subjects: Lasius niger ants.
+G338,Y,,Description: species checklist of all marine groups in the Arctic Ocean.
+G339,Y,,Subjects: phytoplankton species abundance.
+G340,P,fungi_lichens,Description: ITS phylogeny of a Mallocybe fungus; plants come only from a subject keyword.

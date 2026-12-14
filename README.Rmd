@@ -12,6 +12,10 @@ rel <- rel[nrow(rel), ]
 big <- function(x) format(as.integer(x), big.mark = ",")
 ex <- suppressMessages(bd_catalogue())
 grp <- bd_groups()
+n_group <- sum(!is.na(grp$group) & nzchar(grp$group) & grp$group != "*" & (is.na(grp$narrow) | !nzchar(grp$narrow)))
+n_part <- sum(!is.na(grp$group) & grp$group != "*" & !is.na(grp$narrow) & nzchar(grp$narrow))
+n_topic <- sum(grp$group %in% "*")
+n_species <- sum(is.na(grp$group) | !nzchar(grp$group))
 ```
 
 # biodatacat <img src="man/figures/logo.png" align="right" height="139" alt="biodatacat logo" />
@@ -32,28 +36,32 @@ described in data journals and articles, and the databases, atlases and
 monitoring programmes that publish data on their own websites. Each entry gives
 a link (a DOI for most entries) and basic metadata: taxon groups, data types, realms,
 continents or oceans, extent, licence and access route. A search by group
-("bees", "fishes", "fungi"), by species or by free text returns a ranked table
-that can be narrowed, counted and exported as citations.
+("bees", "fishes", "fungi"), part of a group ("seabirds", "bumblebees",
+"conifers"), topic ("invasive species", "pollination"), scientific name, DOI or
+free text returns a ranked table that can be narrowed, sorted, summarised,
+browsed, exported and cited, or explored in an interactive app.
 
-Occurrence datasets published through GBIF and OBIS are listed once, as
-resources, rather than one by one. Remote-sensing products and environmental
-layers are outside the scope of the catalogue.
+GBIF and OBIS are listed once, as resources; their occurrence datasets and
+copies of their records are not listed one by one. Remote-sensing products,
+environmental layers and DOIs of single specimens are outside the scope of the
+catalogue.
 
 <img src="man/figures/workflow.png" alt="The biodatacat workflow" width="100%" />
 
 | | |
 |---|---|
 | **Catalogue** | `r big(rel$entries)` entries from repositories registered with DataCite, data journals, articles with data statements and further dataset sources searched by the scidata_miner pipeline, a library of global ecology datasets, and websites of databases and monitoring programmes; `r big(rel$core_entries)` entries form the core set |
-| **Search** | `r sum(!is.na(grp$group) & nzchar(grp$group))` group names (common and scientific) for `r length(setdiff(unique(unlist(strsplit(grp$group[!is.na(grp$group)], "|", fixed = TRUE))), ""))` taxon and functional groups, `r sum(is.na(grp$group) | !nzchar(grp$group))` names of the monarch butterfly, other species names and free text; broader and related groups on request |
-| **Filters** | Data type, realm, continent or ocean, extent, access route, publication years, source tier, core set and journal supplements |
-| **Outputs** | Ranked data frames, counts by any column, RIS and BibTeX records for EndNote, Zotero and Mendeley |
-| **New datasets** | `bd_live()` queries DataCite for dataset records published after a catalogue release |
+| **Search** | `r n_group` names (common and scientific) of `r length(setdiff(unique(unlist(strsplit(grp$group[!is.na(grp$group) & grp$group != "*"], "|", fixed = TRUE))), ""))` taxon and functional groups, `r n_part` names of parts of groups (such as seabirds, bats, bumblebees, corals, conifers or crops), `r n_topic` topics searched in all entries (such as invasive or endangered species) and `r n_species` names of one species (the monarch butterfly), `r nrow(grp)` names in all; DOIs of datasets and of related articles; scientific names, with synonyms and the taxon's group from the GBIF Backbone Taxonomy on request; free text with phrases, `OR`, exclusions, wildcards and singular or plural forms; several queries combined; titles only or other columns |
+| **Filters** | Taxon group, data type, realm, continent or ocean, extent, access route, licence, repository, creator, publication years, citations and downloads, record class, source tier, core set, journal supplements and documented data problems |
+| **Outputs** | Ranked or sorted data frames, summaries and counts by any column, a browsable HTML table with links, CSV files, and RIS and BibTeX records for EndNote, Zotero and Mendeley |
+| **App** | `bd_app()`: the same search and filters in an interactive app (needs shiny) |
+| **Beyond the catalogue** | `bd_live()` queries DataCite for datasets that a catalogue release does not hold (such as datasets registered after it) and GBIF for occurrence, checklist and sampling-event datasets |
 | **Data** | The full catalogue is a Zenodo release (CC BY 4.0) that `bd_download()` fetches once and caches; an example subset of `r big(nrow(ex))` entries ships with the package |
 
 ## Installation
 
-biodatacat needs R (>= 4.1) and the jsonlite package. It contains no compiled
-code.
+biodatacat needs R (>= 4.1) and the jsonlite package; the app needs shiny.
+It contains no compiled code.
 
 ```{r install, eval = FALSE}
 install.packages("remotes")
@@ -80,9 +88,17 @@ nrow(bees)
 table(bees$match)
 ```
 
-Entries tagged with the group come first, followed by entries of broader or
-related groups (for bees: pollinators, other insects and multi-taxon datasets).
-Queries that are not group names, such as species names, are matched as text.
+Results are ranked: curated resources (databases, atlases and library
+datasets) first, then datasets tagged with the group, then datasets of broader
+or related groups (for bees: pollinators, other insects and multi-taxon
+datasets); journal supplements, literature extracts, items of series,
+republished copies and machine-learning platform records come last. Names of parts of a group return the entries of the group that mention
+them:
+
+```{r parts}
+bumblebees <- bd_search("bumblebees")
+table(bumblebees$match)
+```
 
 ```{r traits}
 traits <- bd_filter(bees, type = "traits", supplements = FALSE, years = c(2015, 2026))
@@ -95,18 +111,54 @@ bd_count(traits, by = "regions")
 bd_cite(traits, format = "ris", file = "bee_traits.ris")   # import into EndNote or Zotero
 ```
 
-A species name or any other text is matched against titles and descriptions:
+A scientific name is searched in titles and descriptions; with `gbif = TRUE`
+it is resolved with the GBIF species API, its synonyms are searched too, and
+datasets of its group are added at a lower rank:
 
 ```{r monarch}
 monarch <- head(bd_search("Danaus plexippus"), 6)
 knitr::kable(data.frame(title = substr(monarch$title, 1, 70), tier = monarch$tier))
 ```
 
-Datasets registered after the catalogue release are found with a live query of
-DataCite; these records have not been screened.
+```{r gbif, eval = FALSE}
+bumblebee <- bd_search("Bombus terrestris", gbif = TRUE)
+```
+
+Free text accepts phrases, alternatives, exclusions and wildcards, matches
+singular and plural forms, and several queries can be combined:
+
+```{r text}
+nets <- bd_search('"pollination network*" OR "plant-pollinator"')
+bees_pesticides <- bd_search(c("bees", "pesticide*"), combine = "all")
+c(nrow(nets), nrow(bees_pesticides))
+```
+
+A summary describes any set of entries, and `bd_browse()` opens it as a table
+with links in the web browser:
+
+```{r summary}
+bd_summary(bees, top = 4)
+```
+
+A DOI finds a dataset, one of its versions or parts, or the datasets of an
+article:
+
+```{r doi}
+bd_doi("10.1111/ecog.01994")[, c("doi", "doi_role")]
+```
+
+```{r browse, eval = FALSE}
+bd_browse(bees)                       # HTML table with links
+bd_export(bees, "bees.csv")           # or .ris or .bib for reference managers
+bd_app()                              # interactive app
+```
+
+Datasets that the catalogue release does not hold, and datasets published
+through GBIF, are found with live queries; these records have not been
+screened.
 
 ```{r live, eval = FALSE}
-new <- bd_live("Danaus plexippus", n = 100)
+new <- bd_live("Danaus plexippus", n = 100, source = c("datacite", "gbif"))
 ```
 
 ## What an entry contains
@@ -114,30 +166,40 @@ new <- bd_live("Danaus plexippus", n = 100)
 | Column | Content |
 |---|---|
 | `tier` | Source: `A_repository` (DataCite repositories), `A_miner` (datasets found by the scidata_miner pipeline in data journals, articles with data statements, Dryad, Zenodo, DataCite and the Hugging Face Hub), `L_library` (library of global ecology datasets) or `B_web` (databases, atlases and monitoring programmes) |
-| `title`, `link`, `doi`, `year`, `creators` | Identification and link (DOI address or web address) |
+| `entry_id`, `title`, `link`, `doi`, `year`, `year_flag`, `creators` | Identification and link (DOI address or web address); `entry_id` stays the same for a dataset across releases; `year_flag` marks implausible publication years |
+| `repository`, `publisher`, `client` | Repository or host, publisher and DataCite client |
+| `member_dois`, `n_records`, `sources` | DOIs of the records merged into the entry (versions, copies and parts; for scidata_miner entries also the dataset DOIs named in a data statement), the number of records, and the sources that list the entry |
+| `related_paper_dois` | DOIs of related articles |
+| `citations`, `views`, `downloads` | Counts reported by DataCite |
 | `groups`, `group_basis` | Taxon groups and how they were assigned: title, scientific name, curation or subject keywords |
 | `data_types`, `realms`, `extent`, `regions` | Data types, marine, freshwater or terrestrial realm, extent class and continents or oceans named |
 | `licence_class`, `access_route`, `known_issue` | Licence group, access route (for example open download, embargoed, restricted, closed, on request, under conditions, registration, or see link when the source gives none) and documented data problems |
-| `record_class`, `core`, `supplement` | Dataset, literature extract, or item of a series with one DOI per sample, station, fossil site, specimen or file; core set; journal supplementary file |
+| `record_class`, `core`, `supplement` | Dataset, literature extract, item of a series with one DOI per sample, station, site, specimen, object, file, month or taxon page, republished copy, or machine-learning platform record (Hugging Face Hub, Kaggle, IEEE DataPort); core set; journal supplementary file |
+| `description` | First 400 characters of the description given by the source |
+
+The example subset shipped with the package omits `n_records`, `publisher`,
+`client` and `views`.
 
 The core set holds datasets whose taxon group is named in the title, by a
 scientific name or through curation, without journal supplements, literature
-extracts and items of series with one DOI per sample, station, site, specimen
-or file.
+extracts, items of series with one DOI per sample, station, site, specimen,
+object, file, month or taxon page, republished copies and machine-learning
+platform records.
 `bd_filter(x, core = TRUE)` keeps it.
-In an assessment of a random sample of 340 entries from titles and descriptions,
-74% of core-set entries (95% interval 68% to 80%) but 35% of the entries matched
-to a group only through subject keywords were datasets about organisms, so
-check entries outside the core set before use.
+In a random sample of 340 entries, assessed from titles and descriptions by
+two separate automated assessments, 72% of core-set entries (95% interval
+66% to 78%) but 30% of the entries matched to a group only through subject
+keywords were datasets about organisms, so check entries outside the core set before use.
 
 ## Main functions
 
 | Task | Functions |
 |---|---|
 | Catalogue | `bd_download()` `bd_releases()` `bd_catalogue()` `bd_set_catalogue()` |
-| Search | `bd_search()` `bd_groups()` |
-| Narrow and summarise | `bd_filter()` `bd_count()` |
-| Export and updates | `bd_cite()` `bd_live()` |
+| Search | `bd_search()` `bd_groups()` `bd_doi()` `bd_taxon()` |
+| Narrow, sort and summarise | `bd_filter()` `bd_sort()` `bd_count()` `bd_summary()` |
+| Browse and export | `bd_browse()` `bd_open()` `bd_export()` `bd_cite()` `bd_app()` |
+| Beyond the catalogue | `bd_live()` |
 
 Full documentation: <https://ehsanrahimi666.github.io/biodatacat/>.
 

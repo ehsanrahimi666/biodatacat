@@ -19,10 +19,10 @@ bibentry(
   author = c(person("Ehsan", "Rahimi"), person("Chuleui", "Jung")),
   year = "2026",
   publisher = "Zenodo",
-  note = "Version 1.0.0",
-  doi = "10.5281/zenodo.25124249",
-  url = "https://doi.org/10.5281/zenodo.25124249",
+  note = "Version 1.0.1",
+  doi = "10.5281/zenodo.25175188",
+  url = "https://doi.org/10.5281/zenodo.25175188",
   textVersion = paste0(
     "Rahimi, E., & Jung, C. (2026). A global catalogue of biodiversity datasets ",
-    "(Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25124249")
+    "(Version 1.0.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25175188")
 )

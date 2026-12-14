@@ -9,15 +9,17 @@ What it does
        statements, machine-learning datasets).
     3. Adds the library datasets (with reviewed decisions and DOI corrections) and the web resources that the
        automatic sources do not contain, and removes any entry that shares a DOI with an earlier one.
-    4. Writes coverage checks, summary and gap tables, a stratified labelling sample, the data audit and lineage.
+    4. Writes coverage checks, summary and gap tables, the data audit and lineage (the validation sample is drawn by
+       labelling_sample(), called from src/validation_assess.py).
 Inputs
     config/catalogue.yaml; data/raw_full/*.jsonl.gz; data/derived/genus_groups.csv, species_groups.csv.gz and
     species_per_group.csv (src/taxonomy.py); data/inputs/miner_records.csv.gz and library_list.csv
-    (src/inputs.py); data/curated/web_resources_all.csv, web_corrections.csv, library_review.csv,
-    library_doi_corrections.csv and known_issues.csv
+    (src/inputs.py); data/inputs/entry_ids_previous.csv.gz (identifiers of the previous release, src/previous_ids.py);
+    data/curated/web_resources_all.csv, web_corrections.csv, library_review.csv, library_doi_corrections.csv and
+    known_issues.csv
 Outputs
-    data/derived/catalogue.csv.gz, output/full/*.csv, output/full/labelling_sample.xlsx,
-    logs/data_audit_full.md, logs/data_lineage_full.csv
+    data/derived/catalogue.csv.gz, data/derived/screened_out.csv.gz (each harvested record removed by the
+    screening, with its rule), output/full/*.csv, logs/data_audit_full.md, logs/data_lineage_full.csv
 Run
     python src/build_full.py
 """
@@ -44,7 +46,16 @@ CFG = C.CFG
 BM, DC, D = CFG["benchmarks"], CFG["datacite"], CFG["deduplication"]
 OUT = ROOT / "output" / "full"
 TODAY = dt.date.today().isoformat()
-DOI_RX = re.compile(r"10\.\d{4,9}/[^\s;,|\"'<>\]\)\u2026]+", re.IGNORECASE)
+# A DOI in free text. SICI DOIs of older journal articles hold brackets and a semicolon
+# (10.1672/0277-5212(2007)27[1:WSOFFV]2.0.CO;2) and are matched whole; the semicolon is written as %3B in the
+# catalogue, where semicolons separate the values of a column.
+DOI_RX = re.compile(r"10\.\d{4,9}/\d{4}-\d{3}[\dx]\(\d{4}\)[^\s;,|\"'<>]*?\]2\.0\.co;2(?:-[0-9a-z])?"
+                    r"|10\.\d{4,9}/(?:[^\s;,|\"'<>\]\)(\u2026#]|\([^\s()<>]*\))+", re.IGNORECASE)
+# A SICI DOI cut before its end ('10.1672/0277-5212(2007)27', '10.1890/1540-9295(2007)5[365:angoce]2.0'): an ISSN
+# and year in brackets without the closing '...]2.0.co;2'; DOIs of prefixes that end with an ISSN, year and number
+# (doi_issn_year_prefixes in the configuration) are complete
+TRUNCATED_SICI = re.compile(r"^(?!" + "|".join(re.escape(p) for p in D["doi_issn_year_prefixes"]) + r")"
+                            r"10\.\d{4,9}/\d{4}-\d{3}[\dx]\(\d{4}\)(?!.*(\]|>|%5d)2\.\d\.co)", re.IGNORECASE)
 IS_DOI = re.compile(r"^10\.\d{4,9}/\S+$")
 REPO_NAMES = {"cern.zenodo": "Zenodo", "dryad.dryad": "Dryad", "figshare.ars": "Figshare",
               "bl.mendeley": "Mendeley Data", "pangaea.repository": "PANGAEA", "edi.edi": "Environmental Data Initiative",
@@ -52,7 +63,7 @@ REPO_NAMES = {"cern.zenodo": "Zenodo", "dryad.dryad": "Dryad", "figshare.ars": "
 TITLE_PREFIX = re.compile(r"^(data from|data and code (from|for)|datasets? (for|from|of)|data for|supporting data (for|from)|"
                           r"supplementary (material|data|information) (from|for)|replication data for|metadata "
                           r"(record )?for)\s*:?\s*", re.I)
-TITLE_SUFFIX = re.compile(r"\s*(\[(superseded|deprecated|old version|retracted)\]|\(?\bv(ersion)?\s?\d+(\.\d+)*\)?|"
+TITLE_SUFFIX = re.compile(r"\s*(\[(superseded|deprecated|old version|retracted)\]|\(?\bv(ersion)?\.?\s?\d+(\.\d+)*\)?\.?|"
                           r"[.:,-]?\s*\(?data ?set\)?)$", re.I)
 ACRONYM = re.compile(r"^[A-Za-z0-9-]{2,15}\s*[:\u2013\u2014-]\s+(?=\S.{24,})")
 ITEM_OF_ARTICLE = re.compile(CFG["classification"]["literature_extract"]["item"], re.I)
@@ -67,7 +78,8 @@ FILE_EXT = re.compile(r"\.(docx?|xlsx?|csv|txt|pdf|zip|rds|rdata|r|py|tiff?|jpe?
 DATAVERSE = D["dataverse_clients"]
 IPT_TYPES = set(DC["ipt_resource_types"])
 REPUBLISHERS = set(D["republisher_clients"])
-TEXT_TYPES = set(DC["text_resource_types"])
+TEXT_TYPES = {re.sub(r"[^a-z]", "", t.lower()) for t in DC["text_resource_types"]}
+TEXT_TYPE_DATA_CLIENTS = set(DC["text_type_data_clients"])
 PARENT_OF: dict[str, str] = {}
 SUPPLEMENT_ANYWHERE = re.compile(r"\bsupplement(al|ary) (material|information|data|files?|tables?)\s+(for|of|to)\b|"
                                  r"\bsupplement(al|ary)[ _](tables?|figures?|fig\.?|materials?|data|files?|information)[ _]?s?\d+\b", re.I)
@@ -81,8 +93,59 @@ SUPPLEMENT_TITLE = re.compile(r"^\(?(supplement(?!ation|ed\b|ing\b|(al|ary)[ _](
 NOT_SUPPLEMENT = re.compile(r"\bsupplement(al|ary) (?!(materials?|data|information|files?|tables?|figures?|text)\b)[\w ]{0,40}?"
                             r"\b(sampl\w*|surveys?|feed\w*|plantings?|irrigation|watering|stocking|monitoring)\b", re.I)
 SUPPLEMENT_END = re.compile(r"\((supplementary |supplemental )?(table|figure|fig\.?|appendix)\s*s?[a-z]?\d+[a-z]?\)\s*$", re.I)
+SUPPLEMENT_CLIENTS = set(DC["supplement_clients"])
+EXCLUDED_CREATORS = {c.casefold() for c in DC["exclude_creators"]}
+# Series of records of clients that also hold research datasets (publisher or title)
+CLIENT_SERIES = {c: {"publishers": {p.casefold() for p in v.get("publishers", [])},
+                     "titles": re.compile(v["titles"], re.I) if v.get("titles") else None}
+                 for c, v in DC["exclude_client_records"].items()}
+# Clients excluded because their resource is listed once, or because they mint one DOI per specimen or strain
+LISTED_ONCE = {c for c, why in DC["exclude_clients"].items() if re.search(r"listed once|web resources|one DOI per", why)}
+OBJECT_TITLES = re.compile(DC["exclude_object_titles"], re.I)
+OBJECT_DESCRIPTIONS = re.compile(DC["exclude_object_descriptions"], re.I)
+TEXT_CREATORS = re.compile(DC["text_creators"], re.I)
+TAXON_PAGE_ONLY = set(DC["taxon_page_only_clients"])
+ML_PLATFORM_CLIENTS = set(DC["ml_platform_clients"])
+ML_PLATFORM = "machine-learning platform record"
+MONTHS = re.compile(r"\b(january|february|march|april|may|june|july|august|september|october|november|december|"
+                    r"jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\b")
+IGNORED_SUBJECT = re.compile(DC["ignored_subjects"], re.I)
+COPY_CREATORS = re.compile(D["republisher_copy_creators"], re.I)
+SELF_DEPOSIT_SOCIAL = re.compile(D["self_deposit_social_terms"], re.I)
+# A title that is a scientific name only (genus, epithet, authorship and infraspecific names), as the pages of a flora
+_NAME_TOKEN = r"\(?[A-ZÀ-Þ][A-Za-zÀ-ɏ.'’-]*\)?"
+_AUTHOR = rf"(?: {_NAME_TOKEN}(?:,? (?:&|ex|et|in|and|al\.?\)?|{_NAME_TOKEN}))*(?:, \d{{4}})?)?(?: (?:s\.\s?l\.|s\.\s?str\.|auct\.|agg\.))?"
+TAXON_PAGE = re.compile(rf"^([A-Z][a-z]+) (?:× ?)?([a-z][a-z-]+){_AUTHOR}(?: (?:subsp|ssp|var|f)\. [a-z][a-z-]+{_AUTHOR})*$")
 FLOW: list[dict] = []
 LINEAGE: list[dict] = []
+# DOIs of DataCite records removed by the screening (excluded clients, resource types and uploaders, IPT records and
+# occurrence downloads, text records, title rules and social-science records); scidata_miner records whose dataset
+# is one of them are removed too (the dataset itself is out of scope or listed once).
+SCREENED_OUT: set[str] = set()
+# Normalised titles of the DataCite records removed as out of scope by their content (museum objects, excluded series,
+# title rules, files of excluded datasets, social-science records): scidata_miner records with the same title describe
+# the same dataset and are removed too. Records removed by client, as text records or because their resource is listed
+# once are not used: an article or data paper can share the title of a thesis or of a record of an excluded client.
+SCREENED_TITLES: set[str] = set()
+# One row per harvested record removed by the screening: DOI, client, rule and title (data/derived/screened_out.csv.gz)
+SCREEN_LOG: list[tuple] = []
+# DOIs that other records name as their parent: the concept DOI of versions (IsVersionOf, HasVersion, version suffixes),
+# the collection of a part (IsPartOf) and the dataset of a Dataverse file
+PARENT_DOIS: set[str] = set()
+# DOIs of versions that a newer version of the same dataset replaces (the source of IsPreviousVersionOf and the target
+# of IsNewVersionOf): ranked after the newer versions when the record that represents a dataset is chosen
+SUPERSEDED: set[str] = set()
+
+
+def screen_out(r: dict, reason: str, out_of_scope: bool = True) -> None:
+    """Record a harvested record removed by the screening."""
+    SCREEN_LOG.append((r["doi"], r["client"], reason, plain_title(r["title"] or "")))
+    if reason != "no organism group in title or subjects":
+        SCREENED_OUT.add(r["doi"])
+    if out_of_scope:
+        nt = norm_title(r["title"] or "")
+        if len(nt) >= 25:
+            SCREENED_TITLES.add(nt)
 
 
 def log_step(source: str, step: str, n_in: int, n_out: int, note: str = "") -> None:
@@ -98,6 +161,21 @@ def sha256(path: pathlib.Path) -> str:
     return h.hexdigest()
 
 
+DOI_SHAPE = re.compile(r"^10\.\d{4,9}/[^\s&#?]+$")
+
+
+def clean_doi(s) -> str:
+    """A DOI taken from a related identifier, without a query or fragment after it, without the '(0123456789()'
+    added by some publisher pages, and without unbalanced closing brackets or punctuation at the end. A DOI that
+    still holds an HTML entity or a space fails DOI_SHAPE."""
+    d = dashes(norm_doi(s))
+    d = re.split(r"[?#]", d, maxsplit=1)[0]
+    d = d.replace("(0123456789()", "")
+    while d and (d[-1] in ".,;:" or (d[-1] == ")" and d.count("(") < d.count(")"))):
+        d = d[:-1]
+    return d
+
+
 def norm_doi(s) -> str:
     s = str(s or "").strip().lower()
     s = re.sub(r"^(https?://(dx\.)?doi\.org/|doi:)", "", s)
@@ -105,7 +183,35 @@ def norm_doi(s) -> str:
 
 
 def dois_in(*texts) -> set[str]:
-    return {norm_doi(m) for t in texts for m in DOI_RX.findall(str(t or ""))}
+    """DOIs in free text, with the semicolon of SICI DOIs written as %3B. Parentheses are part of a DOI when they are
+    balanced (10.1016/s2542-5196(24)00021-4); a fragment (#...) ends it; SICI DOIs cut before their end are left out."""
+    found = {norm_doi(m).replace(";", "%3B") for t in texts for m in DOI_RX.findall(str(t or ""))}
+    return {d for d in found if not TRUNCATED_SICI.match(d)}
+
+
+LANDING_PAGES = [(re.compile(r"zenodo\.org/records?/(\d+)", re.I), "10.5281/zenodo.{0}"),
+                 (re.compile(r"data\.mendeley\.com/datasets/([a-z0-9]+)/(\d+)", re.I), "10.17632/{0}.{1}"),
+                 (re.compile(r"figshare\.com/articles/(?:[^\s?#]*/)?(\d{5,})(?:/\d+)?(?=[/?#\s;|]|$)", re.I),
+                  "10.6084/m9.figshare.{0}")]
+
+
+def landing_dois(*texts) -> set[str]:
+    """DOIs of Zenodo, Mendeley Data and Figshare records given by the address of their landing page."""
+    return {f.format(*m.groups()).lower() for t in texts for rxp, f in LANDING_PAGES for m in rxp.finditer(str(t or ""))}
+
+
+def version_base(client: str, doi: str) -> str:
+    """DOI of the dataset of a version DOI (the DOI without its version suffix), or the DOI itself."""
+    pattern = D["version_suffixes"].get(client, D["version_suffixes"]["*"])
+    return re.sub(pattern, "", doi)
+
+
+def version_number(client: str, doi: str) -> int:
+    """Number of the version suffix of a DOI (0 without one): the newest version ranks first."""
+    if version_base(client, doi) == doi:
+        return 0
+    m = re.search(r"(\d+)$", doi)
+    return int(m.group(1)) if m else 0
 
 
 def plain_title(t: str) -> str:
@@ -125,11 +231,23 @@ def norm_title(t: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
+def demojibake(s: str) -> str:
+    """Text whose UTF-8 bytes were read as Latin-1 ('PÃ¶yry'), repaired ('Pöyry'); other text unchanged."""
+    if re.search("[\u00c2\u00c3][\u0080-\u00bf]", s):
+        try:
+            return s.encode("latin-1").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            return s
+    return s
+
+
 def first_surname(creators: list) -> str:
-    """Surname of the first creator without accents: 'Surname, Given', 'Surname A.B.' or 'Given Surname'."""
+    """Surname of the first creator without accents: 'Surname, Given', 'Surname A.B.' or 'Given Surname'. Commas,
+    semicolons and full stops around the name are ignored (', Rota'), and letters of any script are kept (names in
+    Chinese or Cyrillic characters)."""
     if not creators:
         return ""
-    c = unicodedata.normalize("NFKD", str(creators[0]))
+    c = unicodedata.normalize("NFKD", demojibake(str(creators[0]))).strip(" ,;.")
     c = "".join(ch for ch in c if not unicodedata.combining(ch))
     parts = c.split()
     if "," in c:
@@ -138,7 +256,18 @@ def first_surname(creators: list) -> str:
         s = parts[0]
     else:
         s = parts[-1] if parts else ""
-    return re.sub(r"[^a-z]", "", s.lower())
+    return re.sub(r"[\W\d_]", "", s.lower())
+
+
+def first_name_words(creators: list) -> str:
+    """Words of the first creator's name in alphabetical order, without accents and initials: 'Souvairan Pierre' and
+    'Souvairan, Pierre' give the same key, so that name-order variants of one person are matched."""
+    if not creators:
+        return ""
+    c = unicodedata.normalize("NFKD", demojibake(str(creators[0]))).lower()
+    c = "".join(ch for ch in c if not unicodedata.combining(ch))
+    words = sorted({w for w in re.findall(r"[^\W\d_]+", c) if len(w) >= 2})
+    return " ".join(words) if len(words) >= 2 else ""
 
 
 def record_class(client: str, title: str) -> str:
@@ -205,29 +334,53 @@ def read_datacite(genus_groups: dict[str, str]) -> pd.DataFrame:
                 title = r["title"] or ""
                 if r["resource_type"] in DC["exclude_resource_types"] or r["client"] in DC["exclude_clients"] or r["client"].startswith(tuple(DC["exclude_client_prefixes"])):
                     counts["specimen-level or excluded client"] += 1
+                    policy = r["client"] in LISTED_ONCE or r["client"].startswith(tuple(DC["exclude_client_prefixes"]))
+                    screen_out(r, "digital specimen" if r["resource_type"] in DC["exclude_resource_types"]
+                               else ("excluded client (listed once)" if policy else "excluded client"), False)
+                    continue
+                series = CLIENT_SERIES.get(r["client"])
+                if series and ((r["publisher"] or "").strip().casefold() in series["publishers"]
+                               or (series["titles"] and series["titles"].search(plain_title(title)))):
+                    counts["specimen-level or excluded client"] += 1
+                    screen_out(r, "excluded series of a client")
+                    continue
+                if (any(str(c).strip().casefold() in EXCLUDED_CREATORS for c in r["creators"] or [])
+                        or OBJECT_TITLES.search(title) or OBJECT_DESCRIPTIONS.search(r["description"] or "")):
+                    counts["3D models, scans and photographs of museum objects"] += 1
+                    screen_out(r, "museum objects")
                     continue
                 rtype = (r["resource_type"] or "").strip().lower()
                 if rtype in IPT_TYPES and (rtype != "metadata" or re.search(DC["ipt_metadata_clients"], r["client"])):
                     counts["published through a GBIF IPT"] += 1
+                    screen_out(r, "published through a GBIF IPT", False)
                     continue
-                if rtype in TEXT_TYPES:
+                text_type = re.sub(r"[^a-z]", "", rtype) in TEXT_TYPES and r["client"] not in TEXT_TYPE_DATA_CLIENTS
+                if (text_type or any(p in title.lower() for p in DC["text_title_patterns"])
+                        or any(TEXT_CREATORS.search(str(c).strip()) for c in r["creators"] or [])
+                        or (r["client"] in TAXON_PAGE_ONLY
+                            and not TAXON_PAGE.match(re.sub(r"\s+", " ", plain_title(title)).strip()))):
                     counts["theses, reports and other text records"] += 1
-                    continue
-                if any(p in title.lower() for p in DC["text_title_patterns"]):
-                    counts["theses, reports and other text records"] += 1
+                    screen_out(r, "text records", False)
                     continue
                 if any(p in title.lower() for p in DC["exclude_title_patterns"]):
                     counts["occurrence download"] += 1
+                    screen_out(r, "occurrence download", False)
+                    continue
+                if C.occurrence_copy(title):
+                    counts["copies of GBIF or OBIS occurrence records"] += 1
+                    screen_out(r, "copy of GBIF or OBIS records")
                     continue
                 reason = C.exclusion_reason(title, genus_groups)
                 if reason:
                     counts[f"excluded: {reason}"] += 1
                     excluded_by_title.add(doi)
+                    screen_out(r, f"excluded: {reason}")
                     continue
-                subjects = "; ".join(r["subjects"])
+                subjects = "; ".join(s for s in r["subjects"] if not IGNORED_SUBJECT.match(str(s).strip()))
                 groups, basis = C.taxon_groups(title, subjects, genus_groups)
                 if not groups:
                     counts["no organism group in title or subjects"] += 1
+                    screen_out(r, "no organism group in title or subjects", False)
                     continue
                 desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", r["description"] or ""))
                 text = f"{title} {subjects} {desc}"
@@ -245,20 +398,46 @@ def read_datacite(genus_groups: dict[str, str]) -> pd.DataFrame:
                                         or SUPPLEMENT_END.search(plain_title(title))
                                         or ITEM_OF_ARTICLE.match(plain_title(title)))
                                        and not NOT_SUPPLEMENT.search(plain_title(title)))
-                                  or (r["client"] == "figshare.ars" and publisher.lower() != "figshare"),
-                    "record_class": record_class(r["client"], plain_title(title)),
+                                  or (r["client"] == "figshare.ars" and publisher.lower() != "figshare")
+                                  or r["client"] in SUPPLEMENT_CLIENTS,
+                    "record_class": ML_PLATFORM if r["client"] in ML_PLATFORM_CLIENTS else record_class(r["client"], plain_title(title)),
                 })
     # Files of Dataverse datasets share the screening decision on their dataset's title.
     files_out = [r["client"] in DATAVERSE and r["doi"].count("/") == DATAVERSE[r["client"]] + 1
                  and r["doi"].rsplit("/", 1)[0] in excluded_by_title for r in rows]
     counts["file of a dataset excluded by its title"] = int(sum(files_out))
+    for r, out in zip(rows, files_out):
+        if out:
+            screen_out(r, "file of a dataset excluded by its title")
     rows = [r for r, out in zip(rows, files_out) if not out]
+
+    # Versions of a Figshare, Mendeley Data or Zenodo record share the screening decision on the title of the record
+    # of the dataset (the DOI without the version suffix, or the Zenodo concept DOI), which carries the latest metadata.
+    def version_parent(r: dict) -> str:
+        base = version_base(r["client"], r["doi"])
+        if base != r["doi"]:
+            return base
+        if r["client"] == "cern.zenodo":
+            for x in r["related"]:
+                if x.get("relation") == "IsVersionOf" and (x.get("id_type") or "").upper() == "DOI":
+                    return norm_doi(x.get("id"))
+        return ""
+
+    versions_out = [version_parent(r) in excluded_by_title for r in rows]
+    counts["version of a dataset excluded by its title"] = int(sum(versions_out))
+    for r, out in zip(rows, versions_out):
+        if out:
+            screen_out(r, "version of a dataset excluded by its title")
+    rows = [r for r, out in zip(rows, versions_out) if not out]
     order = ["duplicate DOI across partitions", "harvested", "specimen-level or excluded client",
-             "published through a GBIF IPT", "theses, reports and other text records", "occurrence download"]
-    order += [f"excluded: {r}" for r in ("spam", "molecular", "biomedical", "chemistry", "software", "engineering",
+             "3D models, scans and photographs of museum objects",
+             "published through a GBIF IPT", "theses, reports and other text records", "occurrence download",
+             "copies of GBIF or OBIS occurrence records"]
+    order += [f"excluded: {r}" for r in ("spam", "molecular", "biomedical", "chemistry", "astronomy", "software", "engineering",
                                          "remote sensing", "paleoclimate proxy", "collector attribution",
                                          "environmental layer")]
-    order += ["no organism group in title or subjects", "file of a dataset excluded by its title"]
+    order += ["no organism group in title or subjects", "file of a dataset excluded by its title",
+              "version of a dataset excluded by its title"]
     for k in [k for k in order if k in counts] + [k for k in counts if k not in order]:  # in the order the rules apply
         FLOW.append({"source": "DataCite", "step": k, "in": "", "out": "", "removed": counts[k], "note": ""})
     print(dict(counts), flush=True)
@@ -282,19 +461,17 @@ def cluster(df: pd.DataFrame) -> pd.DataFrame:
             parent[rb] = ra
 
     dois = set(df["doi"])
-    targets = collections.defaultdict(set)
     part_clients = set(D["part_merge_clients"])
     for doi, client, related in zip(df["doi"], df["client"], df["related"]):
         find(doi)
         if client in DATAVERSE and doi.count("/") == DATAVERSE[client] + 1:
             PARENT_OF[doi] = doi.rsplit("/", 1)[0]
             union(doi, PARENT_OF[doi])
-            targets[doi].add(PARENT_OF[doi])
-        if client in D["version_suffixes"]:
-            base = re.sub(D["version_suffixes"][client], "", doi)
-            if base != doi:
-                union(doi, base)
-                targets[doi].add(base)
+            PARENT_DOIS.add(PARENT_OF[doi])
+        base = version_base(client, doi)
+        if base != doi:
+            union(doi, base)
+            PARENT_DOIS.add(base)
         for r in related:
             if (r.get("id_type") or "").upper() != "DOI":
                 continue
@@ -302,17 +479,26 @@ def cluster(df: pd.DataFrame) -> pd.DataFrame:
             rel = r.get("relation")
             if rel in D["version_relations"]:
                 union(doi, tgt)
-                targets[doi].add(tgt)
+                if rel == "IsVersionOf":
+                    PARENT_DOIS.add(tgt)
+                elif rel == "HasVersion":
+                    PARENT_DOIS.add(doi)
+                elif rel == "IsPreviousVersionOf":
+                    SUPERSEDED.add(doi)
+                elif rel == "IsNewVersionOf":
+                    SUPERSEDED.add(tgt)
             elif rel in D["copy_relations"] and tgt in dois:
                 union(doi, tgt)
             elif rel == D["part_relation"] and client in part_clients and tgt in dois:
                 union(doi, tgt)
-                targets[doi].add(tgt)
+                PARENT_DOIS.add(tgt)
     keyed = collections.defaultdict(list)
     for doi, title, creators, year, client in zip(df["doi"], df["title"], df["creators"], df["year"], df["client"]):
-        nt, fs = norm_title(title), first_surname(creators)
+        nt, fs, names = norm_title(title), first_surname(creators), first_name_words(creators)
         if len(nt) >= 15 and fs:
             keyed[(nt, fs)].append((int(year) if str(year).isdigit() else 0, doi, client))
+        if len(nt) >= 15 and names:
+            keyed[(nt, "words:" + names)].append((int(year) if str(year).isdigit() else 0, doi, client))
     for members in keyed.values():
         for _, d, _ in members[1:]:
             union(members[0][1], d)
@@ -331,20 +517,27 @@ def cluster(df: pd.DataFrame) -> pd.DataFrame:
             near = originals
             if near:
                 union(near[0][1], d)
-    return df.assign(cluster=[find(d) for d in df["doi"]]), targets
+    return df.assign(cluster=[find(d) for d in df["doi"]])
 
 
-def item_series(entries: pd.DataFrame) -> pd.Series:
-    """Entries that are items of a title series with one DOI per item (sample, site, station, specimen or file).
+def item_series(entries: pd.DataFrame, names) -> pd.Series:
+    """Entries that are items of a title series with one DOI per item (sample, site, station, specimen, file or taxon).
 
-    Titles are reduced to a template in which every token that contains a digit is replaced; a template shared by at
+    Titles are reduced to a template in which every token that contains a digit (and, when configured, every month
+    name) is replaced; a template shared by at
     least `min_digit_template` entries of one repository client marks a series. Titles that share the text before
     their first colon or bar in at least `min_prefix` entries of one client also form a series (except clients and
-    generic prefixes listed in the configuration). Supplements and other record classes are left as they are."""
+    generic prefixes listed in the configuration). Titles that are a scientific name only (a species of the GBIF
+    Backbone, or a genus of one group, with its authorship) in at least `taxon_page_min` entries of one client are the
+    pages of a flora or fauna, one DOI per taxon. Supplements and other record classes are left as they are."""
     cfg = CFG["classification"]["item_series"]
     cand = (entries["record_class"] == "dataset") & ~entries["supplement"].astype(bool)
     plain = entries["title"].map(plain_title).str.lower()
-    digit = plain.map(lambda t: re.sub(r"\s+", " ", re.sub(r"\S*\d\S*", "#", t)).strip())
+    if cfg.get("month_names_as_digits"):
+        plain_d = plain.map(lambda t: MONTHS.sub("#", t))
+    else:
+        plain_d = plain
+    digit = plain_d.map(lambda t: re.sub(r"\s+", " ", re.sub(r"\S*\d\S*", "#", t)).strip())
     has_digit = plain.str.contains(r"\d", regex=True)
     key1 = entries["client"] + "|" + digit
     n1 = key1[cand & has_digit].value_counts()
@@ -357,23 +550,36 @@ def item_series(entries: pd.DataFrame) -> pd.Series:
     n2 = key2[ok].value_counts()
     mark |= ok & key2.map(n2).fillna(0).ge(cfg["min_prefix"])
     for pattern in cfg.get("title_patterns", []):
-        mark |= cand & plain.str.contains(pattern, regex=True)
+        rx_ = re.compile(pattern)
+        mark |= cand & plain.map(lambda t: bool(rx_.search(t)))
+
+    def taxon_page(t: str) -> bool:
+        m = TAXON_PAGE.match(t)
+        return bool(m) and f"{m.group(1)} {m.group(2)}" in names.species
+
+    page = (cand & ~entries["client"].isin(cfg["taxon_page_exclude_clients"])
+            & entries["title"].map(lambda t: taxon_page(re.sub(r"\s+", " ", plain_title(t)).strip())))
+    n3 = entries.loc[page, "client"].value_counts()
+    mark |= page & entries["client"].map(n3).fillna(0).ge(cfg["taxon_page_min"])
     return mark
 
 
-def aggregate(df: pd.DataFrame, targets) -> pd.DataFrame:
+def aggregate(df: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for _, g in df.groupby("cluster", sort=False):
         recs = g.to_dict("records")
         clients = {r["client"] for r in recs}
         members = {r["doi"] for r in recs}
-        all_targets = set().union(*[targets.get(d, set()) for d in members])
 
         def rank(r):
             is_copy = (r["client"] == "cern.zenodo" and "dryad.dryad" in clients) or (
                 r["client"] in REPUBLISHERS and bool(clients - REPUBLISHERS))
-            is_part = r["doi"] not in all_targets and bool(all_targets & members)
-            return (is_copy, is_part, r["resource_type_general"] != "Collection", str(r["registered"]))
+            # a member that no other record names as its parent ranks after one that is named (versions after
+            # their concept record, parts after their collection)
+            is_part = r["doi"] not in PARENT_DOIS and bool(PARENT_DOIS & members)
+            return (is_copy, is_part, r["doi"] in SUPERSEDED, -version_number(r["client"], r["doi"]),
+                    r["resource_type_general"] != "Collection",
+                    str(r["registered"]))
         rep = min(recs, key=rank)
         best = min(C.BASIS_ORDER.get(r["group_basis"], 9) for r in recs)
         strong = [r for r in recs if C.BASIS_ORDER.get(r["group_basis"], 9) == best]
@@ -384,15 +590,23 @@ def aggregate(df: pd.DataFrame, targets) -> pd.DataFrame:
         conts = [x for x in regions if x in C.CONTINENT_NAMES.values()]
         extent = ("global" if any(r["extent"] == "global" for r in recs) else "multi-continent" if len(conts) > 1
                   else "regional" if regions else "not stated")
-        papers = sorted({norm_doi(x.get("id")) for r in recs for x in r["related"]
+        papers = sorted({norm_doi(x.get("id")).replace(";", "%3B") for r in recs for x in r["related"]
                          if x.get("relation") in D["paper_relations"] and (x.get("id_type") or "").upper() == "DOI"
-                         and not norm_doi(x.get("id")).startswith(tuple(D["data_doi_prefixes"]))} - set(members))
+                         and not norm_doi(x.get("id")).startswith(tuple(D["data_doi_prefixes"]))
+                         and not TRUNCATED_SICI.match(norm_doi(x.get("id")))} - set(members))
         def num(v):
             v = pd.to_numeric(pd.Series(v), errors="coerce")
             return float(v.max()) if v.notna().any() else np.nan
         doi = rep["doi"]
-        if doi in PARENT_OF and PARENT_OF[doi] not in members:
+        if doi in PARENT_OF and PARENT_OF[doi] not in members and PARENT_OF[doi] not in SCREENED_OUT:
             doi = PARENT_OF[doi]
+        # A record of a republisher that is not merged with an original: a copy of an agency dataset (kept, outside the
+        # core set) or social-science data of the archive (removed in main()). Deposits of researchers (openICPSR) are
+        # screened like other repository records unless their title names social-science or economic topics.
+        republished = rep["client"] in REPUBLISHERS and not (clients - REPUBLISHERS)
+        self_deposit = (rep["doi"].startswith(tuple(D["self_deposit_prefixes"]))
+                        and not SELF_DEPOSIT_SOCIAL.search(plain_title(rep["title"] or "")))
+        copy_of_agency = republished and bool(COPY_CREATORS.search("; ".join(str(c) for c in rep["creators"] or [])))
         rows.append({
             "tier": "A_repository", "title": rep["title"], "link": f"https://doi.org/{doi}", "doi": doi,
             "member_dois": ";".join(sorted(members)), "n_records": len(recs),
@@ -404,7 +618,9 @@ def aggregate(df: pd.DataFrame, targets) -> pd.DataFrame:
             "realms": ";".join(sorted({x for r in recs for x in r["realms"]} - {"not stated"}) or ["not stated"]),
             "extent": extent, "regions": ";".join(regions),
             "licence_class": C.licence_class(rep["rights"]), "access_route": access_route(rep["rights"]),
-            "supplement": rep["supplement"], "record_class": rep["record_class"],
+            "supplement": rep["supplement"],
+            "record_class": "republished copy" if copy_of_agency else rep["record_class"],
+            "social_science_archive": republished and not copy_of_agency and not self_deposit,
             "related_paper_dois": ";".join(papers), "sources": "datacite",
             "citations": num([r["citations"] for r in recs]), "views": num([r["views"] for r in recs]),
             "downloads": num([r["downloads"] for r in recs]), "description": rep["description"],
@@ -460,6 +676,11 @@ def miner_entries(doi_map: dict[str, int], names, repo_titles: set[str]) -> tupl
     log_step(src, "remove molecular, biomedical, chemistry, software, remote-sensing and environmental-layer records", n,
              len(m))
     n = len(m)
+    copies = m["title"].map(C.occurrence_copy)
+    objects = (m["title"] + " " + m["data_summary"]).map(lambda t: bool(OBJECT_DESCRIPTIONS.search(t)))
+    m = m[~copies & ~objects]
+    log_step(src, "remove copies of GBIF or OBIS occurrence records and collections of 3D models of objects", n, len(m))
+    n = len(m)
     m = m[~m["data_kind"].isin(BM["miner_excluded_data_kinds"]) & ~m["type"].isin(BM["miner_excluded_types"])]
     log_step(src, "remove LiDAR and point-cloud records and literature reviews", n, len(m))
     n = len(m)
@@ -469,8 +690,14 @@ def miner_entries(doi_map: dict[str, int], names, repo_titles: set[str]) -> tupl
     log_step(src, "keep records naming organisms in title or keywords", n, len(m))
 
     def first_doi(v) -> str:
-        d = norm_doi(str(v).split(";")[0].split("|")[0])
-        return base_doi(d) if IS_DOI.match(d) else ""
+        """First value of a field when it is a DOI. Values are separated by '|' or ';', but the ';2' that ends a SICI
+        DOI is part of the DOI (written as %3B). A fragment (#...) is cut off; a DOI with unbalanced parentheses, a
+        SICI DOI cut before its end or a DOI with thousands separators (10.5281/zenodo.17,474,004) is not used."""
+        d = norm_doi(re.split(r";(?!\d(?:-[0-9a-z])?(?:$|[;|\s]))|\|", str(v))[0]).split("#")[0]
+        if (not IS_DOI.match(d) or d.count("(") != d.count(")") or TRUNCATED_SICI.match(d)
+                or re.search(r"\d,\d{3}", d)):
+            return ""
+        return base_doi(d.replace(";", "%3B"))
 
     m = m.assign(ddoi=m["dataset_doi"].map(first_doi), adoi=m["article_doi"].map(first_doi), rdoi=m["doi"].map(first_doi))
     n = len(m)
@@ -478,16 +705,47 @@ def miner_entries(doi_map: dict[str, int], names, repo_titles: set[str]) -> tupl
             | m["dataset_url"].str.contains(r"gbif\.org/(?:dataset|occurrence)", regex=True))
     m = m[~gbif]
     log_step(src, "remove GBIF datasets and downloads (GBIF listed once)", n, len(m))
+    n = len(m)
+    prefixes = tuple(BM["miner_excluded_doi_prefixes"])
+    client_prefixes = tuple(f"{p}/" for ps in pd.read_csv(ROOT / BM["miner_excluded_client_prefixes"], dtype=str)["prefixes"]
+                            for p in ps.split(";"))
+    screened = [bool({d, r} & SCREENED_OUT) or d.startswith(prefixes) or r.startswith(prefixes)
+                for d, r in zip(m["ddoi"], m["rdoi"])]
+    m = m[[not s for s in screened]]
+    log_step(src, "remove records whose dataset is a DataCite record removed by the screening, a FAIRsharing record "
+                  "or an archaeological record", n, len(m))
+    n = len(m)
+    of_client = [d.startswith(client_prefixes) or r.startswith(client_prefixes) for d, r in zip(m["ddoi"], m["rdoi"])]
+    m = m[[not x for x in of_client]]
+    log_step(src, "remove records whose DOI belongs to an excluded DataCite client (data/curated/"
+                  "excluded_client_prefixes.csv)", n, len(m))
+    n = len(m)
+    same_title = m["title"].map(norm_title).isin(SCREENED_TITLES)
+    m = m[~same_title]
+    log_step(src, "remove records whose normalised title (at least 25 characters) is that of a DataCite record removed "
+                  "as out of scope", n, len(m))
+    n = len(m)
+    hub = m["source"].isin(BM["miner_ml_hub_sources"])
+    hub_text = (m["title"] + " " + m["dataset_url"].str.replace(r"^https?://[^/]+/(datasets/)?", "", regex=True)
+                ).str.replace(r"[-_/.]+", " ", regex=True)
+    junk_rx = re.compile(BM["miner_ml_hub_exclude"], re.I)
+    junk = hub & hub_text.map(lambda t: bool(junk_rx.search(t)))
+    m = m[~junk]
+    log_step(src, "remove machine-learning hub records of tests, benchmarks, language-model data, sequences, synthetic "
+                  "copies, country statistics, robotics, question-answer and chat data, mathematics and text corpora",
+             n, len(m))
     epmc = m["source"] == "europepmc-any"
     shared = m.loc[epmc & (m["ddoi"] != ""), "ddoi"].value_counts()
     reused = epmc & m["ddoi"].isin(shared[shared > 1].index)
     reused_dois = set(m.loc[reused, "ddoi"])
     m.loc[reused, "ddoi"] = ""
-    m = m.assign(all_dois=[dois_in(a, b, c, d) - (reused_dois if ru else set()) for a, b, c, d, ru in
-                           zip(m["doi"], m["dataset_doi"], m["article_doi"], m["dataset_links"], reused)])
+    m = m.assign(all_dois=[(dois_in(a, b, c, d) | landing_dois(u, d)) - (reused_dois if ru else set())
+                           for a, b, c, d, u, ru in
+                           zip(m["doi"], m["dataset_doi"], m["article_doi"], m["dataset_links"], m["dataset_url"], reused)])
     m = m.assign(key=[(ad or rd or norm_title(t)) if ep else (dd or ad or rd or norm_title(t))
                       for dd, ad, rd, t, ep in zip(m["ddoi"], m["adoi"], m["rdoi"], m["title"], epmc)])
-    by_doi = [bool(ds & doi_map.keys()) for ds in m["all_dois"]]
+    base_keys = {base_doi(k) for k in doi_map}
+    by_doi = [bool(ds & doi_map.keys()) or bool({base_doi(d) for d in ds} & base_keys) for ds in m["all_dois"]]
     by_title = [len(nt) >= 25 and nt in repo_titles for nt in m["title"].map(norm_title)]
     m = m.assign(matched=[a or b for a, b in zip(by_doi, by_title)])
     matched_keys = set(m.loc[m["matched"], "key"])
@@ -504,14 +762,16 @@ def miner_entries(doi_map: dict[str, int], names, repo_titles: set[str]) -> tupl
     stats["miner_records_repeating_a_title"] = int(dup_title.sum())
     new = new[~dup_title]
     rows, no_link = [], 0
+    private = re.compile(BM["miner_private_links"], re.I)
+    usable = lambda u: u.startswith("http") and not NON_DATA_LINK.search(u) and not private.search(u)
     for _, r in new.iterrows():
         raw_ds = str(r["dataset_doi"]).split(";")[0].split("|")[0].strip()
-        url = r["dataset_url"] if r["dataset_url"].startswith("http") and not NON_DATA_LINK.search(r["dataset_url"]) else ""
+        url = r["dataset_url"] if usable(r["dataset_url"]) else ""
         link = ((f"https://doi.org/{r['ddoi']}" if r["ddoi"] else "")
                 or url
-                or (raw_ds if raw_ds.startswith("http") and not NON_DATA_LINK.search(raw_ds) else "")
+                or (raw_ds if usable(raw_ds) else "")
                 or (f"https://doi.org/{r['adoi'] or r['rdoi']}" if (r["adoi"] or r["rdoi"]) else "")
-                or (r["oa_url"] if r["oa_url"].startswith("http") else ""))
+                or (r["oa_url"] if r["oa_url"].startswith("http") and not private.search(r["oa_url"]) else ""))
         if not link:
             no_link += 1
             continue
@@ -520,7 +780,9 @@ def miner_entries(doi_map: dict[str, int], names, repo_titles: set[str]) -> tupl
         year = pd.to_numeric(r["publication_year"], errors="coerce")
         rows.append({
             "tier": "A_miner", "title": r["title"], "link": link, "doi": r["ddoi"] or r["adoi"] or r["rdoi"],
-            "member_dois": ";".join(sorted(r["all_dois"])), "n_records": 1,
+            # DOIs linked by the record that the screening removed (inputs such as satellite products) are not members
+            "member_dois": ";".join(sorted(r["all_dois"] - (SCREENED_OUT - {r["ddoi"] or r["adoi"] or r["rdoi"]}))),
+            "n_records": 1,
             "repository": r["dataset_repositories"] or r["repository"] or r["journal"], "publisher": r["journal"],
             "client": "", "year": str(int(year)) if pd.notna(year) else "", "creators": miner_creators(r["authors"]),
             "groups": ";".join(r["groups"]), "group_basis": r["group_basis"], "data_types": ";".join(C.data_types(text)),
@@ -531,7 +793,8 @@ def miner_entries(doi_map: dict[str, int], names, repo_titles: set[str]) -> tupl
                                                                    or SUPPLEMENT_ANYWHERE.search(plain_title(r["title"]))
                                                                    or SUPPLEMENT_END.search(plain_title(r["title"])))
                                                                   and not NOT_SUPPLEMENT.search(plain_title(r["title"]))),
-            "record_class": record_class("", plain_title(r["title"])),
+            "record_class": (ML_PLATFORM if r["source"] in BM["miner_ml_hub_sources"]
+                             else record_class("", plain_title(r["title"]))),
             "related_paper_dois": r["adoi"],
             "sources": f"miner:{r['source']}", "citations": pd.to_numeric(r["cited_by_count"], errors="coerce"),
             "views": np.nan, "downloads": pd.to_numeric(r["download_count"], errors="coerce"),
@@ -735,6 +998,62 @@ def web_entries(cat: pd.DataFrame, doi_map: dict[str, int]) -> tuple[pd.DataFram
     return pd.DataFrame(rec), pd.DataFrame(rows)
 
 
+def entry_ids(cat: pd.DataFrame) -> tuple[list[str], int]:
+    """Entry identifiers kept across releases.
+
+    An entry keeps the identifier of the entry of the previous release (BM['previous_release_ids']) with the same DOI,
+    or with the same link when neither has a DOI; then an entry still without one takes the identifier of a previous
+    entry whose DOI is one of its member DOIs (a merged dataset or another representative record), then that of a
+    previous entry one of whose member DOIs is its DOI or one of its member DOIs (a merged dataset that was split),
+    and a library or web entry takes the identifier of the previous library or web entry with the same name. An
+    identifier is given to one entry only. Other entries are numbered
+    after the highest identifier of the previous release, in catalogue order; identifiers of removed entries are not
+    reused. Returns the identifiers and the number kept from the previous release."""
+    path = ROOT / BM["previous_release_ids"]
+    LINEAGE.append({"output": "(input)", "inputs": BM["previous_release_ids"], "script": "", "sha256": sha256(path)})
+    prev = pd.read_csv(path, dtype=str, keep_default_na=False)
+    key = lambda d, l: norm_doi(d) if d else str(l).strip().lower()
+    by_key, by_name, by_member = {}, {}, {}
+    for i, d, l, t, ms in zip(prev["entry_id"], prev["doi"], prev["link"], prev["title"], prev["member_dois"]):
+        by_key.setdefault(key(d, l), i)
+        for x in (y for y in str(ms).split(";") if y):
+            by_member.setdefault(norm_doi(x), i)
+        if t:
+            by_name.setdefault(norm_name(t), i)
+    top = max(int(x.split("-")[1]) for x in prev["entry_id"])
+    used: set[str] = set()
+    ids: list = [None] * len(cat)
+
+    def take(j: int, i) -> bool:
+        if i and i not in used:
+            ids[j] = i
+            used.add(i)
+            return True
+        return False
+
+    for j, (d, l) in enumerate(zip(cat["doi"].fillna(""), cat["link"].fillna(""))):
+        take(j, by_key.get(key(d, l)))
+    for j, members in enumerate(cat["member_dois"].fillna("")):
+        if ids[j] is None:
+            for d in (x for x in str(members).split(";") if x):
+                if take(j, by_key.get(norm_doi(d))):
+                    break
+    for j, (d, members) in enumerate(zip(cat["doi"].fillna(""), cat["member_dois"].fillna(""))):
+        if ids[j] is None:
+            for x in [d] + [y for y in str(members).split(";") if y]:
+                if x and take(j, by_member.get(norm_doi(x))):
+                    break
+    for j, (tier, title) in enumerate(zip(cat["tier"], cat["title"])):
+        if ids[j] is None and tier in ("B_web", "L_library"):
+            take(j, by_name.get(norm_name(title)))
+    kept = sum(x is not None for x in ids)
+    for j in range(len(ids)):
+        if ids[j] is None:
+            top += 1
+            ids[j] = f"BDC-{top:06d}"
+    return ids, kept
+
+
 def known_issue_flags(cat: pd.DataFrame) -> pd.Series:
     """Documented data problems (data/curated/known_issues.csv) of the datasets an entry links to, by DOI."""
     path = ROOT / BM["known_issues"]
@@ -853,6 +1172,9 @@ def tidy(cat: pd.DataFrame) -> pd.DataFrame:
     cat = cat.copy()
     for col in ("title", "description", "creators", "realms", "groups", "doi", "member_dois"):
         cat[col] = cat[col].fillna("").astype(str).replace("nan", "")
+    # hyphens typed as Unicode dashes (U+2010 to U+2015, U+2212) in links and DOIs
+    for col in ("link", "doi", "member_dois"):
+        cat[col] = cat[col].fillna("").astype(str).map(dashes)
     cat["title"] = cat["title"].map(lambda t: re.sub(r"\s+", " ", C.fix_mojibake(plain_title(t))).strip())
     cat["description"] = cat["description"].map(clean_text)
     cat["creators"] = cat["creators"].map(clean_creators)
@@ -872,8 +1194,17 @@ def tidy(cat: pd.DataFrame) -> pd.DataFrame:
         return ";".join(gs)
 
     cat["groups"] = cat["groups"].map(groups)
-    cat["related_paper_dois"] = [";".join(x for x in str(p).split(";") if x and x != "nan" and x not in set(str(m).split(";")))
-                                 for p, m in zip(cat["related_paper_dois"].fillna(""), cat["member_dois"])]
+    def related(p, m):
+        own = set(str(m).split(";"))
+        out = []
+        for x in str(p).split(";"):
+            d = clean_doi(x)
+            if DOI_SHAPE.match(d) and d not in own and d not in out:
+                out.append(d)
+        return ";".join(out)
+
+    # only DOIs: related identifiers typed as DOIs can hold numbers, placeholders, web addresses or text after the DOI
+    cat["related_paper_dois"] = [related(p, m) for p, m in zip(cat["related_paper_dois"].fillna(""), cat["member_dois"])]
     return cat
 
 
@@ -885,7 +1216,6 @@ def write_outputs(cat, lib_rec, web_rec, stats, species) -> None:
     flow.to_csv(OUT / "flow_table.csv", index=False)
     lib_rec.to_csv(OUT / "coverage_library.csv", index=False)
     web_rec.to_csv(OUT / "coverage_web.csv", index=False)
-    stats["validation_sample_matches_draw"] = int(set(labelling_sample(cat)["entry_id"]) == set(validation_sample(cat)["entry_id"]))
     pd.DataFrame([{"measure": k, "value": v} for k, v in stats.items()]).to_csv(OUT / "benchmark_summary.csv", index=False)
 
     full = cat
@@ -925,21 +1255,8 @@ def write_outputs(cat, lib_rec, web_rec, stats, species) -> None:
                 cat["tier"]).to_csv(OUT / "repository_by_tier.csv")
     pd.crosstab(cat["licence_class"], cat["tier"]).to_csv(OUT / "licence_by_tier.csv")
     pd.crosstab(cat["access_route"], cat["tier"]).to_csv(OUT / "access_by_tier.csv")
-    sample = validation_sample(full)
-    guide = pd.DataFrame({"instruction": [
-        "Label each row from its title, description and, when needed, its link.",
-        "in_scope_Y_N: Y if the entry is a dataset (or data resource) about living organisms; N if it is not data, is remote-sensing or environmental-layer data, molecular (genomes, transcriptomes, microbiomes), clinical, or not about organisms.",
-        "correct_groups_Y_N: Y if the groups column lists the organism groups the dataset covers; otherwise N and write the right groups in correct_group_if_wrong.",
-        "main_data_type: traits, interactions, distribution_ranges, abundance_monitoring, movement_tracking, images_sound, genetic, phylogeny, physiology_behaviour, pathogens_parasites, checklists_taxonomy, or other.",
-        "remote_sensing_Y_N: Y if the dataset is mainly satellite, airborne, drone or environmental-layer data.",
-        "duplicate_of_entry_id: the entry_id of another catalogue entry that is the same dataset, if you notice one.",
-    ]})
-    with pd.ExcelWriter(OUT / "labelling_sample.xlsx", engine="openpyxl") as xw:
-        guide.to_excel(xw, sheet_name="instructions", index=False)
-        sample.to_excel(xw, sheet_name="sample", index=False)
-    for p in [der / "catalogue.csv.gz", OUT / "labelling_sample.xlsx"]:
-        LINEAGE.append({"output": str(p.relative_to(ROOT)), "inputs": "see above", "script": "src/build_full.py",
-                        "sha256": sha256(p)})
+    LINEAGE.append({"output": "data/derived/catalogue.csv.gz", "inputs": "see above", "script": "src/build_full.py",
+                    "sha256": sha256(der / "catalogue.csv.gz")})
     pd.DataFrame(LINEAGE).assign(date=TODAY).to_csv(ROOT / "logs" / "data_lineage_full.csv", index=False)
     audit = ["# Data audit (full catalogue)", "", f"Run date: {TODAY}", "",
              "| source | step | in | out | removed | note |", "|---|---|---|---|---|---|"]
@@ -959,11 +1276,22 @@ def main() -> None:
     species = pd.read_csv(ROOT / "data" / "derived" / "species_per_group.csv")
     raw = read_datacite(names)
     log_step("DataCite", "records about organisms after exclusions", len(raw), len(raw))
-    clustered, targets = cluster(raw)
-    entries = aggregate(clustered, targets)
-    series = item_series(entries)
-    entries.loc[series, "record_class"] = "item series"
+    clustered = cluster(raw)
+    entries = aggregate(clustered)
     log_step("DataCite", "merge versions, copies, parts and identical titles", len(raw), len(entries))
+    n = len(entries)
+    social = entries["social_science_archive"].astype(bool)
+    for members, client, title in zip(entries.loc[social, "member_dois"], entries.loc[social, "client"],
+                                      entries.loc[social, "title"]):
+        for d in str(members).split(";"):
+            if d:
+                screen_out({"doi": d, "client": client, "title": title}, "social-science records of a republisher")
+    note = {"A_repository": int(social.sum()), "A_repository records": int(entries.loc[social, "n_records"].sum())}
+    entries = entries[~social].drop(columns="social_science_archive").reset_index(drop=True)
+    log_step("DataCite", "remove social-science records of an archive that republishes datasets (copies of agency "
+                         "datasets are kept)", n, len(entries), str(note))
+    series = item_series(entries, names)
+    entries.loc[series, "record_class"] = "item series"
     del raw, clustered
     cat = entries
     doi_map = build_doi_map(cat)
@@ -998,6 +1326,10 @@ def main() -> None:
     cat = tidy(cat)
     untitled = cat["title"].str.strip() == ""
     gone = cat.loc[untitled]
+    for _, e in gone[gone["tier"] == "A_repository"].iterrows():
+        for d in e["member_dois"].split(";"):
+            if d:
+                SCREEN_LOG.append((d, e["client"], "record without a title", ""))
     dropped = gone["tier"].value_counts().to_dict()
     dropped["A_repository records"] = int(pd.to_numeric(gone.loc[gone["tier"] == "A_repository", "n_records"]).sum())
     log_step("all tiers", "remove entries without a title", len(cat), int((~untitled).sum()), str(dropped))
@@ -1019,7 +1351,8 @@ def main() -> None:
                   "web_resources_out_of_scope": int((web_rec["outcome"] == "out of scope").sum()),
                   "web_resources_already_entries": int((web_rec["outcome"] == "already an entry").sum()),
                   "web_resources_added": int((web_rec["outcome"] == "added").sum())})
-    cat.insert(0, "entry_id", [f"BDC-{i:06d}" for i in range(1, len(cat) + 1)])
+    ids, stats["entry_ids_kept_from_previous_release"] = entry_ids(cat)
+    cat.insert(0, "entry_id", ids)
     cat["known_issue"] = known_issue_flags(cat)
     yr = pd.to_numeric(cat["year"], errors="coerce")
     cat["year_flag"] = np.where((yr > CFG["release_year"]) | (yr < 1700), "implausible year", "")
@@ -1033,12 +1366,27 @@ def main() -> None:
     stats["station_series"] = int((cat["record_class"] == "station series").sum())
     stats["fossil_site_records"] = int((cat["record_class"] == "fossil site record").sum())
     stats["item_series"] = int((cat["record_class"] == "item series").sum())
+    stats["republished_copies"] = int((cat["record_class"] == "republished copy").sum())
+    stats["machine_learning_platform_records"] = int((cat["record_class"] == ML_PLATFORM).sum())
     stats["subject_only_entries"] = int(((cat["group_basis"] == "subjects") & (cat["record_class"] == "dataset")).sum())
     stats["supplements_outside_core"] = int((cat["supplement"].astype(bool) & (cat["record_class"] == "dataset")
                                              & (cat["group_basis"] != "subjects")).sum())
     stats["implausible_years"] = int((cat["year_flag"] != "").sum())
     stats["entries_total"] = len(cat)
+    log = pd.DataFrame(SCREEN_LOG, columns=["doi", "client", "reason", "title"]).drop_duplicates("doi")
+    # Records that named no organism group but were listed through the scidata_miner tier (whose keywords name one)
+    # are catalogue members, not removed records.
+    listed = {norm_doi(x) for d, ms in zip(cat["doi"].fillna(""), cat["member_dois"].fillna(""))
+              for x in [d] + str(ms).split(";") if x and x != "nan"}
+    relisted = log["doi"].map(norm_doi).isin(listed)
+    stats["screened_records_listed_through_other_sources"] = int(relisted.sum())
+    log = log[~relisted]
+    log.to_csv(ROOT / "data" / "derived" / "screened_out.csv.gz", index=False, encoding="utf-8",
+               compression={"method": "gzip", "mtime": 0})
+    stats["harvested_records_screened_out"] = len(log)
     write_outputs(cat, lib_rec, web_rec, stats, species)
+    log["reason"].value_counts().rename_axis("reason").reset_index(name="records").to_csv(
+        OUT / "screened_out_by_reason.csv", index=False)
     print("entries by tier:", cat["tier"].value_counts().to_dict(), flush=True)
     print("benchmarks:", stats, flush=True)
 

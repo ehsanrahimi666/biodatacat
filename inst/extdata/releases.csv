@@ -1,2 +1,3 @@
 version,date,doi,url,file,bytes,md5,entries,core_entries
 1.0.0,2026-12-14,10.5281/zenodo.25124249,https://zenodo.org/records/25124249/files/catalogue.csv.gz?download=1,catalogue.csv.gz,61264813,dd8616ea2b46b50640cab83c44997105,372755,147917
+1.0.1,2026-12-19,10.5281/zenodo.25175188,https://zenodo.org/records/25175188/files/catalogue.csv.gz?download=1,catalogue.csv.gz,60306255,2dadcc6b1167705ef007a23626f89faa,362018,140778

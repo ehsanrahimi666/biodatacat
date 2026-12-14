@@ -24,7 +24,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "output" / "full"
 FIG = ROOT / "output" / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
-mpl.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7.5, "axes.spines.top": False,
+# Arial (or Liberation Sans, which has the same metrics), as the journal asks; DejaVu Sans supplies missing glyphs
+_INSTALLED = {f.name for f in mpl.font_manager.fontManager.ttflist}
+mpl.rcParams.update({"font.family": [f for f in ("Arial", "Liberation Sans") if f in _INSTALLED] + ["DejaVu Sans"],
+                     "font.size": 7.5, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.linewidth": 0.5, "xtick.major.width": 0.5,
                      "ytick.major.width": 0.5, "savefig.facecolor": "white", "figure.facecolor": "white"})
 MM = 1 / 25.4
@@ -70,31 +73,51 @@ def fig_workflow(flow: pd.DataFrame, bench: dict) -> None:
     kept = int(dc.loc[dc["step"] == "records about organisms after exclusions", "out"].iloc[0])
     merged = int(dc.loc[dc["step"] == "merge versions, copies, parts and identical titles", "out"].iloc[0])
     layers = excluded.get("remote sensing", 0) + excluded.get("environmental layer", 0) + excluded.get("paleoclimate proxy", 0)
+    first = (val("specimen-level or excluded client") + val("3D models, scans and photographs of museum objects")
+             + val("published through a GBIF IPT") + val("theses, reports and other text records") + val("occurrence download")
+             + val("copies of GBIF or OBIS occurrence records"))
+    shown = (first + layers + val("file of a dataset excluded by its title") + val("version of a dataset excluded by its title")
+             + val("no organism group in title or subjects")
+             + sum(excluded.get(k, 0) for k in ("molecular", "collector attribution", "biomedical", "chemistry", "astronomy",
+                                                 "software", "engineering", "spam")))
+    removed =int(pd.to_numeric(dc.loc[~dc["step"].isin(["harvested", "duplicate DOI across partitions",
+                                                          "records about organisms after exclusions",
+                                                          "merge versions, copies, parts and identical titles"])
+                                       & ~dc["step"].str.startswith("remove "), "removed"]).sum())
+    if shown != removed:
+        raise ValueError(f"Figure 1 shows {shown} removed DataCite records; the flow table removes {removed}")
+    social = val("remove social-science records of an archive that republishes datasets (copies of agency datasets are kept)")
+    untitled = val("remove entries without a title")
+    shared = val("remove entries that share a DOI with an earlier entry")
     stage = {0: "#e3eef0", 1: "#f6ead6", 2: "#ece4f3", 3: "#e2efe0", 4: "#f5e1e5"}
     boxes = {
         "dc": (0, 2.35, "DataCite records", [f"{val('harvested'):,} dataset DOIs", "group named in title", "or subjects"]),
-        "miner": (0, 1.25, "scidata_miner", ["data journals,", "repositories and", "papers with data",
-                                             f"{bench['miner_records_about_organisms']:,.0f} datasets about", "organisms"]),
+        "miner": (0, 1.25, "scidata_miner", ["data journals,", "repositories and", "papers with data;",
+                                             "same screening rules:", f"{bench['miner_records_about_organisms']:,.0f} datasets about",
+                                             "organisms"]),
         "lib": (0, 0.3, "Library and web", [f"{bench['library_seeds']:.0f} library datasets",
                                             f"{bench['web_resources']:.0f} web resources"]),
-        "excl": (1, 2.0, "Exclusions", ["clients, IPT, theses,",
-                                        f"downloads {val('specimen-level or excluded client') + val('published through a GBIF IPT') + val('theses, reports and other text records') + val('occurrence download'):,}",
+        "excl": (1, 1.95, "Exclusions", ["clients, uploaders,",
+                                        "IPT, theses,",
+                                        f"downloads, copies {first:,}",
                                         f"molecular {excluded.get('molecular', 0):,}",
                                         f"collector lists {excluded.get('collector attribution', 0):,}",
                                         "medical,",
                                         f"chemistry {excluded.get('biomedical', 0) + excluded.get('chemistry', 0):,}",
+                                        f"astronomy {excluded.get('astronomy', 0):,}",
                                         "code, engineering,",
                                         f"spam {excluded.get('software', 0) + excluded.get('engineering', 0) + excluded.get('spam', 0):,}",
                                         "imagery, layers,",
                                         f"proxies {layers:,}",
-                                        "files of excluded",
-                                        f"datasets {val('file of a dataset excluded by its title'):,}"]),
+                                        "files, versions of",
+                                        f"excluded {val('file of a dataset excluded by its title') + val('version of a dataset excluded by its title'):,}"]),
         "cls": (2, 2.35, "Classification", ["groups (common names,", "GBIF Backbone species)",
                                             f"no group {val('no organism group in title or subjects'):,}",
                                             f"{kept:,} records kept"]),
-        "merge": (3, 2.35, "Merging", ["versions, copies, parts", "and identical titles", f"{merged:,} entries"]),
+        "merge": (3, 2.35, "Merging", ["versions, copies, parts", "and identical titles", f"{merged:,} entries",
+                                       f"social-science entries {social:,}"]),
         "match": (3, 0.8, "Matching", ["by DOI and name", f"{bench['miner_entries_final']:,.0f} harvested entries",
-                                       "library, web entries"]),
+                                       "library, web entries", f"shared DOI {shared:,}, untitled {untitled:,}"]),
         "cat": (4, 2.35, "Catalogue", [f"{bench['entries_total']:,.0f} entries", f"core set {bench['core_entries']:,.0f}",
                                        f"flagged {bench['entries_total'] - bench['core_entries']:,.0f}"]),
         "pkg": (4, 0.8, "biodatacat", ["R package: search,", "filter, count, cite,", "live DataCite search"]),
@@ -115,10 +138,10 @@ def fig_workflow(flow: pd.DataFrame, bench: dict) -> None:
         ax.text(col + 0.5, y + h / 2 - 0.26, "\n".join(lines), ha="center", va="top", fontsize=5.1, linespacing=1.35)
         geom[key] = (x0, y, h)
 
-    def arrow(a, b, side_a="right", side_b="left", dy_a=0.0):
+    def arrow(a, b, side_a="right", side_b="left", dy_a=0.0, dy_b=0.0):
         (xa, ya, ha), (xb, yb, hb) = geom[a], geom[b]
         pa = {"right": (xa + 0.9, ya + dy_a), "bottom": (xa + 0.45, ya - ha / 2), "top": (xa + 0.45, ya + ha / 2)}[side_a]
-        pb = {"left": (xb, yb), "top": (xb + 0.45, yb + hb / 2), "bottom": (xb + 0.45, yb - hb / 2)}[side_b]
+        pb = {"left": (xb, yb + dy_b), "top": (xb + 0.45, yb + hb / 2), "bottom": (xb + 0.45, yb - hb / 2)}[side_b]
         ax.add_patch(FancyArrowPatch(pa, pb, arrowstyle="-|>", mutation_scale=6, lw=0.6, color="#555555",
                                      shrinkA=1, shrinkB=1))
     arrow("dc", "excl")
@@ -126,7 +149,8 @@ def fig_workflow(flow: pd.DataFrame, bench: dict) -> None:
     arrow("cls", "merge")
     arrow("merge", "cat")
     arrow("merge", "match", "bottom", "top")
-    arrow("miner", "match", dy_a=-0.3)  # below the Exclusions box
+    arrow("miner", "excl", dy_b=geom["miner"][1] - geom["excl"][1])  # scidata_miner records pass the same screening
+    arrow("excl", "match", dy_a=geom["match"][1] + 0.15 - geom["excl"][1], dy_b=0.15)  # and go to matching
     arrow("lib", "match")
     arrow("match", "cat", "right", "left")
     arrow("cat", "pkg", "bottom", "top")
@@ -142,7 +166,7 @@ def fig_gaps(gap: pd.DataFrame) -> None:
     for yi, v in zip(y, g["entries"]):
         axes[0].text(v, yi, f" {v:,}", va="center", fontsize=6)
     axes[0].set_yticks(y, [LABELS[x] for x in g["group"]])
-    axes[0].set_xlabel("Catalogue entries")
+    axes[0].set_xlabel("Core-set entries")
     axes[0].set_xlim(0, g["entries"].max() * 1.28)
     thousands(axes[0])
     panel(axes[0], "a", "Entries per group")
@@ -178,7 +202,7 @@ def fig_types(gt: pd.DataFrame) -> None:
     ax.spines[:].set_visible(False)
     ax.tick_params(length=0)
     cb = fig.colorbar(im, ax=ax, orientation="horizontal", fraction=0.04, pad=0.04, aspect=40)
-    cb.set_label("Catalogue entries (log10 of count + 1)")
+    cb.set_label("Core-set entries (log10 of count + 1)")
     save(fig, "fig3_group_by_type")
 
 
@@ -212,7 +236,7 @@ def fig_geography(cont: pd.DataFrame, realm: pd.DataFrame) -> None:
     ax2.set_yticks(range(len(order)), order.index)
     ax2.set_xlim(0, order.max() * 1.4)
     thousands(ax2, n=3)
-    ax2.set_xlabel("Catalogue entries")
+    ax2.set_xlabel("Core-set entries")
     panel(ax2, "b", "Continents named")
     ax3 = fig.add_subplot(bottom[0, 1])
     r = realm.set_index("group")

@@ -1,4 +1,5 @@
-cat_data <- suppressMessages(bd_catalogue())
+example_file <- system.file("extdata", "catalogue_example.csv.gz", package = "biodatacat")
+cat_data <- bd_catalogue(example_file)
 
 test_that("the bundled example catalogue loads with the expected columns", {
   expect_gt(nrow(cat_data), 1000)
@@ -31,9 +32,13 @@ test_that("results are ranked", {
   expect_false(is.unsorted(b$rank))
 })
 
-test_that("unknown group names fall back to text search", {
+test_that("free text requires every word, and quoted phrases as written", {
   x <- bd_search("pollination network", data = cat_data)
-  expect_true(all(grepl("pollination network", paste(x$title, x$description), ignore.case = TRUE)))
+  txt <- paste(x$title, x$description)
+  expect_true(all(grepl("\\bpollination\\b", txt, ignore.case = TRUE) & grepl("\\bnetworks?\\b", txt, ignore.case = TRUE)))
+  y <- bd_search('"pollination network"', data = cat_data)
+  expect_lte(nrow(y), nrow(x))
+  expect_true(all(grepl("pollination[ -]+networks?", paste(y$title, y$description), ignore.case = TRUE)))
 })
 
 test_that("filters narrow the results", {
@@ -42,7 +47,7 @@ test_that("filters narrow the results", {
   expect_lte(nrow(m), nrow(f))
   expect_true(all(grepl("marine", m$realms, fixed = TRUE)))
   expect_false(any(m$supplement))
-  expect_error(bd_filter(f, years = 2020), "length 2")
+  expect_error(bd_filter(f, years = 2020), "two numbers")
 })
 
 test_that("the core filter keeps core entries only and extracts rank last", {
@@ -58,7 +63,7 @@ test_that("counts split multi-valued columns", {
   n <- bd_count(cat_data, "realms")
   expect_true(all(c("realms", "entries") %in% names(n)))
   expect_false(is.unsorted(rev(n$entries)))
-  expect_error(bd_count(cat_data, "nonexistent"), "not found")
+  expect_error(bd_count(cat_data, "nonexistent"), "nonexistent")
 })
 
 test_that("citations are written in RIS and BibTeX", {
@@ -122,6 +127,7 @@ test_that("a release can be registered from a local file", {
   path <- bd_set_catalogue(src)
   expect_true(file.exists(path))
   expect_equal(nrow(bd_catalogue()), nrow(cat_data))
+  expect_identical(bd_catalogue()$entry_id, cat_data$entry_id)
   stamp <- readLines(file.path(dirname(path), "release.txt"))
   expect_identical(stamp[1], unname(tools::md5sum(path)))
   expect_identical(stamp[2], "registered copy")
@@ -144,9 +150,9 @@ test_that("names covering several groups return all of them without related grou
   expect_true(any(grepl("fishes", v$groups, fixed = TRUE)))
 })
 
-test_that("free text is matched literally unless regex = TRUE", {
-  expect_silent(x <- bd_search("pollen (load", data = cat_data))
-  expect_true(all(grepl("pollen (load", tolower(paste(x$title, x$description)), fixed = TRUE)))
+test_that("special characters in free text are matched literally unless regex = TRUE", {
+  expect_no_error(x <- suppressMessages(bd_search("pollen (load", data = cat_data)))
+  expect_true(all(grepl("(load", tolower(paste(x$title, x$description)), fixed = TRUE)))
   y <- bd_search("pollination netw.rk", data = cat_data, regex = TRUE)
   expect_true(all(grepl("pollination netw.rk", paste(y$title, y$description), ignore.case = TRUE)))
 })

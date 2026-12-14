@@ -6,7 +6,7 @@ labeller's decisions. Labels are kept in the browser while working and exported 
 that src/validation_summary.py reads.
 Inputs
     output/full/labelling_sample.xlsx (sheet "sample"), data/derived/catalogue.csv.gz (DOIs of the entries),
-    config/catalogue.yaml (group and data-type names)
+    config/catalogue.yaml (scope definition, group and data-type names)
 Outputs
     output/full/validation_sample.html
 Run
@@ -14,6 +14,7 @@ Run
 """
 import json
 import pathlib
+from html import escape as html_escape
 
 import pandas as pd
 import yaml
@@ -92,10 +93,7 @@ main > * { min-width:0; }
   <button id="export" class="primary">Export CSV</button>
   <label class="meta" style="cursor:pointer">Import CSV <input type="file" id="import" accept=".csv" class="hidden"></label>
 </header>
-<div class="help"><b>Question 1, in scope:</b> does the record hold data about living organisms, such as species records,
-counts, traits, interactions, tracks, or images and sounds of organisms? Answer <b>No (X)</b> for astronomy, physics,
-chemistry, geology, weather and climate, soil or water chemistry, human or veterinary medicine, gene, RNA or protein lab
-studies, software, bibliographies, and records without data. Use <b>Unsure (3)</b> when you cannot decide. The title and description are often enough; open the page
+<div class="help"><b>Question 1, in scope:</b> is the record in scope by this definition? __SCOPE__ Press <b>X</b> to mark a record out of scope and move on. Use <b>Unsure (3)</b> when you cannot decide. The title and description are often enough; open the page
 (O) when they are not. <b>Question 2, groups:</b> do the coloured group labels match the organisms in the data?
 Press <b>A</b> only when both answers are yes. Your answers stay in this browser; click <b>Export CSV</b> at the end
 and send the file.</div>
@@ -113,7 +111,8 @@ and send the file.</div>
 const DATA = __DATA__;
 const GROUPS = __GROUPS__;
 const TYPES = __TYPES__;
-const REASONS = ["not data", "remote sensing or environmental layer", "molecular", "clinical or medical",
+const REASONS = ["not data", "GBIF or OBIS occurrence records", "single specimen, strain or result table",
+                 "remote sensing or environmental layer", "molecular", "clinical, laboratory-animal or chemistry",
                  "not about organisms", "duplicate", "other"];
 const KEY = "bdc-validation-sample-v3";
 let labels = {}; let idx = 0; let order = DATA.map((d, i) => i);
@@ -297,7 +296,8 @@ def main() -> None:
     cfg = yaml.safe_load((ROOT / "config" / "catalogue.yaml").read_text(encoding="utf-8"))
     types = list(cfg["classification"]["data_type_patterns"].keys())
     html = (PAGE.replace("__DATA__", json.dumps(data, ensure_ascii=False))
-            .replace("__GROUPS__", json.dumps(GROUPS)).replace("__TYPES__", json.dumps(types)))
+            .replace("__GROUPS__", json.dumps(GROUPS)).replace("__TYPES__", json.dumps(types))
+            .replace("__SCOPE__", html_escape(" ".join(cfg["scope"]["definition"].split()))))
     out = ROOT / "output" / "full" / "validation_sample.html"
     out.write_text(html, encoding="utf-8")
     print(f"written: {out} ({len(data)} entries, {out.stat().st_size / 1e3:.0f} kB)")

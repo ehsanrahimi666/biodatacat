@@ -8,7 +8,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-8401-472X"
   - family-names: Jung
     given-names: Chuleui
-version: 0.1.0
+version: 0.2.0
 license: MIT
 repository-code: "https://github.com/ehsanrahimi666/biodatacat"
 url: "https://ehsanrahimi666.github.io/biodatacat/"
@@ -31,7 +31,7 @@ references:
         given-names: Ehsan
       - family-names: Jung
         given-names: Chuleui
-    version: 1.0.0
-    doi: 10.5281/zenodo.25124249
+    version: 1.0.1
+    doi: 10.5281/zenodo.25175188
     publisher:
       name: Zenodo

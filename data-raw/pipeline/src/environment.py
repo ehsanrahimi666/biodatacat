@@ -20,7 +20,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PACKAGES = ["numpy", "pandas", "PyYAML", "openpyxl", "requests", "pycountry", "pycountry-convert", "geopandas",
             "shapely", "pyogrio", "matplotlib", "python-docx"]
-R_PACKAGES = ["jsonlite", "testthat", "biodatacat"]
+R_PACKAGES = ["jsonlite", "curl", "testthat", "knitr", "rmarkdown", "shiny", "biodatacat"]
 
 
 def main() -> None:

@@ -62,14 +62,19 @@ bd_set_catalogue <- function(source) {
   invisible(dest)
 }
 
-#' Taxon group names understood by the search
+#' Names understood by the search
 #'
-#' Common and scientific group names (aliases) mapped to the catalogue's
-#' groups (several groups separated by "|" for names such as "vertebrates"),
+#' Common and scientific names of taxon groups, parts of groups and topics
+#' (aliases) mapped to the catalogue's groups (several groups separated by "|"
+#' for names such as "vertebrates"; "*" for topics searched in all entries),
 #' with the related groups included when `related = TRUE` in [bd_search()],
-#' and text patterns for species.
+#' text patterns for single species (`pattern`) and text patterns that narrow a
+#' group to the entries mentioning a part of it (`narrow`), such as seabirds
+#' among birds. Patterns are Perl-compatible regular expressions matched
+#' without regard to case against titles and descriptions.
 #'
-#' @return A data frame with columns `alias`, `group`, `related` and `pattern`.
+#' @return A data frame with columns `alias`, `group`, `related`, `pattern` and
+#'   `narrow`.
 #' @examples
 #' head(bd_groups())
 #' @export

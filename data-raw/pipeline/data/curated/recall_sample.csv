@@ -1,0 +1,565 @@
+doi,client,reason,title,stratum
+10.17044/scilifelab.30042580.v1,snd.bils,copy of GBIF or OBIS records,"Swedish Fungal Occurrence Records (1975–March 2024, filtered from GBIF)",copy of GBIF or OBIS records
+10.25573/serc.22361548.v1,si.figshare,copy of GBIF or OBIS records,GBIF derived dataset,copy of GBIF or OBIS records
+10.5281/zenodo.10214007,cern.zenodo,copy of GBIF or OBIS records,Occurrence data for different plant groups in southern Africa (from GBIF),copy of GBIF or OBIS records
+10.5281/zenodo.17038400,cern.zenodo,copy of GBIF or OBIS records,Cleaned GBIF occurrence dataset forTaiwan Island's butterflies,copy of GBIF or OBIS records
+10.5281/zenodo.17397921,cern.zenodo,copy of GBIF or OBIS records,Derived GBIF Dataset: Unstructured community science data reveal constriction of breeding distribution for a common montane bird across the Fennoscandian peninsula,copy of GBIF or OBIS records
+10.5281/zenodo.17424331,cern.zenodo,copy of GBIF or OBIS records,Source data for Figure 1b: Derived dataset combining and filtering six GBIF occurrence datasets for Humulus species,copy of GBIF or OBIS records
+10.5281/zenodo.18024478,cern.zenodo,copy of GBIF or OBIS records,obistherm - OBIS occurrence data matched with monthly sea temperature,copy of GBIF or OBIS records
+10.5281/zenodo.22729618,cern.zenodo,copy of GBIF or OBIS records,Global OBIS occurrence records restricted to marine locations,copy of GBIF or OBIS records
+10.5281/zenodo.22746794,cern.zenodo,copy of GBIF or OBIS records,Global curated OBIS marine occurrence dataset.,copy of GBIF or OBIS records
+10.5281/zenodo.3484205,cern.zenodo,copy of GBIF or OBIS records,"A biodiversity dataset graph: GBIF, iDigBio, BioCASe",copy of GBIF or OBIS records
+10.5281/zenodo.7651831,cern.zenodo,copy of GBIF or OBIS records,"A biodiversity dataset graph: GBIF, iDigBio, BioCASe hash://sha256/450deb8ed9092ac9b2f0f31d3dcf4e2b9be003c460df63dd6463d252bff37b55 hash://md5/898a9c02bedccaea5434ee4c6d64b7a2",copy of GBIF or OBIS records
+10.5281/zenodo.8367244,cern.zenodo,copy of GBIF or OBIS records,Occurrence data download from GBIF for 115 tree species in Burundi,copy of GBIF or OBIS records
+10.6084/m9.figshare.25849084.v1,figshare.ars,copy of GBIF or OBIS records,Parsed GBIF global plant occurrence data 1.0,copy of GBIF or OBIS records
+10.6084/m9.figshare.29435513,figshare.ars,copy of GBIF or OBIS records,GBIF derived dataset for 20 Commericially important tree species of Cameroon,copy of GBIF or OBIS records
+10.6084/m9.figshare.5268058.v1,figshare.ars,copy of GBIF or OBIS records,Data - Worldclim and GBIF,copy of GBIF or OBIS records
+10.60893/figshare.bip.c.8580758,aip.figshare,excluded client,Surface protrusions of the microstructured lizard skin may reduce evaporation intensity: Numerical modelling approach,excluded client | aip.figshare
+10.60893/figshare.jcp.c.7512516,aip.figshare,excluded client,Properties of a trapped multiple-species bosonic mixture at the infinite-particle-number limit: A solvable model,excluded client | aip.figshare
+10.60893/figshare.jcp.c.8263852,aip.figshare,excluded client,A computational investigation on the counterion-aided thermal and photo isomerizations of potassium ion-coordinated butterfly crown ether,excluded client | aip.figshare
+10.60893/figshare.jcp.c.8301634.v1,aip.figshare,excluded client,Shedding light on reactive sulfur species coordination to metmyoglobin by QM-MM TD-DFT simulations,excluded client | aip.figshare
+10.60893/figshare.pof.c.7373518.v1,aip.figshare,excluded client,Rapid flow field prediction in patterned baleen membranes of balaenid whales during filter feeding by deep learning,excluded client | aip.figshare
+10.60893/figshare.pof.c.7557522.v1,aip.figshare,excluded client,Impact of protein sources on the functionality of plant-based cheeses formulated with saturated and unsaturated fat,excluded client | aip.figshare
+10.60893/figshare.pof.c.8326041.v1,aip.figshare,excluded client,Canopy effects on aerodynamic characteristics and wind-induced response of trees using one-way fluid structure interaction simulation,excluded client | aip.figshare
+10.60893/figshare.pof.c.8526768,aip.figshare,excluded client,Gait-Dependent Control Strategies and Wave Propagation Mechanisms of Fish in Complex Flows,excluded client | aip.figshare
+10.60893/figshare.pof.c.8829640.v1,aip.figshare,excluded client,Fin-Attitude-Flow Coupling in Cross-Medium Motion of a Biomimetic Shark Vehicle with Deflectable Fins,excluded client | aip.figshare
+10.60893/figshare.rsi.c.7509387,aip.figshare,excluded client,Development of soft x-ray absorption spectroscopy technique with simultaneous measurement in electron- and fluorescence-yield modes from high vacuum to ambient pressure for observation of surface adsorbed species,excluded client | aip.figshare
+10.48512/xcv8489382,asu.tdar,excluded client,"NMCRIS Number 126690, Photo Logs",excluded client | asu.tdar
+10.48512/xcv8490841,asu.tdar,excluded client,"Agua Fria Energy Storage Project in Peoria, Arizona",excluded client | asu.tdar
+10.48512/xcv8521522,asu.tdar,excluded client,"Phase II NRHP Archaeological Evaluation of 10 Sites (8BY00091, 8BY01386, 8BY01387, 8BY01496, 8BY01696, 8BY01698, 8BY01699, 8BY01701, 8BY01811, and 8BY01918) Tyndall Air Force Base, Bay County, Florida",excluded client | asu.tdar
+10.6067/xcv8453377,asu.tdar,excluded client,The Goodman Point Archaeological Project: Community Testing--Rain Ridge,excluded client | asu.tdar
+10.6067/xcv8457834,asu.tdar,excluded client,Feature_Photos_Log.csv,excluded client | asu.tdar
+10.6067/xcv84f1p6z,asu.tdar,excluded client,Modification coding sheet for Crow Canyon Archaeological Center fauna through 2008,excluded client | asu.tdar
+10.6067/xcv8571cxc,asu.tdar,excluded client,Rowe Pueblo Fauna,excluded client | asu.tdar
+10.6067/xcv89g5ptc,asu.tdar,excluded client,Cline Terrace Mound Data: Shell Taxa from All Contexts,excluded client | asu.tdar
+10.6067/xcv8cc12m9,asu.tdar,excluded client,"Coding sheet for Portion1 (Modoc Rock Shelter, IL (11R5)-1984 Main Trench 1/4"" Vertebrate dataset)",excluded client | asu.tdar
+10.6067/xcv8gh9kjw,asu.tdar,excluded client,"Coding sheet for Element (Little Freeman Cave(23PU565)- Fauna dataset-1/16"" Flot)",excluded client | asu.tdar
+10.5284/1000094,bl.ads,excluded client,Quantifying the Functional Utility of Handaxe Symmetry: An Experimental Butchery Approach,excluded client | bl.ads
+10.5284/1000285,bl.ads,excluded client,Scotland's First Settlers,excluded client | bl.ads
+10.5284/1000404,bl.ads,excluded client,York Archaeological Trust Fascicules,excluded client | bl.ads
+10.5284/1045781,bl.ads,excluded client,"Catesby Business Park, Balby Carr, Doncaster, South Yorkshire. Archaeological Excavation",excluded client | bl.ads
+10.5284/1102093,bl.ads,excluded client,"Digital Archive from an Archaeological Watching Brief at Lazencroft Farm, Leeds, March 2022",excluded client | bl.ads
+10.5284/1103189,bl.ads,excluded client,"Images from an Archaeological Evaluation at 17 Walnut Tree Road, Pirton, Hertfordshire 2018",excluded client | bl.ads
+10.5284/1122125,bl.ads,excluded client,"Land West of Ferry Road, Felixstowe",excluded client | bl.ads
+10.5284/1124344,bl.ads,excluded client,"Data from an Trial Trenching at Park Lane, Balsall Common, Berkswell, Metropolitan Borough of Solihull, West Midlands 2018-2023 (HS2 Phase One)",excluded client | bl.ads
+10.5284/1129173,bl.ads,excluded client,"Digital Archive for an Archaeological Watching Brief at the Cirencester Rugby Club, the Whiteway, Cirencester, Gloucestershire",excluded client | bl.ads
+10.5284/1144176,bl.ads,excluded client,"Digital Archive from Archaeological Evaluation and Excavation Work at Gateway Peterborough, Plots 400 and 210, Great Haddon, Peterborough, 2018 to 2019",excluded client | bl.ads
+10.22002/0bkc1-b8485,caltech.data,excluded client,E_coli_EPEC_8730,excluded client | caltech.data
+10.22002/1x6k2-dmt39,caltech.data,excluded client,M. xanthus PilY1.3-sfGFP,excluded client | caltech.data
+10.22002/5490x-sz572,caltech.data,excluded client,Legionella delta DotO,excluded client | caltech.data
+10.22002/abb87-q7770,caltech.data,excluded client,Hpylori_dFliF_FISE,excluded client | caltech.data
+10.22002/bpgyj-xdr68,caltech.data,excluded client,Myxococcus xanthus JK328,excluded client | caltech.data
+10.22002/fav1r-hv450,caltech.data,excluded client,HeLa cells expressing TRIM5α-YFP,excluded client | caltech.data
+10.22002/h16nn-d6t47,caltech.data,excluded client,minicell typeV CDI+WT,excluded client | caltech.data
+10.22002/mxr0k-w4y61,caltech.data,excluded client,JV9298,excluded client | caltech.data
+10.22002/t95kt-5mh25,caltech.data,excluded client,PEG 4E,excluded client | caltech.data
+10.22002/x3qgx-nsp89,caltech.data,excluded client,P. gingivalis wild type,excluded client | caltech.data
+10.5524/101164,cngb.gigadb,excluded client,"Image data of Nanmaohu Park vascular plant specimen, RL0101",excluded client | cngb.gigadb
+10.5524/101182,cngb.gigadb,excluded client,"Genomic data of Nanmaohu Park vascular plant specimen, RL0119",excluded client | cngb.gigadb
+10.5524/101418,cngb.gigadb,excluded client,"Image data of Nanmaohu Park vascular plant specimen, RL0355",excluded client | cngb.gigadb
+10.5524/101579,cngb.gigadb,excluded client,"Image data of Nanmaohu Park Exbucklandia populnea plant specimen, RL0516",excluded client | cngb.gigadb
+10.5524/101812,cngb.gigadb,excluded client,"Genomic data of Nanmaohu Park Smilacaceae plant specimen, RL0749",excluded client | cngb.gigadb
+10.5524/101842,cngb.gigadb,excluded client,"Genomic data of Nanmaohu Park vascular plant specimen, RL0779",excluded client | cngb.gigadb
+10.5524/101902,cngb.gigadb,excluded client,"Image data of Nanmaohu Park vascular plant specimen, RL0839",excluded client | cngb.gigadb
+10.5524/101984,cngb.gigadb,excluded client,"Genomic data of Nanmaohu Park vascular plant specimen, RL0921",excluded client | cngb.gigadb
+10.5524/102079,cngb.gigadb,excluded client,"Genomic data of Nanmaohu Park vascular plant specimen, RL1016",excluded client | cngb.gigadb
+10.5524/102313,cngb.gigadb,excluded client,A Virtual Library for Behavioral Performance in Standard Conditions – Experiment 42 Q41 Effects of NAc lesion plus mCPP (0.625 mg/kg on injections 1-6) or 8OHDPAT (.0625 mg/kg on injections 7-10) in producing compulsive checking,excluded client | cngb.gigadb
+10.7284/104347,cul.r2r,excluded client,"CTD (Conductivity, Temperature, Depth) data collected during research cruise WS1102 using a Sea-Bird SBE-911plus instrument system onboard the platform RV F.G. Walton Smith",excluded client | cul.r2r
+10.7284/106249,cul.r2r,excluded client,"CTD (Conductivity, Temperature, Depth) data collected during research cruise SAV-12-18 using a Sea-Bird SBE-25 instrument system onboard the platform RV Savannah",excluded client | cul.r2r
+10.7284/109479,cul.r2r,excluded client,"CTD (Conductivity, Temperature, Depth) data collected during research cruise KN202 using a Sea-Bird SBE-911+ instrument system onboard the platform RV Knorr",excluded client | cul.r2r
+10.7284/123785,cul.r2r,excluded client,"CTD (Conductivity, Temperature, Depth) data collected during research cruise AR8B using a Sea-Bird SBE-911+ instrument system onboard the platform RV Neil Armstrong",excluded client | cul.r2r
+10.7284/124678,cul.r2r,excluded client,"CTD (Conductivity, Temperature, Depth) data collected during research cruise PE10-02 using a Sea-Bird SBE-911+ instrument system onboard the platform RV Pelican",excluded client | cul.r2r
+10.7284/130147,cul.r2r,excluded client,TSG (Thermosalinograph) data collected during research cruise OC1810B using a SeaBird SBE-45 instrument system onboard the platform RV Oceanus,excluded client | cul.r2r
+10.7284/130374,cul.r2r,excluded client,TSG (Thermosalinograph) data collected during research cruise SKQ201806S using a SeaBird SBE-45 instrument system onboard the platform RV Sikuliaq,excluded client | cul.r2r
+10.7284/153665,cul.r2r,excluded client,"CTD (Conductivity, Temperature, Depth) data collected during research cruise WS22295 using a SeaBird SBE-911+ instrument system onboard the platform RV F.G. Walton Smith",excluded client | cul.r2r
+10.7284/160751,cul.r2r,excluded client,Water Temperature data collected during research cruise AT50-24 using a SeaBird SBE-48 instrument system onboard the platform RV Atlantis,excluded client | cul.r2r
+10.7284/162806,cul.r2r,excluded client,"CTD (Conductivity, Temperature, Depth) data collected during research cruise BH24-11 using a SeaBird SBE-911+ instrument system onboard the platform RV Blue Heron",excluded client | cul.r2r
+10.48324/dandi.000578/0.261027.1550,dartlib.dandi,excluded client,Neural correlates of individual facial recognition in a social wasp,excluded client | dartlib.dandi
+10.48324/dandi.000620/0.261014.1424,dartlib.dandi,excluded client,"Multi-object working memory in macaque frontal cortex (N. Watters, J. Gabel, J. Tenenbaum, M. Jazayeri)",excluded client | dartlib.dandi
+10.48324/dandi.001069/0.240621.2139,dartlib.dandi,excluded client,SN recording during Temporal lobe seizures,excluded client | dartlib.dandi
+10.48324/dandi.001201/0.251023.2336,dartlib.dandi,excluded client,LINK: Long-Term Intracortical Neural Activity and Kinematics,excluded client | dartlib.dandi
+10.48324/dandi.001201/0.261015.2153,dartlib.dandi,excluded client,LINK: Long-Term Intracortical Neural Activity and Kinematics,excluded client | dartlib.dandi
+10.48324/dandi.001201/0.261026.1912,dartlib.dandi,excluded client,LINK: Long-Term Intracortical Neural Activity and Kinematics,excluded client | dartlib.dandi
+10.48324/dandi.001261/0.250917.2023,dartlib.dandi,excluded client,BLA-projecting NBM/SI neurons in mouse and macaque,excluded client | dartlib.dandi
+10.48324/dandi.001609/0.250917.2206,dartlib.dandi,excluded client,Comparative anatomy of thermosensory projection neurons in Drosophila species,excluded client | dartlib.dandi
+10.48324/dandi.001626/0.251028.1747,dartlib.dandi,excluded client,20251020_AIBS_Patchseq_nhp,excluded client | dartlib.dandi
+10.48324/dandi.001746/0.260825.0222,dartlib.dandi,excluded client,Electrophysiological Dataset of Patch-seq Recording in non-Human Primate Anterior Insular Cortex,excluded client | dartlib.dandi
+10.25420/britishmuseum.30053584.v1,figshare.bm,excluded client,Audio Interview with The traditional singer Muhammed Fehed with Hasan Ali talking about The traditional music and The relationship with Awassi sheep,excluded client | figshare.bm
+10.25420/britishmuseum.30478790.v1,figshare.bm,excluded client,Name of the jar with tortoise decoration in Mnong language (Yang Tao),excluded client | figshare.bm
+10.25420/britishmuseum.30542789.v1,figshare.bm,excluded client,General introduction to the making process of wool spinning,excluded client | figshare.bm
+10.25420/britishmuseum.31250122.v1,figshare.bm,excluded client,Consent form QAH,excluded client | figshare.bm
+10.25420/britishmuseum.31353934,figshare.bm,excluded client,Interview with ABN on the Memory of Shu-Making in Royee village,excluded client | figshare.bm
+10.25420/britishmuseum.31959927,figshare.bm,excluded client,Release form Aijuldiz,excluded client | figshare.bm
+10.25420/britishmuseum.31959969.v1,figshare.bm,excluded client,Release form Olzbayar,excluded client | figshare.bm
+10.25420/britishmuseum.31960026,figshare.bm,excluded client,Release form Khali-Askar,excluded client | figshare.bm
+10.25420/britishmuseum.31960059,figshare.bm,excluded client,Release form Ariuna,excluded client | figshare.bm
+10.25420/britishmuseum.32874140.v1,figshare.bm,excluded client,Consent from Poni Turuxaai Paul,excluded client | figshare.bm
+10.48322/0nfn-gt73,heliophy.spdf,excluded client,"Van Allen Probe B Radiation Belt Storm Probes Ion Composition Experiment (RBSPICE) Time of Flight × Energy, High-Energy Resolution, Low-Time Resolution Helium Intensities and Pressures sorted by Pitch Angles (Species Mode Measurement), Level 3 (L3), 10.9 s Data",excluded client | heliophy.spdf
+10.48322/3wy7-bv28,heliophy.spdf,excluded client,"Van Allen Probe A Radiation Belt Storm Probes Ion Composition Experiment (RBSPICE) Time of Flight × Energy, High-Energy Resolution, Low-Time Resolution Proton Intensities and Pressures sorted by Pitch Angles (Species Mode Measurement), Level 3 (L3), 10.9 s Data",excluded client | heliophy.spdf
+10.48322/4v7c-qc94,heliophy.spdf,excluded client,Coral Harbour (CHBR) Ground-based Vector Magnetic Field (L2) 0.5 s Data,excluded client | heliophy.spdf
+10.48322/7bnw-z839,heliophy.spdf,excluded client,"Van Allen Probe B Radiation Belt Storm Probes Ion Composition Experiment (RBSPICE) Time of Flight × Energy, High-Energy Resolution, Low-Time Resolution Oxygen Intensities and Pressures sorted by Pitch Angles (Species Mode Measurement), Level 3 (L3), 10.9 s Data",excluded client | heliophy.spdf
+10.48322/dkyf-gz14,heliophy.spdf,excluded client,"Van Allen Probe B Radiation Belt Storm Probes Ion Composition Experiment (RBSPICE) Time of Flight × Energy, High-Energy Resolution, Low-Time Resolution Helium Intensities and Pressures sorted by Pitch Angles (Species Mode Measurement), Level 3 (L3), 10.9 s Data",excluded client | heliophy.spdf
+10.48322/gd0d-6e49,heliophy.spdf,excluded client,Van Allen Probe B RBSPICE High Energy Resolution Ion Species Rates converted Level-2 data,excluded client | heliophy.spdf
+10.48322/gg52-1338,heliophy.spdf,excluded client,"Van Allen Probe A Radiation Belt Storm Probes Ion Composition Experiment (RBSPICE) Time of Flight × Energy, High-Energy Resolution, Low-Time Resolution Oxygen Intensities and Pressures sorted by Pitch Angles (Species Mode Measurement), Level 3 (L3), 10.9 s Data",excluded client | heliophy.spdf
+10.48322/swe9-bz27,heliophy.spdf,excluded client,Red Deer (REDR) Ground-based Vector Magnetic Field (L2) 0.5 s Data,excluded client | heliophy.spdf
+10.48322/t323-cd86,heliophy.spdf,excluded client,"Van Allen Probe A Radiation Belt Storm Probes Ion Composition Experiment (RBSPICE) Time of Flight × Energy, High-Energy Resolution, Low-Time Resolution Proton Intensities and Pressures sorted by Pitch Angles (Species Mode Measurement), Level 3 (L3), 10.9 s Data",excluded client | heliophy.spdf
+10.48322/z9kh-tp03,heliophy.spdf,excluded client,"Van Allen Probe A Radiation Belt Storm Probes Ion Composition Experiment (RBSPICE) Time of Flight × Energy, High-Energy Resolution, Low-Time Resolution Helium Intensities and Pressures sorted by Pitch Angles (Species Mode Measurement), Level 3 (L3), 10.9 s Data",excluded client | heliophy.spdf
+10.26093/cds/vizier.19020146,inist.cds,excluded client,Swift/BAT and RXTE/ASM obs. of Hercules X-1,excluded client | inist.cds
+10.26093/cds/vizier.35020391,inist.cds,excluded client,WASP-13b photometry and radial velocities,excluded client | inist.cds
+10.26093/cds/vizier.35270008,inist.cds,excluded client,Transiting planetary system WASP-7,excluded client | inist.cds
+10.26093/cds/vizier.35590036,inist.cds,excluded client,Exoplanets WASP-65b and WASP-75b,excluded client | inist.cds
+10.26093/cds/vizier.35629003,inist.cds,excluded client,WASP-103b radial velocities and light curves,excluded client | inist.cds
+10.26093/cds/vizier.35630041,inist.cds,excluded client,WASP-43 OSIRIS transmission spectroscopy,excluded client | inist.cds
+10.26093/cds/vizier.36300089,inist.cds,excluded client,WASP-12b and WASP-43b griz light curves,excluded client | inist.cds
+10.26093/cds/vizier.36400032,inist.cds,excluded client,WASP-148 velocity curve,excluded client | inist.cds
+10.26093/cds/vizier.36590074,inist.cds,excluded client,CHEOPS phase curve of WASP-189 b,excluded client | inist.cds
+10.26093/cds/vizier.74451584,inist.cds,excluded client,AB-type RR Lyrae stars from ASAS and WASP,excluded client | inist.cds
+10.21410/7e4/kpdyny/crln8f,inist.cdsp,excluded client,coral-main.gif,excluded client | inist.cdsp
+10.21410/7e4/kpdyny/flu20i,inist.cdsp,excluded client,coral-organizations.gif,excluded client | inist.cdsp
+10.21410/7e4/kpdyny/fpsofs,inist.cdsp,excluded client,coral-licensing.gif,excluded client | inist.cdsp
+10.21410/7e4/kpdyny/ka2m5p,inist.cdsp,excluded client,coral-cancellation.gif,excluded client | inist.cdsp
+10.21410/7e4/kpdyny/mjygwe,inist.cdsp,excluded client,coral-licensing.gif,excluded client | inist.cdsp
+10.21410/7e4/kpdyny/qqhnr9,inist.cdsp,excluded client,coral-organizations.gif,excluded client | inist.cdsp
+10.21410/7e4/kpdyny/ufc3dz,inist.cdsp,excluded client,coral-main.gif,excluded client | inist.cdsp
+10.21410/7e4/kpdyny/xvbw8g,inist.cdsp,excluded client,coral-resources.gif,excluded client | inist.cdsp
+10.21410/7e4/kpdyny/ynotig,inist.cdsp,excluded client,coral-main.gif,excluded client | inist.cdsp
+10.21410/7e4/kpdyny/zfyvzh,inist.cdsp,excluded client,coral-usage.gif,excluded client | inist.cdsp
+10.15151/esrf-dc-1634315471,inist.esrf,excluded client,Compagopiscis croucheri NMV P230859,excluded client | inist.esrf
+10.15151/esrf-dc-1634318789,inist.esrf,excluded client,Paleosuchus trigonatus,excluded client | inist.esrf
+10.15151/esrf-dc-1634320871,inist.esrf,excluded client,Pan infant CCEC 50001738,excluded client | inist.esrf
+10.15151/esrf-dc-1634387669,inist.esrf,excluded client,Hylobates agilis old adult Sonde Island CCEC 50001733,excluded client | inist.esrf
+10.15151/esrf-dc-2492091884,inist.esrf,excluded client,Silurian ischnacanthid dentigerous jawbone with teeth covered by a white tissue (GIT919-5),excluded client | inist.esrf
+10.15151/esrf-es-1308007118,inist.esrf,excluded client,Developing a model for nanoparticle-plant cell interactions: layered double hydroxide nanocarrier surface chemistry influence on mesophyll p,excluded client | inist.esrf
+10.15151/esrf-es-1309937106,inist.esrf,excluded client,Using synchrotron imaging of two new early Jurassic crocodilians to understand locomotion and growth strategies in early crocodile evolution,excluded client | inist.esrf
+10.15151/esrf-es-2049617513,inist.esrf,excluded client,ASAXS on flower-like micelles with iron core,excluded client | inist.esrf
+10.15151/esrf-es-2581634072,inist.esrf,excluded client,BL commissioning and plant pillars,excluded client | inist.esrf
+10.15151/esrf-es-749575299,inist.esrf,excluded client,Characterization of a transient high-valent nonheme Fe(V)=O species by means of a combined time-resolved UV-Vis/XAS investigation,excluded client | inist.esrf
+10.5291/ill-data.1-05-156,inist.ill,excluded client,Investigating the Evolution of the Earliest Animals with Skeletons Using Neutron Tomography,excluded client | inist.ill
+10.5291/ill-data.5-25-248,inist.ill,excluded client,Disrupting negative thermal expansion in the DO9 structure type: the role of intercalated protonic species and framework vacancies,excluded client | inist.ill
+10.5291/ill-data.7-05-514,inist.ill,excluded client,Dynamics of Pt-H species on an industrial Pt/Al2O3 catalyst as a function of hydrogenation temperature,excluded client | inist.ill
+10.5291/ill-data.9-12-684,inist.ill,excluded client,Towards plant based dairy products,excluded client | inist.ill
+10.5291/ill-data.9-13-622,inist.ill,excluded client,The action of naturally occurring antifungal biosurfactants on model fungal and mammalian membranes.,excluded client | inist.ill
+10.5291/ill-data.9-13-810,inist.ill,excluded client,Sphingolipids from plant cell wall and their interaction with cellulose 17.09.18,excluded client | inist.ill
+10.5291/ill-data.dir-153,inist.ill,excluded client,Comparative Investigation of the Lamellar Phase Behaviour of Plant and Mammalian Ceramides,excluded client | inist.ill
+10.5291/ill-data.dir-418,inist.ill,excluded client,PEG-DECORATED VESICLES: BRUSH OR MUSHROOM?,excluded client | inist.ill
+10.5291/ill-data.easy-1411,inist.ill,excluded client,Cross comparison of IMNSE results on IN15 to WASP std spin echo,excluded client | inist.ill
+10.5291/ill-data.easy-421,inist.ill,excluded client,Location of DAG in plant lipids.,excluded client | inist.ill
+10.48577/jpl.4lq0xd,jams.rurlqc,excluded client,"Quantum Rydberg Radars forSurface, Topography, and Vegetation",excluded client | jams.rurlqc
+10.48577/jpl.5vwsq5,jams.rurlqc,excluded client,"EELS: A Modular Snake-like Robot Featuring Active Skin Propulsion, Designed for Extreme Icy Terrains",excluded client | jams.rurlqc
+10.48577/jpl.7mbc0f,jams.rurlqc,excluded client,Remote Sensing for Biodiversity in the Belize Barrier Reef Reserve System,excluded client | jams.rurlqc
+10.48577/jpl.a65z6f,jams.rurlqc,excluded client,Mapping Vegetation Structure from UAVSAR Tomography Using 3-D Convolutional Neural Networks,excluded client | jams.rurlqc
+10.48577/jpl.b7petl,jams.rurlqc,excluded client,Draft Genomes of Fungi Isolated from the International Space Station during Microbial Tracking-2 Experiment,excluded client | jams.rurlqc
+10.48577/jpl.bztyx8,jams.rurlqc,excluded client,Lake Stars as an Earth Analog for Europa’s Manann´an Crater Spider Feature,excluded client | jams.rurlqc
+10.48577/jpl.dwj8vx,jams.rurlqc,excluded client,US GEO Biodiversity Activities,excluded client | jams.rurlqc
+10.48577/jpl.ftpjkm,jams.rurlqc,excluded client,"Tracking vegetation changes: Spaceborne SIF measurements for agriculture, drought and wildfire applications",excluded client | jams.rurlqc
+10.48577/jpl.inp42v,jams.rurlqc,excluded client,Cathode Species Contributions to Hall Thruster Plume Dynamics,excluded client | jams.rurlqc
+10.48577/jpl.n6je9i,jams.rurlqc,excluded client,EELS: An Adaptive and Intelligent Snake Robot for Planetary Exploration,excluded client | jams.rurlqc
+10.26303/1jqc-5g05,kudos.kudos,excluded client,Kerassentials Reviews – My 30 Days Toenail Fungus Oil Results!!,excluded client | kudos.kudos
+10.26303/29hy-hn34,kudos.kudos,excluded client,https://www.outlookindia.com/outlook-spotlight/shark-tank-keto-gummies-reviews-is-shark-tank-keto-blast-gummies-scam-or-legit--news-214389/,excluded client | kudos.kudos
+10.26303/5wbs-8541,kudos.kudos,excluded client,"Condor CBD Gummies Para Que Sirve Reviews Shark Tank Dangerous Negative SIDE EFFECTS, BENEFITS, AND PRICE FOR SALE! ?",excluded client | kudos.kudos
+10.26303/8ckt-qp96,kudos.kudos,excluded client,EXPLORING THE MANGROVE BIODIVERSITY AND ECOSYSTEM SERVICES,excluded client | kudos.kudos
+10.26303/aq4k-gf54,kudos.kudos,excluded client,High plant density tolerance in maize,excluded client | kudos.kudos
+10.26303/ffyz-x425,kudos.kudos,excluded client,Detection and Management Fungi,excluded client | kudos.kudos
+10.26303/vsvd-fb17,kudos.kudos,excluded client,Craft Organix Mushroom Gummies : The Instant Relief You Deserve!,excluded client | kudos.kudos
+10.26303/vvyx-wn56,kudos.kudos,excluded client,ACV Keto Gummies Shark Tank,excluded client | kudos.kudos
+10.26303/xrqx-n091,kudos.kudos,excluded client,Parasitic Wasps Research,excluded client | kudos.kudos
+10.26303/z3k4-d912,kudos.kudos,excluded client,Last Minute Shark Tank Keto Weight Loss Gummies Canada Gifts for [Holiday],excluded client | kudos.kudos
+10.14455/nrct.res.2011.37,nrct.db1,excluded client,ศักยภาพต้านออกซิเดชันของสารสกัดจากใบมะรุมและเปลือกมังคุดบนฟิล์มเจลาตินจากปลา และการประยุกต์ใช้กับผลิตภัณฑ์อาหารทอด (Antioxidant Efficiency of Extracts from Moringa oleifera Lam. Leave and Mangosteen peel in Fish Gelatin Films And Their Application in Fried Food),excluded client | nrct.db1
+10.14457/cu.the.2006.2099,nrct.db1,excluded client,Molecular cloning and expression of Green pit viper (Trimeresurus albolabris) serine protease,excluded client | nrct.db1
+10.14457/cu.the.2011.2105,nrct.db1,excluded client,ผลของสารสกัดมาตรฐานบัวบก อีซีเอ233 ต่อการทำงานของไมโทคอนเดรียในสมองของหนูเมาส์ที่มีภาวะบกพร่องของการเรียนรู้และความจำจากการเหนี่ยวนำโดยการฉีดบีตาแอมีลอยด์25-35,excluded client | nrct.db1
+10.14457/ku.the.2006.793,nrct.db1,excluded client,Irritancy and repellency by Culex quinquefasciatus say (Diptera : culicidae) to three different classes of compounds /,excluded client | nrct.db1
+10.14457/mu.the.1986.38,nrct.db1,excluded client,"Studies on vitamin B12, folic acid levels in rats infected with Giardia lamblia, and acetylcholinesterase, cholinesterase activities in infected rats and in Giardia trophozoite cultured in vitro",excluded client | nrct.db1
+10.14457/mu.the.2005.202,nrct.db1,excluded client,"Remote sensing technique for seagrass beds classification at Khung Kraben bay, Chanthaburi province",excluded client | nrct.db1
+10.14457/tu.the.2019.295,nrct.db1,excluded client,ปัจจัยที่ส่งผลต่อความสำเร็จในธุรกิจฟาร์มเลี้ยงกุ้งขาวแวนนาไมด้วยหลัก 3 สะอาด คิดค้นและพัฒนาโดยบริษัทเจริญโภคภัณฑ์อาหาร จำกัด (มหาชน),excluded client | nrct.db1
+10.14457/tu.the.2023.280,nrct.db1,excluded client,ปัจจัยที่ส่งผลต่อการเลือกซื้อไอศกรีมแพลนต์เบสของกลุ่มผู้บริโภคในเขตกรุงเทพมหานครและปริมณฑล,excluded client | nrct.db1
+10.14457/tu.the.2025.89,nrct.db1,excluded client,ผลของการเคลือบเมล็ดพันธุ์ด้วยสารเชิงซ้อนของสังกะสีกับโปรตีนไฮโดรไลเสทจากกากเมล็ดกัญชงต่อคุณภาพเมล็ดและคุณสมบัติทางชีวเคมีของเมล็ดพันธุ์พริกขี้หนู,excluded client | nrct.db1
+10.14458/rsu.res.2020.128,nrct.db1,excluded client,Impact of Viral Animals Content Towards Online Media to Thai Online Viewers,excluded client | nrct.db1
+10.26278/2zkq-5931,pdsc.repo,excluded client,Yu Hte Lapu A Lam | The Rat and the Snake,excluded client | pdsc.repo
+10.26278/4wsy-re67,pdsc.repo,excluded client,Frog story,excluded client | pdsc.repo
+10.26278/5c1baed704272,pdsc.repo,excluded client,Gullem Sapasapang (Types of Snakes),excluded client | pdsc.repo
+10.26278/5df2580642fbc,pdsc.repo,excluded client,Man and tree game,excluded client | pdsc.repo
+10.26278/5fa2c22256d8a,pdsc.repo,excluded client,Shu kanu hte grai gumrawng ai shi a kasha ni (Frog mother and her haughty children),excluded client | pdsc.repo
+10.26278/5x8q-9t26,pdsc.repo,excluded client,seaweed farmers,excluded client | pdsc.repo
+10.26278/asn5-v253,pdsc.repo,excluded client,Frog on its own story book.,excluded client | pdsc.repo
+10.26278/nfd5-ak90,pdsc.repo,excluded client,Legend: Paanaangah and atai (basket for keeping fish),excluded client | pdsc.repo
+10.26278/pmg8-dr58,pdsc.repo,excluded client,Frog story,excluded client | pdsc.repo
+10.4225/72/5707d87d18e10,pdsc.repo,excluded client,"1993 Fieldworkers Workshop 12, 23/7/93 ""FISH"" Rec. Jacob SAM (B) 1. Philip Tepahae, 2. Tom David, 3. Daniel Yakoli, oli tokbaot fis m use long sait blong kastom",excluded client | pdsc.repo
+10.48597/5u3q-nq6d,qpcj.ebas,excluded client,"Boron, calcium, heavy metals, magnesium, potassium, sodium and sulphur at Oppdal (moss)",excluded client | qpcj.ebas
+10.48597/6sv2-j3nf,qpcj.ebas,excluded client,"Measurement of Boron, calcium, heavy metals, magnesium, potassium, sodium and sulphur at Jergul (moss)",excluded client | qpcj.ebas
+10.48597/6yr2-rxfh,qpcj.ebas,excluded client,Measurement of M-p-xylene at Auchencorth Moss,excluded client | qpcj.ebas
+10.48597/c6xe-r64y,qpcj.ebas,excluded client,Measurement of Dibenzo_ah_pyrene at Auchencorth Moss,excluded client | qpcj.ebas
+10.48597/dnk5-ctay,qpcj.ebas,excluded client,Measurement of Tungsten at Auchencorth Moss,excluded client | qpcj.ebas
+10.48597/mtus-rhhm,qpcj.ebas,excluded client,Measurement of Conductivity at Auchencorth Moss,excluded client | qpcj.ebas
+10.48597/qct3-pzhk,qpcj.ebas,excluded client,"Measurement of Boron, calcium, heavy metals, magnesium, potassium, sodium and sulphur at Harvasstua (moss)",excluded client | qpcj.ebas
+10.48597/r4k5-uq6r,qpcj.ebas,excluded client,Measurement of Mercury at Auchencorth Moss,excluded client | qpcj.ebas
+10.48597/rxh9-7zpb,qpcj.ebas,excluded client,"Measurement of Aerosol_light_backscattering_enhancement_factor, aerosol_light_scattering_enhancement_factor and aerosol light scattering at Holme Moss",excluded client | qpcj.ebas
+10.48597/ta4r-86cp,qpcj.ebas,excluded client,Measurement of Sulphate_total at Auchencorth Moss,excluded client | qpcj.ebas
+10.13140/rg.2.2.10221.41447,rg.rg,excluded client,"PLANTS AS MEDICINES: DOCUMENTATION OF MEDICINAL PLANTS USED BY A KHASIA TRIBAL PRACTITIONER IN HABIGANJ DISTRICT, BANGLADESH",excluded client | rg.rg
+10.13140/rg.2.2.13923.66088,rg.rg,excluded client,"DRY GRASSLANDS, STEPPES - The most cited diagnostic species",excluded client | rg.rg
+10.13140/rg.2.2.15119.29602,rg.rg,excluded client,Bird view Snake vision 5 Sha Tin Hoi - 201701,excluded client | rg.rg
+10.13140/rg.2.2.19208.74249,rg.rg,excluded client,Plant Index Shatin+ 201703-C,excluded client | rg.rg
+10.13140/rg.2.2.23574.73285,rg.rg,excluded client,"Mapping USA Wildfires of 2020: A Multidimensional Dataset Featuring Fire Perimeters, Elevation, Ecoregion, and Vegetation Index",excluded client | rg.rg
+10.13140/rg.2.2.29788.39046,rg.rg,excluded client,Avian influenza in Sohag province,excluded client | rg.rg
+10.13140/rg.2.2.33329.33127,rg.rg,excluded client,Bio-optical Database of Cultured Marine Phytoplankton v4.0,excluded client | rg.rg
+10.13140/rg.2.2.34596.44164,rg.rg,excluded client,Unreported Species of Trichoderma Isolated from Tropical Regions of Andaman and Nicobar Islands in India,excluded client | rg.rg
+10.13140/rg.2.2.34769.84320,rg.rg,excluded client,"Carnivorous plants use CO2 to trap insects, shows research",excluded client | rg.rg
+10.13140/rg.2.2.35740.59526,rg.rg,excluded client,Environmental health assessment of thermal power plants within the scope of EIA and risk analysis: Guideview,excluded client | rg.rg
+10.2210/pdb1bz6/pdb,ryng.eocfuh,excluded client,ATOMIC RESOLUTION CRYSTAL STRUCTURE AQUOMET-MYOGLOBIN FROM SPERM WHALE AT ROOM TEMPERATURE,excluded client | ryng.eocfuh
+10.2210/pdb1cpw/pdb,ryng.eocfuh,excluded client,RECOMBINANT SPERM WHALE MYOGLOBIN L104W MUTANT (MET),excluded client | ryng.eocfuh
+10.2210/pdb1w3g/pdb,ryng.eocfuh,excluded client,Hemolytic lectin from the mushroom Laetiporus sulphureus complexed with two N-acetyllactosamine molecules.,excluded client | ryng.eocfuh
+10.2210/pdb2i61/pdb,ryng.eocfuh,excluded client,"Depressant anti-insect neurotoxin, LqhIT2 from Leiurus quinquestriatus hebraeus",excluded client | ryng.eocfuh
+10.2210/pdb2mu3/pdb,ryng.eocfuh,excluded client,Spider wrapping silk fibre architecture arising from its modular soluble protein precursor,excluded client | ryng.eocfuh
+10.2210/pdb2wr2/pdb,ryng.eocfuh,excluded client,structure of influenza H2 avian hemagglutinin with avian receptor,excluded client | ryng.eocfuh
+10.2210/pdb47uf/pdb,ryng.eocfuh,excluded client,The structure of hemagglutinin H9 hemagglutinin from A/chicken/Jiangsu/C4258/2012 in complex with avian receptor analog 3'SLNLN,excluded client | ryng.eocfuh
+10.2210/pdb5y7i/pdb,ryng.eocfuh,excluded client,Structure of tilapia fish CLIC2,excluded client | ryng.eocfuh
+10.2210/pdb7al0/pdb,ryng.eocfuh,excluded client,"Crystal Structure of Heymonin, a Novel Frog-derived Peptide",excluded client | ryng.eocfuh
+10.2210/pdb9jq9/pdb,ryng.eocfuh,excluded client,Crystal structure of Plasmoredoxin from Plasmodium falciparum a disulfide oxidoreductase protein unique to Plasmodium species,excluded client | ryng.eocfuh
+10.7303/9618251,sagebio.synapse,excluded client,Gladyshev Multi-omic Signatures of Longevity across Avian and Mammalian Species (G_M-OSLAMS),excluded client | sagebio.synapse
+10.7303/syn31717365,sagebio.synapse,excluded client,Glycosylated clusterin species facilitate Aβ toxicity in human neurons,excluded client | sagebio.synapse
+10.7303/syn37872335,sagebio.synapse,excluded client,NF1 Gene Rescue in Translational Animal Models - Phase B,excluded client | sagebio.synapse
+10.7303/syn38915328,sagebio.synapse,excluded client,Unraveling cross-reactivity of anti-glycan IgG responses in filarial nematode infections,excluded client | sagebio.synapse
+10.7303/syn51333298,sagebio.synapse,excluded client,A Whole Animal Approach For Developing A Novel cNF Therapeutic Lead,excluded client | sagebio.synapse
+10.7303/syn51361408,sagebio.synapse,excluded client,"Cross Species Systems Biology Discovers Glial DDR2, STOM, and KANK2 as Therapeutic Targets in Progressive Supranuclear Palsy",excluded client | sagebio.synapse
+10.7303/syn5620969,sagebio.synapse,excluded client,Free running Bee Neurons,excluded client | sagebio.synapse
+10.7303/syn64696349,sagebio.synapse,excluded client,Optimizing Rodent Cognitive Social Models that Translate to Human Improvement,excluded client | sagebio.synapse
+10.7303/syn7500146,sagebio.synapse,excluded client,Survival Causal Tree,excluded client | sagebio.synapse
+10.7303/syn78527088,sagebio.synapse,excluded client,Preclinical tes)ng of calcineurin inhibitor in animal model of Neurofibromatosis type 1 (NF1).,excluded client | sagebio.synapse
+10.25318/2310002201-eng,statscan.diss,excluded client,"Itinerant movements, by type of power plant, airports with NAV CANADA towers, annual",excluded client | statscan.diss
+10.25318/2510003601-eng,statscan.diss,excluded client,"Natural gas liquids and sulphur products from processing plants, monthly supply",excluded client | statscan.diss
+10.25318/2710019801-eng,statscan.diss,excluded client,"Innovation, selected service industries, logging and manufacturing industries, percentage of innovative plants by type of organization",excluded client | statscan.diss
+10.25318/2710024401-eng,statscan.diss,excluded client,"Innovation, logging and manufacturing industries, percentage of innovative plants with problems and obstacles that slowed down or caused problems for innovation activities or innovation projects",excluded client | statscan.diss
+10.25318/2710025001-eng,statscan.diss,excluded client,"Innovation, logging and manufacturing industries, percentage of plants that have a source of the license",excluded client | statscan.diss
+10.25318/2710025301-eng,statscan.diss,excluded client,"Innovation, logging and manufacturing industries, percentage of plants with new machinery or equipment",excluded client | statscan.diss
+10.25318/3210015901-eng,statscan.diss,excluded client,"Greenhouses and mushrooms, Census of Agriculture historical data",excluded client | statscan.diss
+10.25318/3810002801-eng,statscan.diss,excluded client,"Trees, bushes and hedges on property, by tenure and type of dwelling",excluded client | statscan.diss
+10.25318/3810009201-eng,statscan.diss,excluded client,"Potable water volumes processed by drinking water plants, by source water type",excluded client | statscan.diss
+10.25318/3810010301-eng,statscan.diss,excluded client,Operation and maintenance costs of drinking water plants,excluded client | statscan.diss
+10.17909/0d6n-4767,stsci.mast,excluded client,TESS Light Curves for WASP 1021-28 (TIC 192990023),excluded client | stsci.mast
+10.17909/8ffy-gs35,stsci.mast,excluded client,Data used in Nimbus paper: WASP-107,excluded client | stsci.mast
+10.17909/ak4z-xn20,stsci.mast,excluded client,TESS Light Curves for WASP 0346-21 (TIC 121078334),excluded client | stsci.mast
+10.17909/db6m-j766,stsci.mast,excluded client,WASP-166b G280 (GO 17183),excluded client | stsci.mast
+10.17909/kj9a-8d81,stsci.mast,excluded client,WASP-43b MIRI/LRS Phase Curve,excluded client | stsci.mast
+10.17909/mepe-4345,stsci.mast,excluded client,TESS Observations of Five Spider-type MSPs,excluded client | stsci.mast
+10.17909/ns2e-df07,stsci.mast,excluded client,WASP-121b NIRISS & NIRSpec/G395H,excluded client | stsci.mast
+10.17909/t93d5k,stsci.mast,excluded client,WASP-52b,excluded client | stsci.mast
+10.17909/xp72-hv60,stsci.mast,excluded client,TESS Light Curves for WASP 1021-28 (TIC 192990023),excluded client | stsci.mast
+10.17909/yxsq-td83,stsci.mast,excluded client,Data from Resolved UV--Optical HST Imaging and AGN SED Modeling of Nearby BAT AGN,excluded client | stsci.mast
+10.15475/dhz/kfn/1914/10/14#article-bc229e7c0853b87e0b3851d4b695cc52,tib.ubp,excluded client,"Und draußen, fern der Heimat, im Stillen Ozean, 'ficht eine kleine Heldenschar den si­ cheren Tod...",excluded client | tib.ubp
+10.15475/dhz/kfn/1914/3/12#article-d47d5765f13e1bd7b74da5d451ad844a,tib.ubp,excluded client,Könige die Demission bee Kabinetts. Indessen bleiben die Minister in ihrem Amte jur Erledigung de...,excluded client | tib.ubp
+10.15475/dhz/kfn/1914/7/7#article-ed98596635d7e477211c1a0d14f60415,tib.ubp,excluded client,"Frankreichs Wakdbestaiw. Nach einem bei der derzeitigen Tagung der französischen ""Co­ mite des Fo...",excluded client | tib.ubp
+10.15475/dhz/kfn/1914/7/8#article-3a0118a9e3014c7eefe3d741e1930a85,tib.ubp,excluded client,Chauffeur ihres Vaters. Die 18jährige Miß Fern Hallian hatte sich in den schmucken Kraft­ wagenfü...,excluded client | tib.ubp
+10.15475/dhz/kfn/1915/2/3#article-738babfa2cc8b13f933e941fffb5d15a,tib.ubp,excluded client,"Major und Führer 1. Bat: 16. Jnf.-Regts."" In einer Fußnote heißt es noch, der Gesundheits- und so...",excluded client | tib.ubp
+10.15475/dhz/kfn/1916/12/21#article-b81037f1fa6520d3f8e9581b5b7a8d3c,tib.ubp,excluded client,"Bedeutung. Nach Urteil von landwirtschaft­ lichen Sachverständigen wäre es möglich!, daß wir 1918...",excluded client | tib.ubp
+10.15475/dhz/kfn/1916/3/15#article-e0048ae403e7ffaa88698f4ca9c2cd78,tib.ubp,excluded client,"Beugung verringern, dafür aber die derzeit so notwendige vermehrte Produktion unmensch­ lichen un...",excluded client | tib.ubp
+10.15475/dhz/kfn/1916/5/30#article-a6bf20dc030987973bdb27e1c1df7e47,tib.ubp,excluded client,Flügel Gefechte zwischen Erkuudungsabteilungen. Ein überraschender Angriff' einer feind­ lichen K...,excluded client | tib.ubp
+10.15475/dhz/kfn/1918/5/11#article-28123754fd8b490d49955f1b52010dc1,tib.ubp,excluded client,lichen Wohnsitz in Bayern nehmen. KriegsteWnehmer find vorzugsweise Zu berücksichtigen. Gesuche u...,excluded client | tib.ubp
+10.15475/dhz/kfn/1918/5/7#article-86cdbb18636a8b217fe675a0271adc3d,tib.ubp,excluded client,"bat auch diesen nieder, worauf er sich selbst durch vier Schüsse entleibte. Bier Schmuggler ersch...",excluded client | tib.ubp
+10.7925/drs1.duchas_4714776,ucdco.jjl,excluded client,Ainmhithe Allta,excluded client | ucdco.jjl
+10.7925/drs1.duchas_4715250,ucdco.jjl,excluded client,Herbs,excluded client | ucdco.jjl
+10.7925/drs1.duchas_4814238,ucdco.jjl,excluded client,Medicinal Herbs,excluded client | ucdco.jjl
+10.7925/drs1.duchas_4921607,ucdco.jjl,excluded client,Béal Átha an Dá Chab (2),excluded client | ucdco.jjl
+10.7925/drs1.duchas_4921903,ucdco.jjl,excluded client,Carrigaline (3),excluded client | ucdco.jjl
+10.7925/drs1.duchas_5071086,ucdco.jjl,excluded client,Care of Our Farm Animals,excluded client | ucdco.jjl
+10.7925/drs1.duchas_5085024,ucdco.jjl,excluded client,Herbs Etc. - Butcher's Broom,excluded client | ucdco.jjl
+10.7925/drs1.duchas_5094710,ucdco.jjl,excluded client,Cure of the Farcy,excluded client | ucdco.jjl
+10.7925/drs1.duchas_5108181,ucdco.jjl,excluded client,Strange Animals,excluded client | ucdco.jjl
+10.7925/drs1.duchas_5115648,ucdco.jjl,excluded client,Cures from Weeds,excluded client | ucdco.jjl
+10.25934/00003627.1,vivli.search,excluded client,IPD datapackage for study 'Dose Exploration in Patients With Atrial Fibrillation' and research request: 'Decision Tree Model for Dose Selection in Non-valvular Atrial Fibrillation Patients',excluded client | vivli.search
+10.25934/pr00007924.1,vivli.search,excluded client,Available datapackage for dataset 'KEYSTONE',excluded client | vivli.search
+10.25934/pr00007924.3,vivli.search,excluded client,Available datapackage for dataset 'KEYSTONE',excluded client | vivli.search
+10.25934/pr00007927.0,vivli.search,excluded client,Available datapackage for dataset 'SIDERO-WT',excluded client | vivli.search
+10.25934/pr00007929.0,vivli.search,excluded client,Available datapackage for dataset 'ATLAS_Antifungals',excluded client | vivli.search
+10.25934/pr00007985,vivli.search,excluded client,Immunization Via Mosquito Bite With Radiation-Attenuated Plasmodium Falciparum Sporozoites (IMRAS)NCT01994525,excluded client | vivli.search
+10.25934/pr00008246,vivli.search,excluded client,SMART Surveillance data request,excluded client | vivli.search
+10.25934/pr00010483.1,vivli.search,excluded client,Available datapackage for dataset 'Genetic Assessment and Surveillance of Antibiotic Resistance (GASAR) Study',excluded client | vivli.search
+10.25934/pr00010608,vivli.search,excluded client,"Open-label Study of Isavuconazole in the Treatment of Participants With Aspergillosis and Renal Impairment or of Participants With Invasive Fungal Disease Caused by Rare Moulds, Yeasts or Dimorphic Fungi",excluded client | vivli.search
+10.25934/pr00012369,vivli.search,excluded client,A Phase III Randomized Open-label Multi-center Study of Ruxolitinib Versus Best Available Therapy in Patients With Corticosteroid-refractory Acute Graft vs. Host Disease After Allogeneic Stem Cell Transplantation,excluded client | vivli.search
+10.13018/bmr19859,wisc.bmrb,excluded client,"Solution structure of the mature form, GK cecropin-like peptide from Ae. aegypti mosquito",excluded client | wisc.bmrb
+10.13018/bmr25031,wisc.bmrb,excluded client,NMR structure of spider toxin Mu-TRTX-Hhn2b,excluded client | wisc.bmrb
+10.13018/bmr25622,wisc.bmrb,excluded client,"Backbone 1H, 13C, and 15N chemical shift assignments for the thioredoxin-like fold of the single mutant D91R of dimeric KaiB from the Thermosynechococcus elongatus BP-1 cyanobacterial species",excluded client | wisc.bmrb
+10.13018/bmr26004,wisc.bmrb,excluded client,HIGH RESOLUTION SOLUTION NMR STRUCTURE OF THE SPIDER VENOM PEPTIDE U5-SCYTOTOXIN-STH1A,excluded client | wisc.bmrb
+10.13018/bmr30775,wisc.bmrb,excluded client,"Solution NMR structure of neuroVAL, a derived peptide from wasp",excluded client | wisc.bmrb
+10.13018/bmr30961,wisc.bmrb,excluded client,Solution structure of spider toxin Ssp1a,excluded client | wisc.bmrb
+10.13018/bmr34641,wisc.bmrb,excluded client,Solution structure of bee apamin,excluded client | wisc.bmrb
+10.13018/bmr50548,wisc.bmrb,excluded client,"1H, 13C, and 15N NMR chemical shift assignment of the complex formed by the first EPEC EspF repeat and N-WASP GTPase binding domain",excluded client | wisc.bmrb
+10.13018/bmr5707,wisc.bmrb,excluded client,"Sequence-specific 1H, 13C and 15N resonance assignments of the birch pollen allergen Bet v 4",excluded client | wisc.bmrb
+10.13018/bmr7276,wisc.bmrb,excluded client,"Complete 1H, 13C and 15N resonance assignments of Blo t 5, a major mite allergen from Blomia tropicalis.",excluded client | wisc.bmrb
+10.25504/fairsharing.1y63n8,ylyl.fair,excluded client,FAIRsharing record for: MorphoBank,excluded client | ylyl.fair
+10.25504/fairsharing.221d46,ylyl.fair,excluded client,FAIRsharing record for: Genome Database for Vaccinium,excluded client | ylyl.fair
+10.25504/fairsharing.6e1af0,ylyl.fair,excluded client,FAIRsharing record for: Manaaki Whenua Landcare Research DataStore,excluded client | ylyl.fair
+10.25504/fairsharing.980afd,ylyl.fair,excluded client,FAIRsharing record for: RIVeC,excluded client | ylyl.fair
+10.25504/fairsharing.a0a7ba,ylyl.fair,excluded client,FAIRsharing record for: Animal Diseases Ontology,excluded client | ylyl.fair
+10.25504/fairsharing.bece4c,ylyl.fair,excluded client,FAIRsharing record for: MISTRALS,excluded client | ylyl.fair
+10.25504/fairsharing.d9e488,ylyl.fair,excluded client,FAIRsharing record for: National Inventory of Natural Heritage,excluded client | ylyl.fair
+10.25504/fairsharing.efp5v2,ylyl.fair,excluded client,FAIRsharing record for: Animal Genome Size Database,excluded client | ylyl.fair
+10.25504/fairsharing.fsk662,ylyl.fair,excluded client,FAIRsharing record for: Host Pathogen Interactions Ontology,excluded client | ylyl.fair
+10.25504/fairsharing.fvmr52,ylyl.fair,excluded client,FAIRsharing record for: Cell Press - Trends In Plant Science - Information for Authors,excluded client | ylyl.fair
+10.25345/c5qw9d,cdl.ucsd,excluded series of a client,MassIVE MSV000084179 - Huanglongbing Citrus Sinensis Phospho and Total Proteomics Data,excluded series of a client
+10.25345/c5td9nm5v,cdl.ucsd,excluded series of a client,MassIVE MSV000097353 - Longitudinal Monkey Serum Metabolomics and Lipidomics,excluded series of a client
+10.60507/fk2/0ozol4,bxbq.udhdyc,excluded series of a client,Seedlings of the BonnMu mutant line K-0007,excluded series of a client
+10.60507/fk2/1k6h0t,bxbq.udhdyc,excluded series of a client,Seedlings of the BonnMu mutant line M-0059,excluded series of a client
+10.60507/fk2/dwjlf3,bxbq.udhdyc,excluded series of a client,Seedlings of the BonnMu mutant line A-0120,excluded series of a client
+10.60507/fk2/f78k6z,bxbq.udhdyc,excluded series of a client,Seedlings of the BonnMu mutant line B-0030,excluded series of a client
+10.60507/fk2/i8s50r,bxbq.udhdyc,excluded series of a client,Seedlings of the BonnMu mutant line A-0862,excluded series of a client
+10.60507/fk2/le4ufc,bxbq.udhdyc,excluded series of a client,Seedlings of the BonnMu mutant line F-0705,excluded series of a client
+10.60507/fk2/srdtj6,bxbq.udhdyc,excluded series of a client,Seedlings of the BonnMu mutant line F-0410,excluded series of a client
+10.6075/j0d50ng1,cdl.ucsd,excluded series of a client,Corallina chilensis (SIO-0001411). In Ellen Browning Scripps Herbarium Collection,excluded series of a client
+10.6075/j0mc915w,cdl.ucsd,excluded series of a client,Hypnea valentiae (SIO-0006392). In Ellen Browning Scripps Herbarium Collection,excluded series of a client
+10.6075/j0vd70m2,cdl.ucsd,excluded series of a client,Zonaria farlowii (SIO-0006750). In Ellen Browning Scripps Herbarium Collection,excluded series of a client
+10.6075/j0vt1t17,cdl.ucsd,excluded series of a client,Ulva australis (SIO-0005309). In Ellen Browning Scripps Herbarium Collection,excluded series of a client
+10.7295/w9cil53397,cdl.ucsd,excluded series of a client,"CIL:53397, Plankton",excluded series of a client
+10.82901/nemar.on004514,cdl.ucsd,excluded series of a client,Simultaneous EEG and fNIRS recordings for semantic decoding of imagined animals and tools,excluded series of a client
+10.21954/ou.rd.25848157.v1,bl.open,excluded: astronomy,"A Martian global climate model with gas-phase chemistry, transport and surface deposition of chlorine species",excluded: astronomy
+10.5281/zenodo.14193060,cern.zenodo,excluded: astronomy,JWST-TST DREAMS: A Precise Water Abundance for Hot Jupiter WASP-17b from the NIRISS SOSS Transmission Spectrum,excluded: astronomy
+10.5281/zenodo.14503925,cern.zenodo,excluded: astronomy,"Data reduction, atmospheric modeling, and retrievals from ""Detection of H2O and CO2 in the Atmosphere of the Hot Super-Neptune WASP-166b with JWST""",excluded: astronomy
+10.5281/zenodo.14977791,cern.zenodo,excluded: astronomy,WASP-121b JWST NIRSpec/G395H data products,excluded: astronomy
+10.5281/zenodo.15920843,cern.zenodo,excluded: astronomy,LAXPC observation of Crab pulsar. used in Stingray tutorial,excluded: astronomy
+10.5281/zenodo.16372541,cern.zenodo,excluded: astronomy,"Dataset of The Impact of Different Haze Types on the Atmosphere and Observations of Hot Jupiters: 3D Simulations of HD 189733b, HD 209458b and WASP-39b",excluded: astronomy
+10.5281/zenodo.16687148,cern.zenodo,excluded: astronomy,"Reproduction package for the paper ""Probing the extent of WASP-52 b's atmosphere""",excluded: astronomy
+10.5281/zenodo.18734230,cern.zenodo,excluded: astronomy,JWST MEP - A World Under Spotty Starlight: Detection of CO2 and H2O in the Hot Saturn WASP-52b with JWST NIRSpec G395H - Supplementary Material,excluded: astronomy
+10.5281/zenodo.22874431,cern.zenodo,excluded: astronomy,Table 2 in Flickering of accreting white dwarfs: the remarkable amplitude-flux relation and disc viscosity,excluded: astronomy
+10.5281/zenodo.23733310,cern.zenodo,excluded: astronomy,The data for A Stellar Convective Core and Radiative Envelope Disfavor Preferred Tidal Dissipation Mechanisms in the WASP-12 System,excluded: astronomy
+10.5281/zenodo.23855015,cern.zenodo,excluded: astronomy,"TESS transit times and updated ephemerides for HD 1397 b, WASP-161 b and WASP-193 b (2018–2026)",excluded: astronomy
+10.5281/zenodo.4662098,cern.zenodo,excluded: astronomy,The Emission Spectrum of the Hot Jupiter WASP-79b from HST/WFC3,excluded: astronomy
+10.5281/zenodo.7185299,cern.zenodo,excluded: astronomy,"Products and Models for ""Early Release Science of the Exoplanet WASP-39b with JWST NIRSpec G395H""",excluded: astronomy
+10.5281/zenodo.7388031,cern.zenodo,excluded: astronomy,"Products and Models for ""Early Release Science of the Exoplanet WASP-39b with JWST NIRSpec PRISM""",excluded: astronomy
+10.5281/zenodo.7392205,cern.zenodo,excluded: astronomy,"Products and Models for ""Early Release Science of the Exoplanet WASP-39b with JWST NIRISS""",excluded: astronomy
+10.25384/sage.c.6054884.v1,sage.journals,excluded: biomedical,Molecular Docking and Dynamics of Phytochemicals From Chinese Herbs With SARS-CoV-2 RdRp,excluded: biomedical
+10.6084/m9.figshare.1180130.v1,figshare.ars,excluded: biomedical,"Virulence diversity among bacteremic Aeromonas isolates:ex vivo, animal, and clinical infections",excluded: biomedical
+10.6084/m9.figshare.14280581,figshare.ars,excluded: biomedical,[Evaluation of the efficacy of the rigeneracon system in the treatment of calvary injuries in rats],excluded: biomedical
+10.6084/m9.figshare.28200997.v1,figshare.ars,excluded: biomedical,Additional file 8 of AGD1/USP10/METTL13 complexes enhance cancer stem cells proliferation and diminish the therapeutic effect of docetaxel via CD44 m6A modification in castration resistant prostate cancer,excluded: biomedical
+10.6084/m9.figshare.29872324.v1,figshare.ars,excluded: biomedical,"Brain connectome differences between attention deficit hyperactivity disorder (ADHD) and neurotypical children during visual attention: A study using a minimum spanning tree graph, multichannel EEG recording and machine learning",excluded: biomedical
+10.6084/m9.figshare.7369208.v1,figshare.ars,excluded: biomedical,Additional file 5: of Denosumab treatment is associated with the absence of circulating tumor cells in patients with breast cancer,excluded: biomedical
+10.6084/m9.figshare.c.3597434.v1,figshare.ars,excluded: biomedical,ADA3 regulates normal and tumor mammary epithelial cell proliferation through c-MYC,excluded: biomedical
+10.6084/m9.figshare.c.3601760.v1,figshare.ars,excluded: biomedical,A method for extracting electronic patient record data from practice management software systems used in veterinary practice,excluded: biomedical
+10.6084/m9.figshare.c.3623579_d2.v1,figshare.ars,excluded: biomedical,Additional file 1: Table S1. of Rubus occidentalis alleviates hyperalgesia induced by repeated intramuscular injection of acidic saline in rats,excluded: biomedical
+10.6084/m9.figshare.c.3625346_d7,figshare.ars,excluded: biomedical,Additional file 2: of WNT4 mediates estrogen receptor signaling and endocrine resistance in invasive lobular carcinoma cell lines,excluded: biomedical
+10.6084/m9.figshare.c.3812653.v1,figshare.ars,excluded: biomedical,Hi-C as a tool for precise detection and characterisation of chromosomal rearrangements and copy number variation in human tumours,excluded: biomedical
+10.6084/m9.figshare.c.4759088.v1,figshare.ars,excluded: biomedical,N-acetyl cysteine prevents pain and hypersensitivity of bleaching agents without affecting their aesthetic appeal; evidence from in vitro to animal studies and to human clinical trials,excluded: biomedical
+10.6084/m9.figshare.c.6612750.v1,figshare.ars,excluded: biomedical,DNA polymerase κ suppresses inflammation and inflammation-induced mutagenesis and carcinogenic potential in the colon of mice,excluded: biomedical
+10.6084/m9.figshare.c.7591311.v1,figshare.ars,excluded: biomedical,BABINE: An original and user-friendly scale for the simple and quick management of herb-drug interactions in clinical practice,excluded: biomedical
+10.6084/m9.figshare.c.8722505.v1,figshare.ars,excluded: biomedical,"Epigallocatechin-3-Gallate, the green tea polyphenol suppresses expression of CD31 and VEGFR2 and enhances the chemotherapeutic potential of irinotecan in AOM/DSS model of colorectal cancer in mice",excluded: biomedical
+10.13020/z2yx-dq24,umn.drum,excluded: chemistry,Data for refining copper concentrations using the Biotic Ligand Model to maximize zebra mussel control while minimizing non-target effects,excluded: chemistry
+10.17632/b2cny3gk5g.1,bl.mendeley,excluded: chemistry,"Research data for the manuscript ""Design of Low-Electron-Affinity Cations by Utilizing Superalkali motif as Ligands: A DFT Study of Hyperalkali Species X(Li3O)n+ (n = 2, 3; X = CN, BO2, SCN, N5, CO3)""",excluded: chemistry
+10.6084/m9.figshare.21968112,figshare.ars,excluded: chemistry,Assessment and validation of the p-QuEChERS sample preparation methodology for the analysis of >200 veterinary drugs in various animal-based food matrices,excluded: chemistry
+10.6084/m9.figshare.25304191,figshare.ars,excluded: chemistry,"Identification of the odorant binding proteins of Western Flower Thrips (Frankliniella occidentalis), characterization and binding analysis of FoccOBP3 with molecular modelling, molecular dynamics simulations and a confirmatory field trial",excluded: chemistry
+10.6084/m9.figshare.27949792.v1,figshare.ars,excluded: chemistry,Additional file 1 of Impact of inter-species hybridisation on antifungal drug response in the Saccharomyces genus,excluded: chemistry
+10.6084/m9.figshare.30112165.v1,figshare.ars,excluded: chemistry,Fungal Virulence Factors Datasets for IBD-Specific Antifungal Drug Discovery,excluded: chemistry
+10.6084/m9.figshare.33403357.v6,figshare.ars,excluded: chemistry,Supplementary tables and source data for “Pangenome-guided mining identifies bacterial-type Gdh2 shared among fungal pathogens as a virulence determinant and potential antifungal drug target”,excluded: chemistry
+10.6084/m9.figshare.c.3264103,figshare.ars,excluded: chemistry,Copper (I) iodide - catalyzed Amidation of Phenylboronic acids /Aryl Bromides Using 4-Dimethylaminopyridine as Ligand,excluded: chemistry
+10.6084/m9.figshare.c.3842143_d1.v1,figshare.ars,excluded: chemistry,Additional file 1: of Live-cell calcium imaging of adherent and non-adherent GL261 cells reveals phenotype-dependent differences in drug responses,excluded: chemistry
+10.6084/m9.figshare.c.4257062.v1,figshare.ars,excluded: chemistry,A new ALK isoform transported by extracellular vesicles confers drug resistance to melanoma cells,excluded: chemistry
+10.6084/m9.figshare.c.4300547.v1,figshare.ars,excluded: chemistry,Biosynthesis of flower-shaped Au nanoclusters with EGCG and their application for drug delivery,excluded: chemistry
+10.6084/m9.figshare.c.5872982,figshare.ars,excluded: chemistry,"An open-label phase 2 trial to assess the efficacy, safety and pharmacokinetics of lanthanum carbonate in hyperphosphatemic children and adolescents with chronic kidney disease undergoing dialysis",excluded: chemistry
+10.6084/m9.figshare.c.6712413,figshare.ars,excluded: chemistry,Pharmacokinetics of ivermectin metabolites and their activity against Anopheles stephensi mosquitoes,excluded: chemistry
+10.6084/m9.figshare.c.7138565,figshare.ars,excluded: chemistry,Pocket Crafter: a 3D generative modeling based workflow for the rapid generation of hit molecules in drug discovery,excluded: chemistry
+10.6084/m9.figshare.c.7146432.v1,figshare.ars,excluded: chemistry,"Chemodiversity, pharmacological activity, and biosynthesis of specialized metabolites from medicinal model fungi Ganoderma lucidum",excluded: chemistry
+10.5281/zenodo.10502019,cern.zenodo,excluded: collector attribution,"Linked collectors and determiners for: Four new species of Brueelia Kéler, 1936 (Phthiraptera: Ischnocera) from African hosts, with a redescription of Nirmus bicurvatus Piaget, 1880.",excluded: collector attribution
+10.5281/zenodo.10596162,cern.zenodo,excluded: collector attribution,"Linked collectors and determiners for: Description of two new micropterous species of Monasavuhygia Brailovsky, 1996 from the Fiji and Solomon Islands and a key to species (Heteroptera: Coreidae: Colpurini).",excluded: collector attribution
+10.5281/zenodo.10707467,cern.zenodo,excluded: collector attribution,Linked collectors and determiners for: Auckland Museum Land Vertebrates Collection.,excluded: collector attribution
+10.5281/zenodo.11052316,cern.zenodo,excluded: collector attribution,"Linked collectors and determiners for: Bryophytes from Praia da Vitória (Terceira, Azores, Portugal).",excluded: collector attribution
+10.5281/zenodo.11055353,cern.zenodo,excluded: collector attribution,"Linked collectors and determiners for: A new species of genus Trilocha Moore, [1860] from Great Nicobar Island, India (Lepidoptera, Bombycoidea, Bombycidae).",excluded: collector attribution
+10.5281/zenodo.11227065,cern.zenodo,excluded: collector attribution,"Linked collectors and determiners for: Taxonomy of Venezuelan water beetles in the genus Hydrochus Leach, 1817, and an analysis of male genitalia morphology (Coleoptera: Hydrochidae).",excluded: collector attribution
+10.5281/zenodo.11231227,cern.zenodo,excluded: collector attribution,Linked collectors and determiners for: Florida State Collection of Arthropods.,excluded: collector attribution
+10.5281/zenodo.12615697,cern.zenodo,excluded: collector attribution,Linked collectors and determiners for: A new species of Cintaroa from India and new records of Craspedophorus from Pakistan and the Philippines (Coleoptera: Carabidae: Panagaeini).,excluded: collector attribution
+10.5281/zenodo.13977996,cern.zenodo,excluded: collector attribution,"Linked collectors and determiners for: A new species of Orthophytum (Bromeliaceae) from Chapada Diamantina, Bahia, Brazil.",excluded: collector attribution
+10.5281/zenodo.18126384,cern.zenodo,excluded: collector attribution,Linked collectors and determiners for: New additions to the fauna of the superfamily Tephritoidea (Diptera) of Morocco.,excluded: collector attribution
+10.5281/zenodo.18126936,cern.zenodo,excluded: collector attribution,"Linked collectors and determiners for: Taxonomic revision of the southern hemisphere pygmy forget-me-not group (Myosotis; Boraginaceae) based on morphological, population genetic and climate-edaphic niche modelling data.",excluded: collector attribution
+10.5281/zenodo.18688873,cern.zenodo,excluded: collector attribution,Linked collectors and determiners for: Mammals in MZNA-VERT: pellet sampling.,excluded: collector attribution
+10.5281/zenodo.18695678,cern.zenodo,excluded: collector attribution,Linked collectors and determiners for: Darwin wasps of the subfamily Pimplinae (Hymenoptera: Ichneumonidae) of Mexico: Camptotypus genus-group.,excluded: collector attribution
+10.5281/zenodo.18696475,cern.zenodo,excluded: collector attribution,Linked collectors and determiners for: A problematic species complex for Lasioglossum subgeneric diagnostics in North America (Hymenoptera: Halictidae).,excluded: collector attribution
+10.5281/zenodo.22782566,cern.zenodo,excluded: collector attribution,"Linked collectors and determiners for: A new species of Ohilimia Strand, 1911 from New Guinea (Araneae: Salticidae).",excluded: collector attribution
+10.25384/sage.c.5123297.v1,sage.journals,excluded: engineering,Cr(VI) adsorption from aqueous streams on eggshell membranes of different birds used as biosorbents,excluded: engineering
+10.2905/jrc.bc9a84r,europ.data,excluded: engineering,"Process steam from Heavy fuel oil 90%; heat plant; consumption mix, at power plant; MJ, 90 % efficiency (Location: EU-27)",excluded: engineering
+10.2905/jrc.jm64m9g,europ.data,excluded: engineering,Very fine milled silica sand d50 = 20 micrometer; Production; at plant; median diameter of silica sand grains is 20 micrometers (Location: EU-27),excluded: engineering
+10.2905/jrc.qbyp2p0,europ.data,excluded: engineering,"Process steam from Light fuel oil 90 %; heat plant; consumption mix, at power plant; MJ, 90 % efficiency (Location: RO)",excluded: engineering
+10.5281/zenodo.12021231,cern.zenodo,excluded: engineering,PUDL Raw FERC Form 60,excluded: engineering
+10.5281/zenodo.17008863,cern.zenodo,excluded: engineering,Valorization of Crustacean Shell Waste from the Gulf of Urabá Region through Chitosan Nanoparticles and Chitin Nanocrystals: Assessment of Fertilizing and Biofungicidal Potential,excluded: engineering
+10.5281/zenodo.18448417,cern.zenodo,excluded: engineering,PUDL Raw EIA Form 860M,excluded: engineering
+10.5281/zenodo.19592911,cern.zenodo,excluded: engineering,Optimizing conditions for the reduction and stabilization of monodisperse silver nanoparticles by bioactive compounds of Verbenaceae plant extracts for biomedical applications,excluded: engineering
+10.5281/zenodo.19787331,cern.zenodo,excluded: engineering,PUDL Raw EIA Form 860M,excluded: engineering
+10.5281/zenodo.7126434,cern.zenodo,excluded: engineering,PUDL Raw FERC Form 60,excluded: engineering
+10.6084/m9.figshare.29780618,figshare.ars,excluded: engineering,Combined application of Azadirachta indica leaf extract and zerovalent iron nanoparticles (nZVI) enhances phytoremediation potential of Brassica napus L. in surgical industry wastewater,excluded: engineering
+10.6084/m9.figshare.33420226.v1,figshare.ars,excluded: engineering,Environmentally Relevant Concentrations of Nanomaterials Drive Photochemical Production of Reactive Species and Pollutant Degradation in Surface Water,excluded: engineering
+10.6084/m9.figshare.c.3263068,figshare.ars,excluded: engineering,Integrated assessment of ceria nanoparticle impacts on the freshwater bivalve Dreissena polymorpha,excluded: engineering
+10.6084/m9.figshare.c.3808579_d1.v1,figshare.ars,excluded: engineering,MOESM1 of Diversity of microbial carbohydrate-active enzymes in Danish anaerobic digesters fed with wastewater treatment sludge,excluded: engineering
+10.6084/m9.figshare.c.5446304,figshare.ars,excluded: engineering,Ecotoxicity evaluation of polymeric nanoparticles loaded with ascorbic acid for fish nutrition in aquaculture,excluded: engineering
+10.1594/pangaea.918800,pangaea.repository,excluded: environmental layer,"Topsoil temperature data with iButton sensor T_87 at Trail Valley Creek, Canada, 2016-10-04 to 2017-09-03",excluded: environmental layer
+10.17632/2k8ks8h8sy.1,bl.mendeley,excluded: environmental layer,Urban Tree Cover Dataset (UTCD),excluded: environmental layer
+10.17632/fyjshsnzyt.1,bl.mendeley,excluded: environmental layer,"Soil Properties and Vegetation Survey Data in the Kalamaili Nature Reserve, China",excluded: environmental layer
+10.17632/ngktbmt5c8,bl.mendeley,excluded: environmental layer,When Tree Cover Loss Rankings Diverge: Indicator Choice and Disturbance Profiles for Sustainable Landscape Monitoring in Indonesia (2001–2025),excluded: environmental layer
+10.18739/a2697008n,cdl.ucsb,excluded: environmental layer,"Ground-based biomass, LAI & NDVI measurements, Prudhoe Bay, Alaska (AGC Data Report 24-02)",excluded: environmental layer
+10.3886/e249110,gesis.icpsr,excluded: environmental layer,"Philadelphia park tree cover data, 1959-2018",excluded: environmental layer
+10.5066/p14xblpb,usgs.prod,excluded: environmental layer,"Stream stage, stream temperature, and climate metrics for 30 streams spanning land use and management gradients in the Maryland-Washington, DC-Virginia Developed Piedmont Region, 2024",excluded: environmental layer
+10.5281/zenodo.15720622,cern.zenodo,excluded: environmental layer,30 m Normalized Difference Vegetation Index Maps of Pure Pixels over China for Estimation of Fractional Vegetation Cover (2014),excluded: environmental layer
+10.5281/zenodo.17573406,cern.zenodo,excluded: environmental layer,"Data and code for ""Beyond 'few winners, many losers': land use drives contrasting impacts across the tree of life"" — Pinho et al submitted",excluded: environmental layer
+10.5281/zenodo.19009469,cern.zenodo,excluded: environmental layer,"NASA CMS: Tree Canopy Cover and Canopy Height at 1-Meter Resolution in Maine, USA – Part 3",excluded: environmental layer
+10.5285/a382af78-129e-4326-a561-d3034b72c4a3,bl.nerc,excluded: environmental layer,"Land Cover Map 2007 (25m raster, GB)",excluded: environmental layer
+10.6084/m9.figshare.22547140.v2,figshare.ars,excluded: environmental layer,"Data and code for figures for ""Conserving Southeast Asian trees requires mitigating both climate and land-use change""",excluded: environmental layer
+10.6084/m9.figshare.32928860,figshare.ars,excluded: environmental layer,Intensive land use reduced global vegetation stability over the past two millennia,excluded: environmental layer
+10.6084/m9.figshare.5181481,figshare.ars,excluded: environmental layer,Relationships of Agricultural Land Use to an Expanded Road Network within Tropical Forest Landscapes of Cameroon and Republic of the Congo,excluded: environmental layer
+10.6084/m9.figshare.5644720,figshare.ars,excluded: environmental layer,IDENTIFICATION OF DESERTIFICATION- SENSITIVE AREAS IN THE BRAZILIAN NORTHEAST THROUGH VEGETATION INDICES,excluded: environmental layer
+10.25442/hku.26044381.v1,figshare.hku,excluded: molecular,"Supporting data for ""Pylogenomics and comparative transcriptomics of selected clades in the early divergent angiosperm family Annonaceae: unlocking patterns of flora evolution, pollination ecology, and evolutionary diversification""",excluded: molecular
+10.5281/zenodo.10518938,cern.zenodo,excluded: molecular,"Description of Navicula vanseea sp. nov., a new species of diatom from the highly alkaline Lake Van (Republic of Türkiye) with complete characterization of its organellar genomes and multigene phylogeny",excluded: molecular
+10.5281/zenodo.11206496,cern.zenodo,excluded: molecular,StArt Protocol for systematic review: Use of CRISPR technology in gene editing for tolerance to biotic factors in plants: A systematic review.,excluded: molecular
+10.5281/zenodo.20409587,cern.zenodo,excluded: molecular,IG receptor germline set for species: Human set_name: IGH_VDJ,excluded: molecular
+10.6084/m9.figshare.12022083,figshare.ars,excluded: molecular,Additional file 2 of Transcriptomic profiling of Solanum peruvianum LA3858 revealed a Mi-3-mediated hypersensitive response to Meloidogyne incognita,excluded: molecular
+10.6084/m9.figshare.16829365.v1,figshare.ars,excluded: molecular,Additional file 7 of The gut microbiome and metabolome of Himalayan Griffons (Gyps himalayensis): insights into the adaptation to carrion-feeding habits in avian scavengers,excluded: molecular
+10.6084/m9.figshare.22598771,figshare.ars,excluded: molecular,Additional file 6 of A framework for the targeted recruitment of crop-beneficial soil taxa based on network analysis of metagenomics data,excluded: molecular
+10.6084/m9.figshare.31077829,figshare.ars,excluded: molecular,"Genome annotation of three Myriapoda species; Scolopendra cingulata, Scutigera coleoptrata, Archispirostreptus syriacus",excluded: molecular
+10.6084/m9.figshare.7576805.v1,figshare.ars,excluded: molecular,Additional file 16: of The genome-wide transcriptional consequences of the nullisomic-tetrasomic stocks for homoeologous group 7 in bread wheat,excluded: molecular
+10.6084/m9.figshare.c.3607115,figshare.ars,excluded: molecular,De novo sequencing and assembly analysis of transcriptome in the Sodom apple (Calotropis gigantea),excluded: molecular
+10.6084/m9.figshare.c.3642623_d4.v1,figshare.ars,excluded: molecular,Additional file 2: of Exploring transcriptomic diversity in muscle revealed that cellular signaling pathways mainly differentiate five Western porcine breeds,excluded: molecular
+10.6084/m9.figshare.c.3810526_d4,figshare.ars,excluded: molecular,Additional file 13: of Genome analysis of Diploscapter coronatus: insights into molecular peculiarities of a nematode with parthenogenetic reproduction,excluded: molecular
+10.6084/m9.figshare.c.3904504_d17.v1,figshare.ars,excluded: molecular,Additional file 8: of Identification of 15 candidate structured noncoding RNA motifs in fungi by comparative genomics,excluded: molecular
+10.6084/m9.figshare.c.3945952.v1,figshare.ars,excluded: molecular,Transcriptomic analysis of wound xylem formation in Pinus canariensis,excluded: molecular
+10.6084/m9.figshare.c.7992302.v1,figshare.ars,excluded: molecular,Improving genomic prediction for plant disease using environmental covariates,excluded: molecular
+10.1594/pangaea.107747,pangaea.repository,excluded: paleoclimate proxy,Stable isotope analysis on planktic foraminifera in sediment core GIK16856-2,excluded: paleoclimate proxy
+10.1594/pangaea.358928,pangaea.repository,excluded: paleoclimate proxy,Stable isotopes measured on foraminifera from the 120 kyr time slice reconstruction in sediment core RC13-205,excluded: paleoclimate proxy
+10.1594/pangaea.688475,pangaea.repository,excluded: paleoclimate proxy,Stable carbon and oxygen isotope ratios of Late Miocene and Early Pliocene foraminifera from the Southwest Pacific,excluded: paleoclimate proxy
+10.1594/pangaea.746217,pangaea.repository,excluded: paleoclimate proxy,(Table 3) Stable oxygen and carbon isotope ratios of foraminifera from ODP Site 108-658,excluded: paleoclimate proxy
+10.1594/pangaea.759622,pangaea.repository,excluded: paleoclimate proxy,(Table 8) Oxygen and carbon isotope ratios of benthic and planktic foraminifera from ODP Hole 119-744A,excluded: paleoclimate proxy
+10.1594/pangaea.877641,pangaea.repository,excluded: paleoclimate proxy,Stable isotopes on benthic foraminifera of sediment core GeoB16202-2,excluded: paleoclimate proxy
+10.1594/pangaea.931108,pangaea.repository,excluded: paleoclimate proxy,Benthic and planktic foraminiferal isotope data from ODP Site 184-1146,excluded: paleoclimate proxy
+10.1594/pangaea.934419,pangaea.repository,excluded: paleoclimate proxy,"Benthic foraminiferal, Mg/Ca-based, paleotemperatures spanning the Cenozoic from ODP Site 121-757",excluded: paleoclimate proxy
+10.1594/pangaea.940242,pangaea.repository,excluded: paleoclimate proxy,Stable oxygen and carbon isotope ratios measured on groups of four shells of Neogloboquadrina pachyderma from Irminger Sea sediment trap time series,excluded: paleoclimate proxy
+10.1594/pangaea.986793,pangaea.repository,excluded: paleoclimate proxy,"Coccolith assemblage, planktonic foraminifera assemblage, planktonic and benthic foraminifera stable isotopes, carbonate and organic matter content for sediment core MD04-2718",excluded: paleoclimate proxy
+10.25921/nycg-vp29,noaa.ncei,excluded: paleoclimate proxy,NOAA/WDS Paleoclimatology - Heron Island Reef Isopora Coral d18O and Sr/Ca Data 1971-2012 CE,excluded: paleoclimate proxy
+10.25921/x33w-7q50,noaa.ncei,excluded: paleoclimate proxy,"NOAA/WDS Paleoclimatology - Lingyang Reef, Yongle Atoll South China Sea Coral, Sr/Ca, 1994-2013 CE",excluded: paleoclimate proxy
+10.5281/zenodo.20737904,cern.zenodo,excluded: paleoclimate proxy,Late Cretaceous Foraminifera-bound Organic Matter Nitrogen Isotopes,excluded: paleoclimate proxy
+10.5281/zenodo.23044954,cern.zenodo,excluded: paleoclimate proxy,"Planktic foraminifera data, SST and Pexp reconstructions, Isotopic data from site U1587, Iberian Margin MIS 7-5",excluded: paleoclimate proxy
+10.5281/zenodo.7343671,cern.zenodo,excluded: paleoclimate proxy,Calcium isotope ratios of malformed foraminifera reveal biocalcification stress preceded Oceanic Anoxic Event 2,excluded: paleoclimate proxy
+10.1594/pangaea.971953,pangaea.repository,excluded: remote sensing,"Satellite Color Images, Vegetation Indices, and Metabolism Indices from Demmin, Germany from 1985 – 2023",excluded: remote sensing
+10.17632/4hh45vkp38.4,bl.mendeley,excluded: remote sensing,Deep learning-based early weed segmentation using motion blurred UAV images of sorghum fields,excluded: remote sensing
+10.18739/a2n29p87d,cdl.ucsb,excluded: remote sensing,"Orthomosaics and Digital Surface Model of ""Northern Shruburbia"", Sagwon, Alaska on 23 July, 2025",excluded: remote sensing
+10.2909/1324f17f-84d9-4413-b393-d8307d7c28f6,europ.data,excluded: remote sensing,Medium Resolution Vegetation Phenology and Productivity: Season minimum value 2000-2025 (raster 392m),excluded: remote sensing
+10.3334/ornldaac/1335,esdis.ornl,excluded: remote sensing,"FLUXNET Canada Research Network - Canadian Carbon Program Data Collection, 1993-2014",excluded: remote sensing
+10.4121/uuid:c2d4ec46-a4d0-445c-99e9-58e0e3f86038,delft.data4tu,excluded: remote sensing,"Data underlying the research of: Improved understanding of the link between catchment-scale vegetation accessible storage and satellite-derived Soil Water Index. (Bouaziz et al. 2020, Water Resources Research)",excluded: remote sensing
+10.5281/zenodo.18692354,cern.zenodo,excluded: remote sensing,The BAMBI Dataset: Multimodal Nadir UAV-Recordings of Forest Wildlife (Part 1),excluded: remote sensing
+10.5281/zenodo.20763295,cern.zenodo,excluded: remote sensing,"Data and code for ""Landslide susceptibility peaks at intermediate vegetation density: a global satellite analysis of critical NDVI thresholds""",excluded: remote sensing
+10.5281/zenodo.24092604,cern.zenodo,excluded: remote sensing,"Dataset for: Deciding where to plant first: prioritising urban greening with street-level and satellite air pollution evidence in Surat, India",excluded: remote sensing
+10.5281/zenodo.5704852,cern.zenodo,excluded: remote sensing,Global canopy top height estimates from GEDI LIDAR waveforms for 2019,excluded: remote sensing
+10.6073/pasta/4927df6c19983a911e156bc11bf10d2b,edi.edi,excluded: remote sensing,Tree Inventories for Validating Terrestrial Lidar Measurements at Harvard Forest 2007-2014,excluded: remote sensing
+10.6084/m9.figshare.26378761,figshare.ars,excluded: remote sensing,Monitoring vegetation health in Australia using remote sensing: a case study using eucalypts,excluded: remote sensing
+10.6084/m9.figshare.30380818.v1,figshare.ars,excluded: remote sensing,"Dataset for manuscript ""Integrating landscape metrics and remote sensing for long-term land-use change assessment to develop a quantitative framework for monitoring watershed degradation""",excluded: remote sensing
+10.6084/m9.figshare.30906932,figshare.ars,excluded: remote sensing,Thermal drones aid to uncover nocturnal subgrouping patterns of a diurnal primate,excluded: remote sensing
+10.7266/n74t6gft,tdl.griidc,excluded: remote sensing,1996 southeastern Louisiana marsh Normalized Difference Vegetation Index (NDVI) phenology record from Landsat 5 TM of Path 22 and Rows 39 and 40,excluded: remote sensing
+10.5281/zenodo.22959845,cern.zenodo,excluded: software,Code for: Environmental resource space shapes plant green-up and green-down in temperate and boreal ecosystems,excluded: software
+10.5281/zenodo.23250621,cern.zenodo,excluded: software,"Data and code for: ""Converting gene symbols from human to mouse, frog, zebrafish and yeast: a benchmark of 30 orthology methods and 5 large language models""",excluded: software
+10.5281/zenodo.24112733,cern.zenodo,excluded: software,"Code, splits and per-image predictions for ""Where does the laboratory-to-field gap come from? A controlled decomposition for apple and maize leaf-disease classifiers trained on PlantVillage""",excluded: software
+10.5281/zenodo.24154061,cern.zenodo,excluded: software,code for FL non-native species study,excluded: software
+10.6084/m9.figshare.12763437.v1,figshare.ars,excluded: software,Matlab code from The dynamics of trait variance in multi-species communities,excluded: software
+10.6084/m9.figshare.13048004.v1,figshare.ars,excluded: software,R script,excluded: software
+10.6084/m9.figshare.22067400.v1,figshare.ars,excluded: software,R script from Turn-taking in human face-to-face interaction is multimodal: gaze direction and manual gestures aid the coordination of turn transitions,excluded: software
+10.6084/m9.figshare.22666234,figshare.ars,excluded: software,"Code to reproduce ""Geographic and temporal distance-decay relationships across taxa""",excluded: software
+10.6084/m9.figshare.24807399,figshare.ars,excluded: software,Code for analytical model from When norm change hurts,excluded: software
+10.6084/m9.figshare.24807399.v1,figshare.ars,excluded: software,Code for analytical model from When norm change hurts,excluded: software
+10.6084/m9.figshare.30061107.v1,figshare.ars,excluded: software,R Code from Better together than alone: sociality mitigates the negative impact of early family disruption on adult problem-solving performance in zebra finches,excluded: software
+10.6084/m9.figshare.32159061.v1,figshare.ars,excluded: software,Script R.,excluded: software
+10.6084/m9.figshare.5896867.v1,figshare.ars,excluded: software,R code from The effect of bilocal dispersal on rates of cumulative cultural evolution,excluded: software
+10.6084/m9.figshare.8324309.v2,figshare.ars,excluded: software,R Code from Hierarchical social modularity in gorillas.,excluded: software
+10.6084/m9.figshare.c.3666502_d65.v2,figshare.ars,excluded: software,Matlab code for audio segmentation and noise removal,excluded: software
+10.5281/zenodo.13628963,cern.zenodo,excluded: spam,"Does It Really Work Nature's Remedy Fungi Remover Australia: 100% Safe Results, Benefits? {Buy Now}",excluded: spam
+10.6084/m9.figshare.c.7148968,figshare.ars,excluded: spam,"""APOTIK OBAT ABORSI DI SURABAYA WA/TLP: 0823 1065 4566 JUAL OBAT CYTOTEC ASLI DI SURABAYA""",excluded: spam
+10.6084/m9.figshare.c.7148968.v1,figshare.ars,excluded: spam,"""APOTIK OBAT ABORSI DI SURABAYA WA/TLP: 0823 1065 4566 JUAL OBAT CYTOTEC ASLI DI SURABAYA""",excluded: spam
+10.6084/m9.figshare.c.7148980,figshare.ars,excluded: spam,"""APOTIK OBAT ABORSI DI PROBOLINGGO WA/TLP: 0823 1065 4566 JUAL OBAT CYTOTEC ASLI DI PROBOLINGGO""",excluded: spam
+10.6084/m9.figshare.c.7148980.v1,figshare.ars,excluded: spam,"""APOTIK OBAT ABORSI DI PROBOLINGGO WA/TLP: 0823 1065 4566 JUAL OBAT CYTOTEC ASLI DI PROBOLINGGO""",excluded: spam
+10.6084/m9.figshare.c.7149946,figshare.ars,excluded: spam,"""APOTIK OBAT ABORSI DI SURAKARTA WA/TLP: 0823 1065 4566 JUAL OBAT CYTOTEC ASLI DI SURAKARTA""",excluded: spam
+10.6084/m9.figshare.c.7149946.v1,figshare.ars,excluded: spam,"""APOTIK OBAT ABORSI DI SURAKARTA WA/TLP: 0823 1065 4566 JUAL OBAT CYTOTEC ASLI DI SURAKARTA""",excluded: spam
+10.6084/m9.figshare.c.7149952,figshare.ars,excluded: spam,"""APOTIK OBAT ABORSI DI SEMARANG WA/TLP: 0823 1065 4566 JUAL OBAT CYTOTEC ASLI DI SEMARANG""",excluded: spam
+10.6084/m9.figshare.c.7149952.v1,figshare.ars,excluded: spam,"""APOTIK OBAT ABORSI DI SEMARANG WA/TLP: 0823 1065 4566 JUAL OBAT CYTOTEC ASLI DI SEMARANG""",excluded: spam
+10.6084/m9.figshare.c.7150177,figshare.ars,excluded: spam,"""APOTIK OBAT ABORSI DI JAKARTA BARAT WA/TLP: 0823 1065 4566 JUAL OBAT CYTOTEC ASLI DI JAKARTA BARAT""",excluded: spam
+10.6084/m9.figshare.c.7150177.v1,figshare.ars,excluded: spam,"""APOTIK OBAT ABORSI DI JAKARTA BARAT WA/TLP: 0823 1065 4566 JUAL OBAT CYTOTEC ASLI DI JAKARTA BARAT""",excluded: spam
+10.6084/m9.figshare.c.7150189,figshare.ars,excluded: spam,"""APOTIK OBAT ABORSI DI TANGERANG SELATAN WA/HP: 0823 1065 4566 JUAL OBAT CYTOTEC ASLI DI TANGERANG SELATAN""",excluded: spam
+10.6084/m9.figshare.c.7150189.v1,figshare.ars,excluded: spam,"""APOTIK OBAT ABORSI DI TANGERANG SELATAN WA/HP: 0823 1065 4566 JUAL OBAT CYTOTEC ASLI DI TANGERANG SELATAN""",excluded: spam
+10.6084/m9.figshare.c.7150237,figshare.ars,excluded: spam,"""APOTIK OBAT ABORSI DI SERANG WA/TLP: 0823 1065 4566 JUAL OBAT CYTOTEC ASLI DI SERANG""",excluded: spam
+10.6084/m9.figshare.c.7150237.v1,figshare.ars,excluded: spam,"""APOTIK OBAT ABORSI DI SERANG WA/TLP: 0823 1065 4566 JUAL OBAT CYTOTEC ASLI DI SERANG""",excluded: spam
+10.25625/c06dff/0grjfn,subgoe.gro,file of a dataset excluded by its title,14500_B11_canopy cover of tree islands from UAV_1.1.3.xml,file of a dataset excluded by its title
+10.25625/c06dff/vhx8zn,subgoe.gro,file of a dataset excluded by its title,14500_B11_canopy cover of tree islands from UAV_1.1.3.html,file of a dataset excluded by its title
+10.5441/001/1.649s6f21/1,tib.ukon,file of a dataset excluded by its title,Foraging habitat of white-tailed tropicbirds (data from Santos et al. 2019),file of a dataset excluded by its title
+10.5441/001/1.649s6f21/2,tib.ukon,file of a dataset excluded by its title,Foraging habitat of white-tailed tropicbirds (data from Santos et al. 2019)-reference-data,file of a dataset excluded by its title
+10.5441/001/1.f3550b4f/1,tib.ukon,file of a dataset excluded by its title,Migratory Burchell's zebra (Equus burchellii) in northern Botswana,file of a dataset excluded by its title
+10.5441/001/1.f3550b4f/2,tib.ukon,file of a dataset excluded by its title,Migratory Burchell's zebra (Equus burchellii) in northern Botswana-reference data,file of a dataset excluded by its title
+10.7910/dvn/bb0qqk/aqfge0,gdcc.harvard-dv,file of a dataset excluded by its title,A library of 22 compounds of plant origin known to have antiviral activity was obtained from the PubChem database.tab,file of a dataset excluded by its title
+10.7910/dvn/bdma7a/7tuwqb,gdcc.harvard-dv,file of a dataset excluded by its title,plant-SynNet-b5m25s5-2cols-simple-infoclusters-profiled,file of a dataset excluded by its title
+10.7910/dvn/bdma7a/9sb6r1,gdcc.harvard-dv,file of a dataset excluded by its title,plants-default,file of a dataset excluded by its title
+10.7910/dvn/bdma7a/gvpg6u,gdcc.harvard-dv,file of a dataset excluded by its title,Plants-SynNet-b5m25s5-2cols-simple-infoclusters,file of a dataset excluded by its title
+10.7910/dvn/bdma7a/jx6855,gdcc.harvard-dv,file of a dataset excluded by its title,AllBlocks-1-animal,file of a dataset excluded by its title
+10.7910/dvn/bdma7a/z8vebb,gdcc.harvard-dv,file of a dataset excluded by its title,animal-default,file of a dataset excluded by its title
+10.7910/dvn/nmmnpl/ub4p26,gdcc.harvard-dv,file of a dataset excluded by its title,"32. Grace, Delia -Tree-cover transition in Northwest VN.pdf",file of a dataset excluded by its title
+10.7910/dvn/oanzc4/pvznil,gdcc.harvard-dv,file of a dataset excluded by its title,"A. Degrande, M. Chiatoh & al., 2010. Socio economic survey on medicinal plants uses in Northwest region of cameroon.tab",file of a dataset excluded by its title
+10.5281/zenodo.10235459,cern.zenodo,museum objects,Fish Tail Point Variation XCB-105-2927,museum objects
+10.5281/zenodo.10236094,cern.zenodo,museum objects,Abandoned Water Treatment Plant,museum objects
+10.5281/zenodo.10260932,cern.zenodo,museum objects,Shiv Ling with snake & Trisul,museum objects
+10.5281/zenodo.10264162,cern.zenodo,museum objects,Events Centre Tree,museum objects
+10.5281/zenodo.10266321,cern.zenodo,museum objects,Old Tree Stump,museum objects
+10.5281/zenodo.10283522,cern.zenodo,museum objects,XCB-003-809 Fish Tail Point Base,museum objects
+10.5281/zenodo.10297243,cern.zenodo,museum objects,Vintage Animal Hide Satchel,museum objects
+10.5281/zenodo.10299418,cern.zenodo,museum objects,Sea Mammal Bone Tool XCB-105-4057,museum objects
+10.5281/zenodo.10334136,cern.zenodo,museum objects,Frog Model,museum objects
+10.5281/zenodo.10353960,cern.zenodo,museum objects,Skull 3D Scan - Artec Spider,museum objects
+10.5281/zenodo.20223439,cern.zenodo,museum objects,Cat Brain,museum objects
+10.5281/zenodo.20244140,cern.zenodo,museum objects,Painted mummy case of Denit-en-Khonsu,museum objects
+10.5281/zenodo.20424056,cern.zenodo,museum objects,Gemma in agata con uccello Agate gem with a bird Sec. I d.C. 1st century A.D. - Processed raw model - Aldrovandi Digital Twin,museum objects
+10.5281/zenodo.21247838,cern.zenodo,museum objects,Woman with Locks (Flora),museum objects
+10.5281/zenodo.21487564,cern.zenodo,museum objects,"Funeral banquet with Ceres, Neptune and Arion",museum objects
+10.1594/pangaea.509819,pangaea.repository,no organism group in title or subjects,"Physical oceanography at station Rigel-1 from date 2005-07-28, Chipana, Chile",no organism group in title or subjects
+10.1594/pangaea.910957,pangaea.repository,no organism group in title or subjects,"Physical oceanography, CFC-11 and CFC-12 measured on water bottle samples during Maria S. Merian cruise MSM21/2",no organism group in title or subjects
+10.1594/pangaea.917955,pangaea.repository,no organism group in title or subjects,Oceanographic profile of CTD cast K180528_TowYo_001_Cast_018,no organism group in title or subjects
+10.17632/mfv9ypfkdh,bl.mendeley,no organism group in title or subjects,Data for: Determining and mapping the spatial mismatch between soil and rice Cd pollution based on a decision tree model,no organism group in title or subjects
+10.24432/c5fs4c,cdl.uci,no organism group in title or subjects,Water Treatment Plant,no organism group in title or subjects
+10.25917/5e84048f38cb7,ardcx.curtin,no organism group in title or subjects,xenotime sample (Sample BD 100 147-3 E / IGSN XXAB0016X) from the Neal McNaughton Legacy Collection SHRIMP mount 03-39 (IGSN XXAB0016U),no organism group in title or subjects
+10.25917/5e840eba4c27e,ardcx.curtin,no organism group in title or subjects,xenotime sample (Sample 142046-10 / IGSN XXAB0025K) from the Neal McNaughton Legacy Collection SHRIMP mount C-79 (IGSN XXAB0025I),no organism group in title or subjects
+10.5061/dryad.63xsj3vfg,dryad.dryad,no organism group in title or subjects,Multimodal profiling reveals distinct endothelial activation pathways regulated by flow and heparan sulfate,no organism group in title or subjects
+10.5065/jhex-0r57,ucar.ucar,no organism group in title or subjects,"ICARUS Chamber Experiment: NCAR_20050923_ETHYL ACETATE_Chlorine radical_No Seed_Cl2 / Ethyl Acetate Oxidation, 273 K, 300 Torr O2",no organism group in title or subjects
+10.5281/zenodo.11518305,cern.zenodo,no organism group in title or subjects,Monthly production and open-circuit string voltage measurements after 10-year operation of three photovoltaic plants in Southern Spain affected by severe potential-induced degradation,no organism group in title or subjects
+10.5281/zenodo.20786334,cern.zenodo,no organism group in title or subjects,"Annotated and processed sequencing data, metadata table, RMD script files, associated RDS files, FISH metadata, and BioRender licenses related to NMICROBIOL-26020818A.",no organism group in title or subjects
+10.5281/zenodo.24030843,cern.zenodo,no organism group in title or subjects,AI Buildout Frontier · Territory index: where the records of the world data-center and power-plant layers lie in the project's boundary frame (ADM0–ADM2) · v0.2.0,no organism group in title or subjects
+10.6084/m9.figshare.1233912.v1,figshare.ars,no organism group in title or subjects,Open Science Peer Review Oath,no organism group in title or subjects
+10.6084/m9.figshare.13296266.v1,figshare.ars,no organism group in title or subjects,Intestinal flora date-Group_NCD_HFD_LFBE.zip,no organism group in title or subjects
+10.6084/m9.figshare.c.4827558,figshare.ars,no organism group in title or subjects,Predictors of Beta-Hexachlorocyclohexane blood levels among people living close to a chemical plant and an illegal dumping site,no organism group in title or subjects
+10.3886/e155161v13,gesis.icpsr,social-science records of a republisher,Advance Layoff Notice Data from the WARN Act,social-science records of a republisher
+10.3886/e155161v5,gesis.icpsr,social-science records of a republisher,Advance Layoff Notice Data from the WARN Act,social-science records of a republisher
+10.3886/e155161v70,gesis.icpsr,social-science records of a republisher,Advance Layoff Notice Data from the WARN Act,social-science records of a republisher
+10.3886/e155161v89,gesis.icpsr,social-science records of a republisher,Advance Layoff Notice Data from the WARN Act,social-science records of a republisher
+10.3886/e156921v1,gesis.icpsr,social-science records of a republisher,Plant-Meats and Food Rifts,social-science records of a republisher
+10.3886/e196461v1,gesis.icpsr,social-science records of a republisher,Data and code for: The Social Costs of Keystone Species Collapse: Evidence From The Decline of Vultures in India,social-science records of a republisher
+10.3886/e246915v1,gesis.icpsr,social-science records of a republisher,"Latent Motives, Information Framing, and Willingness to Pay for Animal Welfare in Poultry Production",social-science records of a republisher
+10.3886/icpsr06550.v2,gesis.icpsr,social-science records of a republisher,"CBS News/New York Times Monthly Poll, April 1995",social-science records of a republisher
+10.3886/icpsr06684,gesis.icpsr,social-science records of a republisher,"ABC News/Washington Post Government Shutdown Poll, November 1995",social-science records of a republisher
+10.3886/icpsr09245,gesis.icpsr,social-science records of a republisher,"ABC News ""20/20"" Fur Poll, March 1989",social-science records of a republisher
+10.3886/icpsr2004,gesis.icpsr,social-science records of a republisher,"ABC News/Washington Post Post-Democratic Convention Poll, September 1996",social-science records of a republisher
+10.3886/icpsr2490,gesis.icpsr,social-science records of a republisher,"ABC News ""Nightline"" GOP Strategy Poll, May 1998",social-science records of a republisher
+10.3886/icpsr310329,gesis.icpsr,social-science records of a republisher,Soft Infrastructure and the Location Choice of Multinational Firms: Evidence from Japanese Investment in the United States in the 1980s,social-science records of a republisher
+10.3886/icpsr34459.v1,gesis.icpsr,social-science records of a republisher,"CBS News/60 Minutes/Vanity Fair National Poll, September #2, 2011",social-science records of a republisher
+10.3886/icpsr34589,gesis.icpsr,social-science records of a republisher,"CBS News National Poll, January #1, 2012",social-science records of a republisher
+10.13016/cqrj-abpi,umd.lib,text records,Point Lookout Sea-Level Rise Resilience Design Plan,text records
+10.13016/m2000037c,umd.lib,text records,Development of Approaches to Common Cause Dependencies with Applications to Multi-Unit Nuclear Power Plant,text records
+10.13016/m24t6f540,umd.lib,text records,Bioremediation Of Chlorinated Toxic Chemicals Using Plant: Microbial Interactions,text records
+10.13016/m2apq1-wkgj,umd.lib,text records,"NESTING HABITAT, FOOD RESOURCE AVAILABILITY, AND LONG-TERM OCCUPANCY DYNAMICS IN THE ENDANGERED FLORIDA GRASSHOPPER SPARROW (AMMODRAMUS SAVANNARUM FLORIDANUS)",text records
+10.13016/m2n29p94w,umd.lib,text records,"Investigation of the trophic relationship between Polydora websteri and its host, the oyster Crassostrea virginica",text records
+10.13130/rd_unimi/wmm4gw/0gy6tr,crui.unimi,text records,FISH-AI_WP4.6_IOLR_CYTOTOXICITY_RTdi.pptx,text records
+10.18419/opus-11551,tib.ubs,text records,State of the art of the co-incineration of waste-derived fuels and raw materials in clinker/cement plants,text records
+10.22028/d291-34789,tib.sulbdoi,text records,Further development of a liquid chromatography-high-resolution mass spectrometry/mass spectrometry-based strategy for analyzing eight biomarkers in human urine indicating toxic mushroom or Ricinus communis ingestions,text records
+10.22028/d291-35427,tib.sulbdoi,text records,"Toxicokinetics of U-47700, tramadol, and their main metabolites in pigs following intravenous administration: is a multiple species allometric scaling approach useful for the extrapolation of toxicokinetic parameters to humans?",text records
+10.34944/dspace/9981,tul.scholarshare,text records,Sexual dimorphism in the methane seep-dwelling Costa Rican yeti crab Kiwa puravida (Decapoda: Anomura: Kiwaidae),text records
+10.5167/uzh-135376,ethz.zora,text records,"Neue Pflanzenzüchtungstechniken für die Schweizer Landwirtschaft – grosses Potenzial, offene Zukunft",text records
+10.5255/ukda-sn-857597,bl.ukda,text records,"New Arenas for Civic Expansion: Humans, Animals and Artificial Intelligence, 2020-2024",text records
+10.6084/m9.figshare.1226415,figshare.ars,text records,Efficacy of Plant Extracts on the Germination of Wheat Seeds,text records
+10.6084/m9.figshare.1381399.v1,figshare.ars,text records,Management of root Knot Nematode (Meloidogyne Incognita) using Neem (Azadiractha Indica),text records
+10.6084/m9.figshare.1518518.v1,figshare.ars,text records,"The Importance of the Chemical Composition of Henna Tree Leaves (Lawsonia inermis) and its Ability to Eliminate Tinea pedis, with Reference to the Extent of Usage and Storage in the Saudi Society, Taif, KSA",text records
+10.17632/7c5htbczy5.1,bl.mendeley,version of a dataset excluded by its title,"Data for ""Biomass production from abandoned semi-natural grasslands in northern Europe conflicts with biodiversity conservation goals""",version of a dataset excluded by its title
+10.17632/gs5632dzbc.1,bl.mendeley,version of a dataset excluded by its title,"Raw data.Immunohistochemistry, RNA expression and lab. values per experimental animal.",version of a dataset excluded by its title
+10.5281/zenodo.23723115,cern.zenodo,version of a dataset excluded by its title,Shared patterns of repeat load in homologous gene neighborhoods across animal lineages: data and reproducibility materials,version of a dataset excluded by its title
+10.5281/zenodo.5775266,cern.zenodo,version of a dataset excluded by its title,Aspergillus fumigatus pangenome dataset,version of a dataset excluded by its title
+10.6084/m9.figshare.13710145.v1,figshare.ars,version of a dataset excluded by its title,Leaf chlorophyll content,version of a dataset excluded by its title
+10.6084/m9.figshare.22581151.v4,figshare.ars,version of a dataset excluded by its title,Long- and short-read RNA sequencing from five reproductive organs of boar,version of a dataset excluded by its title
+10.6084/m9.figshare.24543055.v1,figshare.ars,version of a dataset excluded by its title,番茄代谢组数据,version of a dataset excluded by its title
+10.6084/m9.figshare.25678317.v2,figshare.ars,version of a dataset excluded by its title,code and environment data,version of a dataset excluded by its title
+10.6084/m9.figshare.26046853.v1,figshare.ars,version of a dataset excluded by its title,Supplemental Data for Centromeric Region Analysis of Cerasus speciosa,version of a dataset excluded by its title
+10.6084/m9.figshare.26831158.v1,figshare.ars,version of a dataset excluded by its title,指式柚子,version of a dataset excluded by its title
+10.6084/m9.figshare.3408193.v1,figshare.ars,version of a dataset excluded by its title,David_et_al_2016.pdf,version of a dataset excluded by its title
+10.6084/m9.figshare.4789759.v2,figshare.ars,version of a dataset excluded by its title,Corn Mars paper,version of a dataset excluded by its title
+10.6084/m9.figshare.5099875.v1,figshare.ars,version of a dataset excluded by its title,S1_Data Set.xlsx,version of a dataset excluded by its title
+10.6084/m9.figshare.762454.v1,figshare.ars,version of a dataset excluded by its title,Botany 2013,version of a dataset excluded by its title
+10.6084/m9.figshare.7725668.v1,figshare.ars,version of a dataset excluded by its title,Untitled Item,version of a dataset excluded by its title

@@ -15,7 +15,18 @@ bd_filter(
   tier = NULL,
   supplements = TRUE,
   core = FALSE,
-  text = NULL
+  text = NULL,
+  exclude = NULL,
+  group = NULL,
+  repository = NULL,
+  licence = NULL,
+  open_licence = FALSE,
+  record_class = NULL,
+  creator = NULL,
+  min_citations = NULL,
+  min_downloads = NULL,
+  has_doi = NULL,
+  known_issues = TRUE
 )
 }
 \arguments{
@@ -31,13 +42,14 @@ bd_filter(
 
 \item{region}{Continents or oceans to keep, e.g. "Africa", "Asia", "Europe",
 "North America", "South America", "Oceania", "Antarctica", "Atlantic",
-"Pacific", "Mediterranean".}
+"Pacific", "Indian Ocean", "Arctic Ocean", "Southern Ocean",
+"Mediterranean".}
 
 \item{extent}{Extents to keep: "global", "multi-continent", "regional",
 "not stated" (curated resources may also be "continental" or "national").}
 
-\item{access}{Access routes to keep, e.g. "open_download", "data_request",
-"registration", "licence_form", "view_online", "conditions".}
+\item{access}{Access routes to keep, e.g. "open_download", "see link",
+"restricted", "conditions", "embargoed", "data_request".}
 
 \item{years}{Numeric vector of length 2: first and last publication year.}
 
@@ -48,11 +60,43 @@ bd_filter(
 
 \item{core}{Logical. If \code{TRUE}, keep only the core set: datasets whose
 organism group is named in the title, by a scientific name or by curation,
-excluding journal supplements, literature extracts and series with one DOI
-per item (sample, station, fossil site, specimen or file).}
+excluding journal supplements, literature extracts, series with one DOI
+per item (sample, station, site, specimen, object, file, month or taxon
+page), republished copies and machine-learning platform records.}
 
 \item{text}{Optional regular expression matched against titles and
-descriptions.}
+descriptions; entries that match are kept.}
+
+\item{exclude}{Optional regular expression matched against titles and
+descriptions; entries that match are dropped.}
+
+\item{group}{Catalogue groups to keep (any of them), e.g. "birds",
+"vascular_plants"; see \code{unique(unlist(strsplit(bd_catalogue()$groups, ";")))}.}
+
+\item{repository}{Repositories or hosts to keep, matched as regular
+expressions without regard to case (e.g. "zenodo|dryad").}
+
+\item{licence}{Licence classes to keep: "CC0", "CC BY (any)",
+"CC BY-NC (any)", "OGL", "other", "not stated".}
+
+\item{open_licence}{Logical. If \code{TRUE}, keep entries under CC0, CC BY or the
+Open Government Licence.}
+
+\item{record_class}{Record classes to keep: "dataset", "literature extract",
+"single-sample series", "item series", "station series",
+"fossil site record", "republished copy", "machine-learning platform record".}
+
+\item{creator}{Optional regular expression matched against the creators,
+e.g. a surname.}
+
+\item{min_citations, min_downloads}{Minimum numbers of citations or downloads
+reported by DataCite.}
+
+\item{has_doi}{Logical. If \code{TRUE}, keep entries with a DOI; if \code{FALSE},
+entries without one.}
+
+\item{known_issues}{Logical. If \code{FALSE}, drop entries with a documented data
+problem (column \code{known_issue}).}
 }
 \value{
 The filtered data frame.
@@ -62,6 +106,7 @@ Keeps the entries that meet every condition given; conditions left \code{NULL}
 are not applied.
 }
 \examples{
-x <- bd_search("fish")
+x <- bd_search("fish", data = bd_catalogue())
 marine_traits <- bd_filter(x, type = "traits", realm = "marine", supplements = FALSE)
+recent_open <- bd_filter(x, years = c(2020, 2026), open_licence = TRUE, core = TRUE)
 }

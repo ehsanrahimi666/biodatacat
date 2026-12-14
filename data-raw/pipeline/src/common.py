@@ -26,11 +26,27 @@ def rx(pattern: str, flags: int = re.IGNORECASE) -> re.Pattern:
 
 
 FALSE_POS = [rx(p) for p in CL["false_positive_patterns"]]
+BINOMIAL_FALSE_POS = rx(CL["binomial_false_positives"])   # medical names that are also species binomials
 EXCL = {k: rx(v) for k, v in CL["exclusion_title_patterns"].items()}
 PLANT_DATA = rx(CL["plant_data_terms"])
 INDEX_PRODUCTS = rx(CL["index_products"])
 WILD_RODENT = rx(CL["wild_rodent_context"])
-MICE = rx(r"\bmice\b")
+MICE = rx(r"\b(mice|rats?)\b")
+WILDLIFE_IMAGERY = rx(CL["wildlife_imagery_context"])
+ENGINEERING_SOIL = rx(CL["engineering_soil_terms"])
+ANIMAL_GROUPS = ["mammals", "birds", "reptiles", "amphibians", "fishes", "bees", "butterflies_moths", "beetles",
+                 "other_insects", "arachnids", "crustaceans", "molluscs", "cnidarians", "other_invertebrates"]
+CANCER_CRAB = rx(CL["cancer_crab"])
+ULTRASOUND = rx(r"\bultrasound\b")
+ULTRASOUND_ECOLOGY = rx(CL["ultrasound_ecology"])
+COVID = rx(r"\b(covid-?19|sars-cov-2)\b")
+COVID_LAB = rx(CL["covid_laboratory_or_people"])
+COVID_ECOLOGY = rx(CL["covid_ecology"])
+MOLECULAR_POPULATION = rx(CL["molecular_population_terms"])
+MOLECULAR_STRONG = rx(CL["molecular_strong"])
+BIOLOGICAL_DATA = rx(CL["biological_data_terms"])
+HOMONYM_RESCUE = rx(CL["homonym_rescue"])
+HOMONYM_RESCUE_EXCLUDE = rx(CL["homonym_rescue_exclude"])
 GROUP = {k: rx(v) for k, v in CL["group_patterns"].items()}
 DTYPE = {k: rx(v) for k, v in CL["data_type_patterns"].items()}
 REALM = {k: rx(v) for k, v in CL["realm_patterns"].items()}
@@ -127,20 +143,22 @@ def strip_markup(text: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
-def clean(text: str) -> str:
+def clean(text: str, homonyms: bool = True) -> str:
     """Text for matching: without markup, in Unicode compatibility form (superscript digits as digits), and without
     homonyms. Words in capitals only are matched in lower case when the whole text, or a run of three or more words,
     is in capitals, so that case-sensitive homonyms (such as FISH, a laboratory method, or BATS, an ocean time series)
     are not removed from titles written in capitals."""
     text = unicodedata.normalize("NFKC", strip_markup(text))
+    text = re.sub("[\u2010\u2011\u2012]", "-", text)   # Unicode hyphens as ASCII hyphens (Sentinel\u20102)
     # replacement characters and "?" left by lost encodings inside a word do not split it (Fern\ufffdndez)
     text = re.sub(r"(?<=\w)(?:\ufffd+|\?+)(?=\w)", "", text)
     if not re.search(r"[a-z]", text):
         text = text.lower()
     else:
         text = CAPS_RUN.sub(lambda m: m.group(0).lower(), text)
-    for p in FALSE_POS:
-        text = p.sub(" ", text)
+    if homonyms:
+        for p in FALSE_POS:
+            text = p.sub(" ", text)
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -149,7 +167,7 @@ def scientific_groups(text: str, names) -> list[str]:
     text, from the GBIF Backbone."""
     if names is None:
         return []
-    text = strip_markup(text)
+    text = BINOMIAL_FALSE_POS.sub(" ", strip_markup(text))
     species, genus = getattr(names, "species", {}), getattr(names, "genus", {})
     hits = []
     for m in BINOMIAL.finditer(text):
@@ -160,32 +178,98 @@ def scientific_groups(text: str, names) -> list[str]:
     return [g for g in hits if g]
 
 
+INSECT_GROUPS = {"bees", "butterflies_moths", "beetles", "other_insects", "pollinators"}
+
+
+def strip_binomials(text: str, names) -> str:
+    """Text in which the species binomials of the GBIF Backbone that belong to one group (names, when given) are
+    replaced by a neutral word when their words would name an unrelated group, so that a scientific name such as
+    Anemone nemorosa (a plant) or Rhizostoma octopus (a jellyfish) is not read as the common name of a sea anemone or
+    an octopus."""
+    text = strip_markup(text)
+    species = getattr(names, "species", {}) if names is not None else {}
+    if not species:
+        return text
+
+    def related(a: str, b: str) -> bool:
+        return a == b or (a in INSECT_GROUPS and b in INSECT_GROUPS)
+
+    def repl(m: re.Match) -> str:
+        if m.group(1).lower() in STOP or m.group(2) in STOP:
+            return m.group(0)
+        own = species.get(f"{m.group(1)} {m.group(2)}")
+        if not own:
+            return m.group(0)
+        named = [g for g in GROUP_LIST if g != "multi_taxon" and GROUP[g].search(m.group(0).lower())]
+        if not named or all(related(g, own) for g in named):
+            return m.group(0)
+        return " binomial "
+
+    return BINOMIAL.sub(repl, text)
+
+
+OCCURRENCE_COPY = {k: rx(v) for k, v in CFG["datacite"]["occurrence_copy_titles"].items()}
+
+
+def occurrence_copy(title: str) -> bool:
+    """True when a title describes a copy of GBIF or OBIS occurrence records (a cleaned, filtered or regional extract)
+    and names no product built from the records (maps, models, checklists, analyses, metrics) and no other source."""
+    t = clean(title)
+    return bool(OCCURRENCE_COPY["source"].search(t) and OCCURRENCE_COPY["records"].search(t)
+                and not OCCURRENCE_COPY["keep"].search(t))
+
+
 def exclusion_reason(title: str, names=None) -> str:
     """Reason to exclude a record from its title, or '' to keep it. A satellite counts as remote sensing unless the
-    title names tracking or tags, and a drone unless the title names honeybees; coral geochemistry counts as a
+    title names tracking or tags, and a drone unless the title names honeybees; astronomical objects and observations
+    count unless the title names an organism group; coral geochemistry counts as a
     climate proxy unless the title names coral biology; mice count as a laboratory subject unless the title names a
-    field context.
+    field context (and so do rats). Genomic words count as molecular unless the title names population genetics, DNA barcodes or eDNA
+    and no genome, transcriptome, gene-expression or microbiome term; the crab genus Cancer, ultrasound of animal
+    hearing and calls, and COVID-19 in field studies of lockdowns or of wild animals that name an organism group and
+    no laboratory or human-subject term do not count as medical.
     Environmental layers are kept when the title names an organism group other than trees, vegetation, forests,
     plants or flora, a species of the GBIF Backbone (names, when given), or those plant words together with
     community, trait, growth, diversity or demographic terms."""
     t = clean(title)
     if EXCL["spam"].search(t):
         return "spam"
-    if EXCL["molecular"].search(t):
+    if EXCL["molecular"].search(t) and (MOLECULAR_STRONG.search(t) or not MOLECULAR_POPULATION.search(t)):
         return "molecular"
-    if EXCL["biomedical"].search(t) and not (WILD_RODENT.search(t) and not EXCL["biomedical"].search(MICE.sub(" ", t))):
-        return "biomedical"
+    if EXCL["biomedical"].search(t):
+        # words that are not medical in these titles: the crab genus Cancer, ultrasound of animal hearing and calls,
+        # COVID-19 in field studies of named organisms, and mice in field contexts
+        tb = CANCER_CRAB.sub(" ", t)
+        if ULTRASOUND_ECOLOGY.search(tb):
+            tb = ULTRASOUND.sub(" ", tb)
+        if (COVID.search(tb) and COVID_ECOLOGY.search(tb) and not COVID_LAB.search(tb)
+                and any(GROUP[g].search(tb) for g in GROUP_LIST)):
+            tb = COVID.sub(" ", tb)
+        if WILD_RODENT.search(tb):
+            tb = MICE.sub(" ", tb)
+        if EXCL["biomedical"].search(tb):
+            return "biomedical"
     if EXCL["chemistry"].search(t):
         return "chemistry"
+    if ((EXCL["astronomy"].search(t) or EXCL["astronomy"].search(strip_markup(title)))
+            and not any(GROUP[g].search(t) for g in GROUP_LIST)):
+        return "astronomy"
     if EXCL["software"].search(t):
         return "software"
     if EXCL["engineering"].search(t):
-        return "engineering"
+        # soil amendments (biochar, compost, fertilisers) in experiments with named organisms are not engineering
+        soil_only = bool(ENGINEERING_SOIL.search(t)) and not EXCL["engineering"].search(ENGINEERING_SOIL.sub(" ", t))
+        if not (soil_only and (any(GROUP[g].search(t) for g in GROUP_LIST) or scientific_groups(title, names))):
+            return "engineering"
     if (EXCL["remote_sensing_platform"].search(t)
             or EXCL["satellite_products"].search(t)
             or (EXCL["satellite_imagery"].search(t) and not EXCL["telemetry_terms"].search(t))
             or (EXCL["drone_terms"].search(t) and not EXCL["honeybee_context"].search(t))):
-        return "remote sensing"
+        # imagery used to survey, count or detect named animals is data on organisms (images of organisms)
+        animals = (any(GROUP[g].search(t) for g in ANIMAL_GROUPS)
+                   or bool(set(scientific_groups(title, names)) & set(ANIMAL_GROUPS)))
+        if not (WILDLIFE_IMAGERY.search(t) and animals):
+            return "remote sensing"
     if EXCL["paleoclimate_proxies"].search(t) or (EXCL["coral_proxies"].search(t)
                                                   and not EXCL["coral_biology"].search(t)):
         return "paleoclimate proxy"
@@ -237,10 +321,12 @@ def web_resources_table():
 
 def taxon_groups(title: str, subjects: str, names) -> tuple[list[str], str]:
     """Groups named in the title or subjects and the basis of the match (title, scientific name or subjects).
+    Common names are not matched in species binomials whose words would name an unrelated group; binomials count
+    through the GBIF Backbone.
 
     Scientific names count when a genus and epithet form a species name (accepted or synonym) of one group in the
     GBIF Backbone, or when a genus of one group is followed by "sp." or "spp."."""
-    t, s = clean(title), clean(subjects)
+    t, s = clean(strip_binomials(title, names)), clean(strip_binomials(subjects, names))
     found: dict[str, str] = {}
     for g in GROUP_LIST:
         if GROUP[g].search(t):
@@ -250,8 +336,19 @@ def taxon_groups(title: str, subjects: str, names) -> tuple[list[str], str]:
     for g in GROUP_LIST:
         if GROUP[g].search(s):
             found.setdefault(g, "subjects")
+    # a title whose only organism word is part of a homonym (a wildlife refuge, Shark River, species-specific) still
+    # names organisms when it names biological data, such as biomass, phenology or population densities, and no
+    # medical, laboratory or industrial term
+    raw = clean(title, homonyms=False)
+    if (not found and HOMONYM_RESCUE.search(raw) and BIOLOGICAL_DATA.search(t)
+            and not HOMONYM_RESCUE_EXCLUDE.search(raw)):
+        found["multi_taxon"] = "title"
     groups = [g for g in found if g != "multi_taxon"] or list(found)
     basis = min((found[g] for g in groups), key=BASIS_ORDER.get) if groups else ""
+    # a title that names organisms only by generic terms (species, biodiversity, plankton) is a title match even when
+    # the groups come from the subjects
+    if basis == "subjects" and found.get("multi_taxon") == "title":
+        basis = "title"
     return groups, basis
 
 

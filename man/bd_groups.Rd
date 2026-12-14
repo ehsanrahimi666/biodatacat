@@ -2,18 +2,23 @@
 % Please edit documentation in R/catalogue.R
 \name{bd_groups}
 \alias{bd_groups}
-\title{Taxon group names understood by the search}
+\title{Names understood by the search}
 \usage{
 bd_groups()
 }
 \value{
-A data frame with columns \code{alias}, \code{group}, \code{related} and \code{pattern}.
+A data frame with columns \code{alias}, \code{group}, \code{related}, \code{pattern} and
+\code{narrow}.
 }
 \description{
-Common and scientific group names (aliases) mapped to the catalogue's
-groups (several groups separated by "|" for names such as "vertebrates"),
+Common and scientific names of taxon groups, parts of groups and topics
+(aliases) mapped to the catalogue's groups (several groups separated by "|"
+for names such as "vertebrates"; "*" for topics searched in all entries),
 with the related groups included when \code{related = TRUE} in \code{\link[=bd_search]{bd_search()}},
-and text patterns for species.
+text patterns for single species (\code{pattern}) and text patterns that narrow a
+group to the entries mentioning a part of it (\code{narrow}), such as seabirds
+among birds. Patterns are Perl-compatible regular expressions matched
+without regard to case against titles and descriptions.
 }
 \examples{
 head(bd_groups())

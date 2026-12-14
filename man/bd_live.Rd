@@ -2,35 +2,53 @@
 % Please edit documentation in R/live.R
 \name{bd_live}
 \alias{bd_live}
-\title{Search DataCite for datasets not yet in the catalogue}
+\title{Search DataCite and GBIF for datasets not in the catalogue}
 \usage{
-bd_live(query, n = 100, data = bd_catalogue())
+bd_live(query, n = 100, data = bd_catalogue(), source = "datacite")
 }
 \arguments{
-\item{query}{Search words, e.g. "Danaus plexippus". A query with spaces is
-searched as a phrase.}
+\item{query}{Search words, e.g. "Danaus plexippus". For DataCite, a query
+with spaces is searched as a phrase.}
 
-\item{n}{Maximum number of records to request (at most 1000).}
+\item{n}{Maximum number of records to request from each source (at most
+1000 for DataCite and 300 for GBIF).}
 
 \item{data}{A catalogue data frame used to drop known records, by default
 \code{\link[=bd_catalogue]{bd_catalogue()}}.}
+
+\item{source}{One or both of "datacite" and "gbif".}
 }
 \value{
-A data frame with \code{doi}, \code{title}, \code{year}, \code{publisher}, \code{client},
-\code{link} and \code{status} ("unchecked"). Records of GBIF node clients are
-dropped as well.
+A data frame with \code{source}, \code{doi}, \code{title}, \code{year}, \code{publisher},
+\code{client} (the DataCite client or the GBIF dataset type), \code{link} and
+\code{status} ("unchecked").
 }
 \description{
-Queries the DataCite REST API for dataset and collection records whose title, subjects or
-description contain the query, excludes the DataCite clients that were
-excluded from the catalogue (GBIF, registries that mint one DOI per specimen,
-strain or result table, and repositories of other subjects; see
-\code{inst/extdata/excluded_clients.csv}), and drops records already in the
-catalogue, such as datasets registered after a catalogue release. Returned
-records have not been screened and are flagged as such.
+Queries live sources for datasets that a catalogue release does not hold:
+}
+\details{
+\itemize{
+\item \code{"datacite"}: the DataCite REST API, for dataset and collection records
+whose title, subjects or description contain the query, without the
+DataCite clients that were excluded from the catalogue (GBIF, registries
+that mint one DOI per specimen, strain or result table, and repositories of
+other subjects; see \code{inst/extdata/excluded_clients.csv}). These include
+datasets registered after a catalogue release, datasets that its harvest
+queries did not reach and records that its selection rules left out.
+\item \code{"gbif"}: the GBIF dataset search, for occurrence, checklist, sampling-event
+and metadata datasets published through GBIF, which the catalogue lists
+only as one resource.
+}
+
+Records already in the catalogue (by DOI) are dropped. Returned records have
+not been screened and are flagged as "unchecked". Characters with a special
+meaning in the DataCite query syntax are searched as written. If a source
+cannot be reached, a warning is given and the records of the other source
+are returned.
 }
 \examples{
 \dontrun{
 new <- bd_live("Danaus plexippus", n = 50)
+gbif <- bd_live("Danaus plexippus", source = "gbif")
 }
 }

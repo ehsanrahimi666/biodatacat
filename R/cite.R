@@ -37,8 +37,10 @@
 #' @export
 bd_cite <- function(x, format = c("ris", "bibtex"), file = NULL) {
   format <- match.arg(format)
-  field <- function(v) ifelse(is.na(v), "", as.character(v))
-  creators <- field(x$creators)
+  if (!is.data.frame(x)) stop("`x` must be a data frame of catalogue entries.", call. = FALSE)
+  v <- lapply(stats::setNames(nm = c("creators", "title", "year", "repository", "doi", "link", "entry_id")),
+              function(name) if (name %in% names(x)) chr(x[[name]]) else rep("", nrow(x)))
+  creators <- v$creators
   etal <- grepl("\\s*et al\\.?$", creators)
   authors <- strsplit(sub("\\s*et al\\.?$", "", creators), ";\\s*")
   recs <- vapply(seq_len(nrow(x)), function(i) {
@@ -48,28 +50,28 @@ bd_cite <- function(x, format = c("ris", "bibtex"), file = NULL) {
     org <- is_organisation(au)
     if (format == "ris") {
       lines <- c("TY  - DATA",
-                 paste0("TI  - ", field(x$title[i])),
+                 paste0("TI  - ", v$title[i]),
                  if (length(au)) paste0("AU  - ", ifelse(org, paste0(au, ","), surname_first(au))),
-                 if (nzchar(field(x$year[i]))) paste0("PY  - ", field(x$year[i])),
-                 if (nzchar(field(x$repository[i]))) paste0("PB  - ", field(x$repository[i])),
-                 if (nzchar(field(x$doi[i]))) paste0("DO  - ", field(x$doi[i])),
-                 paste0("UR  - ", field(x$link[i])),
+                 if (nzchar(v$year[i])) paste0("PY  - ", v$year[i]),
+                 if (nzchar(v$repository[i])) paste0("PB  - ", v$repository[i]),
+                 if (nzchar(v$doi[i])) paste0("DO  - ", v$doi[i]),
+                 paste0("UR  - ", v$link[i]),
                  "ER  - ", "")
     } else {
       names <- ifelse(org, paste0("{", bib_escape(au), "}"), bib_escape(surname_first(au)))
       if (etal[i]) names <- c(names, "others")
-      lines <- c(paste0("@misc{", field(x$entry_id[i]), ","),
-                 paste0("  title = {", bib_escape(field(x$title[i])), "},"),
+      lines <- c(paste0("@misc{", v$entry_id[i], ","),
+                 paste0("  title = {", bib_escape(v$title[i]), "},"),
                  if (length(names)) paste0("  author = {", paste(names, collapse = " and "), "},"),
-                 if (nzchar(field(x$year[i]))) paste0("  year = {", field(x$year[i]), "},"),
-                 if (nzchar(field(x$repository[i]))) paste0("  publisher = {", bib_escape(field(x$repository[i])), "},"),
-                 if (nzchar(field(x$doi[i]))) paste0("  doi = {", gsub("[{}]", "", field(x$doi[i])), "},"),
-                 paste0("  url = {", gsub("[{}]", "", field(x$link[i])), "}"),
+                 if (nzchar(v$year[i])) paste0("  year = {", v$year[i], "},"),
+                 if (nzchar(v$repository[i])) paste0("  publisher = {", bib_escape(v$repository[i]), "},"),
+                 if (nzchar(v$doi[i])) paste0("  doi = {", gsub("[{}]", "", v$doi[i]), "},"),
+                 paste0("  url = {", gsub("[{}]", "", v$link[i]), "}"),
                  "}", "")
     }
     paste(lines, collapse = "\n")
   }, character(1))
-  out <- unlist(strsplit(recs, "\n", fixed = TRUE))
+  out <- as.character(unlist(strsplit(recs, "\n", fixed = TRUE)))
   if (is.null(file)) return(out)
   # Write UTF-8 bytes whatever the locale, so that accented names reach the reference manager intact.
   con <- file(file, open = "wb")

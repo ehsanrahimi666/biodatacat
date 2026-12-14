@@ -58,7 +58,8 @@ def main() -> None:
     kept = int(flow["records about organisms after exclusions"]["out"])
     merged = flow["merge versions, copies, parts and identical titles"]
     later, later_records = 0, 0  # repository entries and their records removed after merging, from the step notes
-    for step in ("remove entries that share a DOI with an earlier entry", "remove entries without a title"):
+    for step in ("remove social-science records of an archive that republishes datasets (copies of agency datasets are kept)",
+                 "remove entries that share a DOI with an earlier entry", "remove entries without a title"):
         if step in flow and flow[step]["note"]:
             note = ast.literal_eval(flow[step]["note"])
             later += int(note.get("A_repository", 0))

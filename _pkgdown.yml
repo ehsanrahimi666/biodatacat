@@ -44,15 +44,29 @@ reference:
       - bd_releases
       - bd_catalogue
       - bd_set_catalogue
-  - title: Search and summarise
-    desc: Find entries by taxon group, species or text, narrow them and count them.
+  - title: Search
+    desc: Find entries by taxon group, part of a group, topic, scientific name, DOI or free text.
     contents:
       - bd_search
       - bd_groups
-      - bd_filter
-      - bd_count
-  - title: Export and updates
-    desc: Citation records for reference managers and a live query of DataCite.
+      - bd_doi
+      - bd_taxon
+  - title: Narrow, sort and summarise
+    desc: Filter the results, order them and describe them.
     contents:
+      - bd_filter
+      - bd_sort
+      - bd_count
+      - bd_summary
+  - title: Browse and export
+    desc: Look at results in the browser or an app, and export them as tables or citation records.
+    contents:
+      - bd_browse
+      - bd_open
+      - bd_export
       - bd_cite
+      - bd_app
+  - title: Beyond the catalogue
+    desc: Live queries of DataCite and GBIF for datasets that a release does not hold.
+    contents:
       - bd_live
