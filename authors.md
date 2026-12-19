@@ -11,7 +11,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/ehsanrahimi666/biodatacat/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/ehsanrahimi666/biodatacat/blob/v0.2.0/inst/CITATION)
 
 Rahimi, E., & Jung, C. (2026). biodatacat: Search a Global Catalogue of
 Biodiversity Datasets. R package version 0.2.0.
