@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">biodatacat</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,9 +69,9 @@
         </dt>
         <dd>Register a full catalogue release</dd>
       </dl></div><div class="section level2">
-      <h2 id="search-and-summarise">Search and summarise<a class="anchor" aria-label="anchor" href="#search-and-summarise"></a></h2>
+      <h2 id="search">Search<a class="anchor" aria-label="anchor" href="#search"></a></h2>
 
-      <div class="section-desc"><p>Find entries by taxon group, species or text, narrow them and count them.</p></div>
+      <div class="section-desc"><p>Find entries by taxon group, part of a group, topic, scientific name, DOI or free text.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -83,32 +83,32 @@
           <code><a href="bd_search.html">bd_search()</a></code>
 
         </dt>
-        <dd>Search the catalogue by taxon group, species or free text</dd>
+        <dd>Search the catalogue</dd>
 
         <dt>
 
           <code><a href="bd_groups.html">bd_groups()</a></code>
 
         </dt>
-        <dd>Taxon group names understood by the search</dd>
+        <dd>Names understood by the search</dd>
 
         <dt>
 
-          <code><a href="bd_filter.html">bd_filter()</a></code>
+          <code><a href="bd_doi.html">bd_doi()</a></code>
 
         </dt>
-        <dd>Narrow a set of catalogue entries</dd>
+        <dd>Find catalogue entries by DOI</dd>
 
         <dt>
 
-          <code><a href="bd_count.html">bd_count()</a></code>
+          <code><a href="bd_taxon.html">bd_taxon()</a></code>
 
         </dt>
-        <dd>Count catalogue entries by a column</dd>
+        <dd>Look up a taxon in the GBIF Backbone Taxonomy</dd>
       </dl></div><div class="section level2">
-      <h2 id="export-and-updates">Export and updates<a class="anchor" aria-label="anchor" href="#export-and-updates"></a></h2>
+      <h2 id="narrow-sort-and-summarise">Narrow, sort and summarise<a class="anchor" aria-label="anchor" href="#narrow-sort-and-summarise"></a></h2>
 
-      <div class="section-desc"><p>Citation records for reference managers and a live query of DataCite.</p></div>
+      <div class="section-desc"><p>Filter the results, order them and describe them.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -117,6 +117,64 @@
 
       <dl><dt>
 
+          <code><a href="bd_filter.html">bd_filter()</a></code>
+
+        </dt>
+        <dd>Narrow a set of catalogue entries</dd>
+
+        <dt>
+
+          <code><a href="bd_sort.html">bd_sort()</a></code>
+
+        </dt>
+        <dd>Order catalogue entries</dd>
+
+        <dt>
+
+          <code><a href="bd_count.html">bd_count()</a></code>
+
+        </dt>
+        <dd>Count catalogue entries by a column</dd>
+
+        <dt>
+
+          <code><a href="bd_summary.html">bd_summary()</a></code>
+
+        </dt>
+        <dd>Summarise a set of catalogue entries</dd>
+      </dl></div><div class="section level2">
+      <h2 id="browse-and-export">Browse and export<a class="anchor" aria-label="anchor" href="#browse-and-export"></a></h2>
+
+      <div class="section-desc"><p>Look at results in the browser or an app, and export them as tables or citation records.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="bd_browse.html">bd_browse()</a></code>
+
+        </dt>
+        <dd>Browse search results in a web browser</dd>
+
+        <dt>
+
+          <code><a href="bd_open.html">bd_open()</a></code>
+
+        </dt>
+        <dd>Open the links of catalogue entries</dd>
+
+        <dt>
+
+          <code><a href="bd_export.html">bd_export()</a></code>
+
+        </dt>
+        <dd>Export catalogue entries</dd>
+
+        <dt>
+
           <code><a href="bd_cite.html">bd_cite()</a></code>
 
         </dt>
@@ -124,10 +182,26 @@
 
         <dt>
 
+          <code><a href="bd_app.html">bd_app()</a></code>
+
+        </dt>
+        <dd>Search the catalogue in an interactive app</dd>
+      </dl></div><div class="section level2">
+      <h2 id="beyond-the-catalogue">Beyond the catalogue<a class="anchor" aria-label="anchor" href="#beyond-the-catalogue"></a></h2>
+
+      <div class="section-desc"><p>Live queries of DataCite and GBIF for datasets that a release does not hold.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
           <code><a href="bd_live.html">bd_live()</a></code>
 
         </dt>
-        <dd>Search DataCite for datasets not yet in the catalogue</dd>
+        <dd>Search DataCite and GBIF for datasets not in the catalogue</dd>
       </dl></div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

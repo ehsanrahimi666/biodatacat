@@ -34,5 +34,5 @@ and `description`.
 cat <- bd_catalogue()
 #> Reading the example subset shipped with the package; download the full catalogue once with bd_download().
 nrow(cat)
-#> [1] 5654
+#> [1] 5655
 ```

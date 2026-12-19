@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">biodatacat</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,13 +33,27 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.2.0" id="biodatacat-020">biodatacat 0.2.0<a class="anchor" aria-label="anchor" href="#biodatacat-020"></a></h2>
+<ul><li>
+<code><a href="../reference/bd_search.html">bd_search()</a></code> recognises names of parts of groups (such as seabirds, bats, bumblebees, corals, conifers or crops) and topics searched in all entries (such as invasive or endangered species, pollination and fisheries), 242 names in all (<code><a href="../reference/bd_groups.html">bd_groups()</a></code>); DOIs in any common form; scientific names resolved with the GBIF species API when <code>gbif = TRUE</code> (synonyms and the taxon’s group are added for exact matches); and free text with phrases, <code>OR</code>, exclusions, wildcards and singular or plural forms. Several queries can be combined with <code>any</code> or <code>all</code>, and <code>fields</code> sets the searched columns (for example titles only).</li>
+<li>New functions: <code><a href="../reference/bd_doi.html">bd_doi()</a></code> (entries of a dataset or article DOI), <code><a href="../reference/bd_taxon.html">bd_taxon()</a></code> (GBIF Backbone lookup), <code><a href="../reference/bd_sort.html">bd_sort()</a></code>, <code><a href="../reference/bd_summary.html">bd_summary()</a></code>, <code><a href="../reference/bd_browse.html">bd_browse()</a></code> (HTML table with links), <code><a href="../reference/bd_open.html">bd_open()</a></code>, <code><a href="../reference/bd_export.html">bd_export()</a></code> (CSV, tab-separated, RIS or BibTeX) and <code><a href="../reference/bd_app.html">bd_app()</a></code> (interactive app, needs shiny).</li>
+<li>
+<code><a href="../reference/bd_filter.html">bd_filter()</a></code> also filters by taxon group, repository, licence, open licence, record class, creator, citations, downloads, DOI presence and documented data problems, and drops entries matching <code>exclude</code>. Arguments are checked, and functions give clear errors for missing columns and invalid regular expressions and accept empty results.</li>
+<li>
+<code><a href="../reference/bd_live.html">bd_live()</a></code> also searches GBIF datasets (<code>source = "gbif"</code>), searches characters with a special meaning in the query syntax as written, and returns the records of one source when the other cannot be reached.</li>
+<li>
+<code><a href="../reference/bd_download.html">bd_download()</a></code> fetches catalogue release 1.0.1 by default (<a href="https://doi.org/10.5281/zenodo.25175188" class="external-link uri">https://doi.org/10.5281/zenodo.25175188</a>); <code><a href="../reference/bd_releases.html">bd_releases()</a></code> lists both releases.</li>
+<li>The repository holds the code of the scidata_miner pipeline (<code>data-raw/scidata_miner</code>).</li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="biodatacat-010">biodatacat 0.1.0<a class="anchor" aria-label="anchor" href="#biodatacat-010"></a></h2>
 <ul><li>First release. Reads catalogue release 1.0.0 (<a href="https://doi.org/10.5281/zenodo.25124249" class="external-link uri">https://doi.org/10.5281/zenodo.25124249</a>), which <code><a href="../reference/bd_download.html">bd_download()</a></code> fetches from Zenodo, checks against its MD5 checksum and caches.</li>
 <li>Searches by taxon group (common and scientific names, with broader and related groups), species name or free text, with ranked results.</li>
 <li>Filters by data type, realm, continent or ocean, extent, access route, publication years, source tier, core set and journal supplements.</li>
 <li>Exports RIS and BibTeX records; <code><a href="../reference/bd_live.html">bd_live()</a></code> queries DataCite for dataset records published after a release.</li>
 </ul></div>
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

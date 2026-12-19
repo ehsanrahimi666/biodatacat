@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">biodatacat</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -85,12 +85,12 @@ downloaded.</p>
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/ehsanrahimi666/biodatacat" class="external-link">biodatacat</a></span><span class="op">)</span></span>
 <span><span class="va">catalogue</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bd_catalogue.html">bd_catalogue</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">catalogue</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 5654   27</span></span>
+<span><span class="co">#&gt; [1] 5655   27</span></span>
 <span><span class="fu"><a href="../reference/bd_count.html">bd_count</a></span><span class="op">(</span><span class="va">catalogue</span>, by <span class="op">=</span> <span class="st">"tier"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;           tier entries</span></span>
-<span><span class="co">#&gt; 1 A_repository    4985</span></span>
-<span><span class="co">#&gt; 2      A_miner     418</span></span>
-<span><span class="co">#&gt; 3        B_web     233</span></span>
+<span><span class="co">#&gt; 1 A_repository    4994</span></span>
+<span><span class="co">#&gt; 2      A_miner     414</span></span>
+<span><span class="co">#&gt; 3        B_web     229</span></span>
 <span><span class="co">#&gt; 4    L_library      18</span></span></code></pre></div>
 <p>Entries come from four sources (<code>tier</code>):</p>
 <ul>
@@ -111,114 +111,237 @@ that publish data on their own websites.</li>
 <p>Three columns qualify an entry. <code>group_basis</code> says how its
 taxon groups were assigned (title, scientific name, curation or subject
 keywords). <code>record_class</code> separates datasets from literature
-extracts (tables, figures and treatments extracted from articles) and
-from series with one DOI per item (a wood sample, station, fossil site,
-specimen or file). <code>core</code> is <code>TRUE</code> for datasets
-whose group is named in the title, by a scientific name or through
-curation, other than journal supplements and the extracts and series
-above. <code>known_issue</code> names documented data problems of a
-dataset, such as misplaced coordinates.</p>
+extracts (tables, figures and treatments extracted from articles), from
+series with one DOI per item (a wood sample, station, site, specimen,
+object, file, month or taxon page), from copies of agency datasets
+republished by another archive and from records of the machine-learning
+platforms Hugging Face Hub, Kaggle and IEEE DataPort. <code>core</code>
+is <code>TRUE</code> for datasets whose group is named in the title, by
+a scientific name or through curation, other than journal supplements
+and the classes above. <code>known_issue</code> names documented data
+problems of a dataset, such as misplaced coordinates.</p>
 </div>
 <div class="section level2">
-<h2 id="searching-by-group-species-or-text">Searching by group, species or text<a class="anchor" aria-label="anchor" href="#searching-by-group-species-or-text"></a>
+<h2 id="searching-by-group">Searching by group<a class="anchor" aria-label="anchor" href="#searching-by-group"></a>
 </h2>
-<p><code><a href="../reference/bd_search.html">bd_search()</a></code> recognises the group names listed by
-<code><a href="../reference/bd_groups.html">bd_groups()</a></code>, in common or scientific form:</p>
+<p><code><a href="../reference/bd_search.html">bd_search()</a></code> recognises the names listed by
+<code><a href="../reference/bd_groups.html">bd_groups()</a></code>: taxon groups in common or scientific form,
+parts of groups and topics.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/bd_groups.html">bd_groups</a></span><span class="op">(</span><span class="op">)</span>, <span class="fl">4</span><span class="op">)</span></span>
-<span><span class="co">#&gt;      alias   group     related pattern</span></span>
-<span><span class="co">#&gt; 1  mammals mammals multi_taxon    &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 2   mammal mammals multi_taxon    &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 3 mammalia mammals multi_taxon    &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 4  rodents mammals multi_taxon    &lt;NA&gt;</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/bd_groups.html">bd_groups</a></span><span class="op">(</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"alias"</span>, <span class="st">"group"</span>, <span class="st">"related"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">4</span><span class="op">)</span></span>
+<span><span class="co">#&gt;      alias   group     related</span></span>
+<span><span class="co">#&gt; 1  mammals mammals multi_taxon</span></span>
+<span><span class="co">#&gt; 2   mammal mammals multi_taxon</span></span>
+<span><span class="co">#&gt; 3 mammalia mammals multi_taxon</span></span>
+<span><span class="co">#&gt; 4  rodents mammals multi_taxon</span></span>
 <span><span class="va">fish</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bd_search.html">bd_search</a></span><span class="op">(</span><span class="st">"fishes"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">fish</span><span class="op">$</span><span class="va">match</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;         group related group </span></span>
-<span><span class="co">#&gt;           390           323</span></span></code></pre></div>
+<span><span class="co">#&gt;           379           320</span></span></code></pre></div>
 <p>With <code>related = TRUE</code> (the default), a search also returns
 datasets of broader and related groups, ranked after the datasets of the
-group itself. Any query that is not a group name is matched as text
-against titles and descriptions, so species names work directly:</p>
+group itself. Curated resources (databases, atlases and the library
+datasets) rank first, and journal supplements, literature extracts,
+items of series, republished copies and machine-learning platform
+records rank last.</p>
+<p>Names of parts of a group, such as “seabirds”, “bats”, “bumblebees”,
+“corals”, “conifers” or “crops”, return the datasets of the group whose
+title or description mentions that part (<code>match</code> is
+“subgroup”); <code>narrow = FALSE</code> returns the whole group. Topics
+such as “invasive species”, “endangered species”, “pollination” or
+“fisheries” are searched in all entries. These names are matched by
+patterns, which can also match other meanings of a word; matches in the
+title (<code>in_title</code>) are more reliable than matches in the
+description, which rank lower, and <code>fields = "title"</code>
+searches titles only.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">seabirds</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bd_search.html">bd_search</a></span><span class="op">(</span><span class="st">"seabirds"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">seabirds</span><span class="op">$</span><span class="va">match</span><span class="op">)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; related group      subgroup </span></span>
+<span><span class="co">#&gt;             1            35</span></span>
+<span><span class="va">invasive</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bd_search.html">bd_search</a></span><span class="op">(</span><span class="st">"invasive species"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">invasive</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 122</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="scientific-names-and-dois">Scientific names and DOIs<a class="anchor" aria-label="anchor" href="#scientific-names-and-dois"></a>
+</h2>
+<p>Without a GBIF lookup, a scientific name is searched as free text:
+both words must appear in the title or description.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/bd_search.html">bd_search</a></span><span class="op">(</span><span class="st">"Apis mellifera"</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"title"</span>, <span class="st">"tier"</span>, <span class="st">"year"</span><span class="op">)</span><span class="op">]</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span>title <span class="op">=</span> <span class="fu">short</span><span class="op">(</span><span class="va">title</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span></span>
-<span><span class="co">#&gt;                                                             title         tier</span></span>
-<span><span class="co">#&gt; 1289 Data from: Neonicotinoids and ectoparasitic mites synergi... A_repository</span></span>
-<span><span class="co">#&gt; 3463 Agricultural intensification impairs behavioral abilities... A_repository</span></span>
-<span><span class="co">#&gt; 2524 Data from: Honey bees are the most abundant visitors to A... A_repository</span></span>
-<span><span class="co">#&gt; 2813 Data from: Quantifying the impact of crop coverings on ho... A_repository</span></span>
-<span><span class="co">#&gt; 941  Data from: Honey bee (Apis mellifera) sociability and nes... A_repository</span></span>
-<span><span class="co">#&gt;      year</span></span>
-<span><span class="co">#&gt; 1289 2019</span></span>
-<span><span class="co">#&gt; 3463 2025</span></span>
-<span><span class="co">#&gt; 2524 2022</span></span>
-<span><span class="co">#&gt; 2813 2023</span></span>
-<span><span class="co">#&gt; 941  2018</span></span></code></pre></div>
+<span><span class="co">#&gt;                                                          title         tier</span></span>
+<span><span class="co">#&gt; 1 Data from: Honey bees (Apis mellifera) modify plant-polli... A_repository</span></span>
+<span><span class="co">#&gt; 2 Data from: Identification of two odorant receptors tuned ... A_repository</span></span>
+<span><span class="co">#&gt; 3 Data for: Negative but antagonistic effects of neonicotin... A_repository</span></span>
+<span><span class="co">#&gt; 4 First observation of Tropilaelaps mercedesae (Mesostigmat... A_repository</span></span>
+<span><span class="co">#&gt; 5 Data from: A quantitative study of worker reproduction in... A_repository</span></span>
+<span><span class="co">#&gt;   year</span></span>
+<span><span class="co">#&gt; 1 2025</span></span>
+<span><span class="co">#&gt; 2 2025</span></span>
+<span><span class="co">#&gt; 3 2023</span></span>
+<span><span class="co">#&gt; 4 2025</span></span>
+<span><span class="co">#&gt; 5 2010</span></span></code></pre></div>
+<p>With <code>gbif = TRUE</code> (an internet connection is needed), a
+capitalised genus, species or subspecies name is resolved with the GBIF
+species API. If GBIF matches it exactly, the name, its accepted name and
+its synonyms are searched as whole names, and the datasets of its
+catalogue group are added at a lower rank (<code>match</code> is “taxon
+group”), because they may include the species without naming it;
+otherwise the query is searched as free text. <code><a href="../reference/bd_taxon.html">bd_taxon()</a></code>
+returns the lookup itself.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/bd_taxon.html">bd_taxon</a></span><span class="op">(</span><span class="st">"Bombus terrestris"</span><span class="op">)</span></span>
+<span><span class="va">bumblebee</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bd_search.html">bd_search</a></span><span class="op">(</span><span class="st">"Bombus terrestris"</span>, gbif <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<p>A DOI finds the entry of a dataset, of one of its versions or parts,
+or the datasets of an article; <code><a href="../reference/bd_doi.html">bd_doi()</a></code> does the same for
+several DOIs and says how each entry was found.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="va">catalogue</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">catalogue</span><span class="op">$</span><span class="va">related_paper_dois</span><span class="op">)</span>, <span class="op">]</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span></span>
+<span><span class="va">article</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/strsplit.html" class="external-link">strsplit</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">related_paper_dois</span>, <span class="st">";"</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span></span>
+<span><span class="fu"><a href="../reference/bd_doi.html">bd_doi</a></span><span class="op">(</span><span class="va">article</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"entry_id"</span>, <span class="st">"doi_query"</span>, <span class="st">"doi_role"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt;     entry_id                 doi_query        doi_role</span></span>
+<span><span class="co">#&gt; 1 BDC-000033 10.1016/j.dsr.2011.02.004 related article</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="narrowing-the-results">Narrowing the results<a class="anchor" aria-label="anchor" href="#narrowing-the-results"></a>
+<h2 id="free-text">Free text<a class="anchor" aria-label="anchor" href="#free-text"></a>
+</h2>
+<p>Any other query is searched in titles and descriptions. Words must
+all appear, in any order and without regard to case (singular and plural
+forms match each other); <code>"quoted phrases"</code> must appear as
+written; <code>OR</code> (in capitals) between two terms accepts either;
+a term preceded by <code>-</code> must not appear; and <code>*</code> at
+the end of a word matches any ending. <code>regex = TRUE</code> reads
+the query as a regular expression instead, and <code>fields</code> adds
+other columns, such as <code>creators</code>.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">nets</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bd_search.html">bd_search</a></span><span class="op">(</span><span class="st">'"pollination network*" OR "plant-pollinator"'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">nets</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 97</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="fu"><a href="../reference/bd_search.html">bd_search</a></span><span class="op">(</span><span class="st">"bees -honey*"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 522</span></span></code></pre></div>
+<p>Several queries are combined with <code>combine = "any"</code> (the
+default) or <code>"all"</code>; the <code>query</code> column says which
+queries found each entry:</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">bees_pesticides</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bd_search.html">bd_search</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"bees"</span>, <span class="st">"pesticide*"</span><span class="op">)</span>, combine <span class="op">=</span> <span class="st">"all"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">bees_pesticides</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 10</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="narrowing-sorting-and-summarising">Narrowing, sorting and summarising<a class="anchor" aria-label="anchor" href="#narrowing-sorting-and-summarising"></a>
 </h2>
 <p><code><a href="../reference/bd_filter.html">bd_filter()</a></code> keeps the entries that meet every condition
 given:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">marine</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bd_filter.html">bd_filter</a></span><span class="op">(</span><span class="va">fish</span>, realm <span class="op">=</span> <span class="st">"marine"</span>, core <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">marine</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 150</span></span>
-<span><span class="va">recent</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bd_filter.html">bd_filter</a></span><span class="op">(</span><span class="va">marine</span>, years <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2015</span>, <span class="fl">2026</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 159</span></span>
+<span><span class="va">recent</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bd_filter.html">bd_filter</a></span><span class="op">(</span><span class="va">marine</span>, years <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2015</span>, <span class="fl">2026</span><span class="op">)</span>, open_licence <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/bd_count.html">bd_count</a></span><span class="op">(</span><span class="va">recent</span>, by <span class="op">=</span> <span class="st">"data_types"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;              data_types entries</span></span>
-<span><span class="co">#&gt; 1  abundance_monitoring      38</span></span>
-<span><span class="co">#&gt; 2          interactions      21</span></span>
-<span><span class="co">#&gt; 3   distribution_ranges      18</span></span>
-<span><span class="co">#&gt; 4  physiology_behaviour      17</span></span>
-<span><span class="co">#&gt; 5                traits      15</span></span>
-<span><span class="co">#&gt; 6               genetic      11</span></span>
-<span><span class="co">#&gt; 7          images_sound      11</span></span>
-<span><span class="co">#&gt; 8          unclassified       9</span></span>
-<span><span class="co">#&gt; 9     movement_tracking       6</span></span>
-<span><span class="co">#&gt; 10  pathogens_parasites       4</span></span>
+<span><span class="co">#&gt; 1  abundance_monitoring      28</span></span>
+<span><span class="co">#&gt; 2   distribution_ranges      19</span></span>
+<span><span class="co">#&gt; 3  physiology_behaviour      16</span></span>
+<span><span class="co">#&gt; 4          interactions      14</span></span>
+<span><span class="co">#&gt; 5          unclassified      12</span></span>
+<span><span class="co">#&gt; 6          images_sound      11</span></span>
+<span><span class="co">#&gt; 7                traits      10</span></span>
+<span><span class="co">#&gt; 8               genetic       9</span></span>
+<span><span class="co">#&gt; 9     movement_tracking       9</span></span>
+<span><span class="co">#&gt; 10  pathogens_parasites       6</span></span>
 <span><span class="co">#&gt; 11  checklists_taxonomy       2</span></span>
 <span><span class="co">#&gt; 12            phylogeny       1</span></span></code></pre></div>
 <p>The filters are <code>type</code> (data types), <code>realm</code>,
-<code>region</code> (continents and oceans), <code>extent</code>,
-<code>access</code> (access routes, such as “open_download” or
-“data_request”), <code>years</code>, <code>tier</code>,
-<code>supplements</code>, <code>core</code> and <code>text</code> (a
-regular expression on titles and descriptions).</p>
+<code>region</code> (continents and oceans), <code>group</code>,
+<code>extent</code>, <code>access</code> (access routes, such as
+“open_download”), <code>licence</code> and <code>open_licence</code>,
+<code>repository</code> (for example “zenodo|dryad”),
+<code>creator</code>, <code>years</code>, <code>min_citations</code>,
+<code>min_downloads</code>, <code>has_doi</code>,
+<code>record_class</code>, <code>tier</code>, <code>supplements</code>,
+<code>core</code>, <code>known_issues</code> (<code>FALSE</code> drops
+entries with documented data problems), <code>text</code> (entries must
+match) and <code>exclude</code> (entries must not match), the last two
+being regular expressions on titles and descriptions.</p>
+<p><code><a href="../reference/bd_sort.html">bd_sort()</a></code> orders entries by rank, year, citations,
+downloads or title, and <code><a href="../reference/bd_summary.html">bd_summary()</a></code> describes a set of
+entries:</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/bd_sort.html">bd_sort</a></span><span class="op">(</span><span class="va">recent</span>, <span class="st">"newest"</span><span class="op">)</span><span class="op">$</span><span class="va">year</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 2026 2026 2026 2026 2026 2026</span></span>
+<span><span class="fu"><a href="../reference/bd_summary.html">bd_summary</a></span><span class="op">(</span><span class="va">fish</span>, top <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
+<span><span class="co">#&gt; 699 entries (360 in the core set), published 1979-2026</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Tier: A_repository (578), B_web (87), A_miner (34)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Taxon groups: fishes (379), multi_taxon (320), cnidarians (64), other_invertebrates (54)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Data types: abundance_monitoring (204), unclassified (182), physiology_behaviour (127), distribution_ranges (113)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Realms: not stated (330), marine (266), freshwater (89), terrestrial (67)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Continents and oceans: Europe (51), North America (45), Pacific (38), South America (38)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Repositories and hosts: Figshare (176), Zenodo (111), Dryad (55), PANGAEA (51)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Decades: 1970s (1), 1990s (14), 2000s (21), 2010s (202), 2020s (374), not stated (87)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Access: open_download (503), see link (151), conditions (22), data_request (7)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Licences: CC BY (any) (325), not stated (189), CC0 (111), other (53)</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="exporting-citations">Exporting citations<a class="anchor" aria-label="anchor" href="#exporting-citations"></a>
+<h2 id="browsing-and-exporting">Browsing and exporting<a class="anchor" aria-label="anchor" href="#browsing-and-exporting"></a>
 </h2>
+<p><code><a href="../reference/bd_browse.html">bd_browse()</a></code> writes the entries to an HTML table with a
+link for every dataset, a filter box and sortable columns, and opens it
+in the web browser; <code><a href="../reference/bd_open.html">bd_open()</a></code> opens the links of selected
+entries; <code><a href="../reference/bd_export.html">bd_export()</a></code> writes a CSV, tab-separated, RIS or
+BibTeX file; <code><a href="../reference/bd_app.html">bd_app()</a></code> starts an interactive app with the
+same search and filters (it needs the shiny package).</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/bd_browse.html">bd_browse</a></span><span class="op">(</span><span class="va">recent</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/bd_open.html">bd_open</a></span><span class="op">(</span><span class="va">recent</span>, rows <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/bd_export.html">bd_export</a></span><span class="op">(</span><span class="va">recent</span>, <span class="st">"fish.csv"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/bd_app.html">bd_app</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><code><a href="../reference/bd_cite.html">bd_cite()</a></code> writes one RIS or BibTeX record per entry:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ris</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bd_cite.html">bd_cite</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">recent</span>, <span class="fl">2</span><span class="op">)</span>, format <span class="op">=</span> <span class="st">"ris"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">ris</span>, <span class="fl">12</span><span class="op">)</span>, sep <span class="op">=</span> <span class="st">"\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; TY  - DATA</span></span>
-<span><span class="co">#&gt; TI  - Underwater Species Dataset (NR) from Video: Seals, Dolphins, Sea Turtles, Octopus, Seahorse, Sharks, Whales</span></span>
-<span><span class="co">#&gt; AU  - P, Naveen</span></span>
-<span><span class="co">#&gt; PY  - 2024</span></span>
-<span><span class="co">#&gt; PB  - Mendeley Data</span></span>
-<span><span class="co">#&gt; DO  - 10.17632/4tp83br92z</span></span>
-<span><span class="co">#&gt; UR  - https://doi.org/10.17632/4tp83br92z</span></span>
+<span><span class="co">#&gt; TI  - Data from: Eelgrass (Zostera marina) food web structure in different environmental settings</span></span>
+<span><span class="co">#&gt; AU  - Thormar, Jonas</span></span>
+<span><span class="co">#&gt; AU  - Hasler-Sheetal, Harald</span></span>
+<span><span class="co">#&gt; AU  - Baden, Susanne</span></span>
+<span><span class="co">#&gt; PY  - 2016</span></span>
+<span><span class="co">#&gt; PB  - Dryad</span></span>
+<span><span class="co">#&gt; DO  - 10.5061/dryad.4jr00</span></span>
+<span><span class="co">#&gt; UR  - https://doi.org/10.5061/dryad.4jr00</span></span>
 <span><span class="co">#&gt; ER  - </span></span>
 <span><span class="co">#&gt; TY  - DATA</span></span>
-<span><span class="co">#&gt; TI  - Shark captures near west-central Florida by Coastal Marine Education and Research Academy</span></span>
-<span><span class="co">#&gt; AU  - Mullins, Lindsay</span></span>
-<span><span class="co">#&gt; PY  - 2022</span></span></code></pre></div>
+<span><span class="co">#&gt; TI  - Data from: No deep diving: evidence of predation on epipelagic fish for a stem beaked whale from the late Miocene of Peru</span></span></code></pre></div>
 <p>With <code>file = "fish.ris"</code> the records are written to a file
 that EndNote, Zotero and Mendeley import.</p>
 </div>
 <div class="section level2">
-<h2 id="datasets-published-after-a-release">Datasets published after a release<a class="anchor" aria-label="anchor" href="#datasets-published-after-a-release"></a>
+<h2 id="datasets-outside-the-catalogue">Datasets outside the catalogue<a class="anchor" aria-label="anchor" href="#datasets-outside-the-catalogue"></a>
 </h2>
 <p><code><a href="../reference/bd_live.html">bd_live()</a></code> queries the DataCite REST API for dataset
-records that match a query, drops those already in the catalogue and
-those of excluded clients, and returns the rest. These records have not
-been screened for scope.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">new</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bd_live.html">bd_live</a></span><span class="op">(</span><span class="st">"Danaus plexippus"</span>, n <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span></code></pre></div>
+records that match a query and drops those already in the catalogue and
+those of excluded clients. It finds datasets registered after a release,
+datasets that the harvest queries of the catalogue did not reach and
+records that its selection rules left out. With
+<code>source = "gbif"</code> it searches the datasets published through
+GBIF (occurrence, checklist and sampling-event datasets), which the
+catalogue lists only as one resource. These records have not been
+screened for scope.</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">new</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bd_live.html">bd_live</a></span><span class="op">(</span><span class="st">"Danaus plexippus"</span>, n <span class="op">=</span> <span class="fl">100</span>, source <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"datacite"</span>, <span class="st">"gbif"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
